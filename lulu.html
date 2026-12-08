@@ -414,6 +414,21 @@ iframe{aspect-ratio:16/9}
 .book-photo-caption .chef-photo-stage{width:78px;height:auto}
 .book-photo-caption p{margin:.3em 0}
 @media(max-width:660px){.guide>.chef-photo-stage{min-height:0;padding:5px}.book-photo-caption .chef-photo-stage{width:58px}}
+
+.cake-game{margin:22px 0;padding:clamp(14px,3vw,26px);background:#fff9ec;border:2px solid #b7d1b9}
+.cake-game h2{margin-top:0}
+.cake-game-instruction{margin-bottom:0}
+.cake-game-workspace{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(115px,1fr);gap:14px;margin:14px 0}
+.cake-game-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,108px),1fr));gap:8px}
+.cake-game-actions .btn{min-height:45px;cursor:grab;white-space:normal;touch-action:manipulation}
+.cake-game-actions .btn:nth-child(2n){background:#f8e5aa}
+.cake-game-bowl{display:grid;place-content:center;text-align:center;min-height:145px;background:#e9f3e9;border:2px dashed #638565;border-radius:18px;padding:8px}
+.cake-game-bowl>span:first-child{font-size:clamp(34px,8vw,62px)}
+.cake-game-target{background:#cce6ce}
+.cake-game-feedback{min-height:2em;font-weight:700;color:#235834;margin:8px 0}
+.cake-game-feedback[data-error="true"]{color:#9a3412}
+.cake-game figure{margin:10px 0}.cake-game figure img{max-width:300px;width:100%;border-radius:12px}
+@media(max-width:520px){.cake-game-workspace{grid-template-columns:1fr}.cake-game-bowl{min-height:105px}.cake-game-actions{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -2054,6 +2069,107 @@ function eggStepGallery() {
     escapeText(caption) + listenButton(caption,"lulu") + '</figcaption></figure>').join("") + '</div>';
 }
 
+
+const cakeGameActions = {
+ flour:["🥣","Flour"], butter:["🧈","Butter"], sugar:["🥄","Sugar"], milk:["🥛","Milk"],
+ egg:["🥚","Egg"], mix:["🥄","Mix"], bake:["♨️","Bake with an adult"]
+};
+const cakeGameSteps = [
+ ["flour",3,"Add 3 cups of flour.","أضيفوا ثلاثة أكواب من الطحين."],
+ ["butter",1,"Add the butter.","أضيفوا الزبدة."],
+ ["sugar",1,"Add the sugar.","أضيفوا السكر."],
+ ["milk",1,"Add the milk.","أضيفوا الحليب."],
+ ["egg",6,"Add 6 eggs, one at a time.","أضيفوا ست بيضات، واحدة تلو الأخرى."],
+ ["mix",1,"Mix the batter.","اخلطوا المزيج."],
+ ["bake",1,"Ask an adult to help you bake the cake.","اطلبوا مساعدة شخص بالغ لخبز الكيكة."]
+];
+function cakeGameMarkup() {
+  return `<section class="panel cake-game" aria-labelledby="cake-game-title">
+    <h2 id="cake-game-title">Make Your Own Cake!</h2>
+    <p>Drag an ingredient to the bowl or tap a button. Follow Lulu’s instructions one step at a time.</p>
+    <p class="cake-game-instruction"><strong data-cake-instruction></strong></p>
+    <details><summary>العربية</summary><p data-cake-arabic lang="ar" dir="rtl"></p></details>
+    <div class="cake-game-workspace">
+      <div class="cake-game-actions">${Object.entries(cakeGameActions).map(([id,[icon,label]]) => `<button class="btn alt" type="button" data-cake-action="${id}" draggable="true"><span aria-hidden="true">${icon}</span> ${label}</button>`).join("")}</div>
+      <div class="cake-game-bowl" data-cake-bowl><span aria-hidden="true">🥣</span><strong>Mixing bowl</strong><span data-cake-count></span></div>
+    </div>
+    <div class="cake-game-feedback" role="status" aria-live="polite" aria-atomic="true" data-cake-feedback></div>
+    <figure data-cake-result hidden><img loading="lazy" alt="A baked golden cake"><figcaption>Your cake is ready!</figcaption></figure>
+    <button class="btn alt" type="button" data-cake-reset>Start again</button>
+  </section>`;
+}
+function cakeGameAdvance(state, action) {
+ const step = cakeGameSteps[state.step];
+ if (!step) return null;
+ if (action !== step[0]) return {error:true};
+ const count = state.count + 1;
+ return count < step[1] ? {step:state.step,count} : {step:state.step + 1,count:0};
+}
+function mountCakeGame() {
+ const panel = main.querySelector(".cake-game");
+ if (!panel) return;
+ const find = selector => panel.querySelector(selector);
+ const bowl = find("[data-cake-bowl]");
+ const feedback = find("[data-cake-feedback]");
+ const result = find("[data-cake-result]");
+ const controls = Array.from(panel.querySelectorAll("[data-cake-action]"));
+ let state = {step:0,count:0};
+ const render = (message="",error=false) => {
+   const current = cakeGameSteps[state.step];
+   find("[data-cake-instruction]").textContent = current ? current[2] : "Great job! You baked a cake!";
+   find("[data-cake-arabic]").textContent = current ? current[3] : "أحسنتم! خبزتم الكيكة!";
+   find("[data-cake-count]").textContent = current && current[1] > 1 ? state.count + " / " + current[1] : "";
+   feedback.textContent = message;
+   feedback.dataset.error = String(error);
+   result.hidden = Boolean(current);
+   if (!current) find("[data-cake-result] img").src = recipeBookIllustrations.challenge;
+   controls.forEach(button => {button.disabled = !current;});
+ };
+ const perform = action => {
+   const update = cakeGameAdvance(state,action);
+   if (!update) return;
+   if (update.error) {
+     const step = cakeGameSteps[state.step];
+     render("Try again. " + step[2] + " / جربوا مرة ثانية. " + step[3],true);
+     return;
+   }
+   const [name,total] = cakeGameSteps[state.step];
+   const sameStep = update.step === state.step;
+   state = update;
+   const message = sameStep ? "Good! " + state.count + " of " + total + (name === "egg" ? " eggs." : " cups.") :
+     (state.step === cakeGameSteps.length ? "Well done, little chef! / أحسنتم يا شيفات!" : "Good job! Now try the next step. / أحسنتم! يلا عالخطوة التالية.");
+   render(message);
+   if (state.step === cakeGameSteps.length) find("[data-cake-reset]").focus();
+ };
+ controls.forEach(button => {
+   button.addEventListener("click",()=>perform(button.dataset.cakeAction));
+   button.addEventListener("dragstart",event=>{
+     event.dataTransfer.setData("application/x-lulu-ingredient",button.dataset.cakeAction);
+     event.dataTransfer.setData("text/plain",button.dataset.cakeAction);
+     event.dataTransfer.effectAllowed = "copy";
+   });
+   button.addEventListener("dragend",()=>bowl.classList.remove("cake-game-target"));
+ });
+ bowl.addEventListener("dragover",event=>{
+   if (!event.dataTransfer.types.includes("application/x-lulu-ingredient")) return;
+   event.preventDefault();
+   bowl.classList.add("cake-game-target");
+ });
+ bowl.addEventListener("dragleave",()=>bowl.classList.remove("cake-game-target"));
+ bowl.addEventListener("drop",event=>{
+   event.preventDefault();
+   bowl.classList.remove("cake-game-target");
+   const action = event.dataTransfer.getData("application/x-lulu-ingredient");
+   if (Object.prototype.hasOwnProperty.call(cakeGameActions,action)) perform(action);
+ });
+ find("[data-cake-reset]").onclick = () => {
+   state = {step:0,count:0};
+   render();
+   controls[0].focus();
+ };
+ render();
+}
+
 function renderRecipeBook(move = 0) {
   const oldLeaf = move && !matchMedia("(prefers-reduced-motion: reduce)").matches
     ? main.querySelector(".recipe-book-leaf")?.cloneNode(true) : null;
@@ -2095,7 +2211,7 @@ function renderRecipeBook(move = 0) {
       (uploadedImage ? '<img class="recipe-book-upload" src="'+escapeText(uploadedImage)+'" alt="Lesson picture">' : '') +
       (eggPage ? '' : resources) +
       (page.id === "taste" ? '<fieldset class="panel"><legend>Which cake would you like to try?</legend><details><summary>العربية</summary><p lang="ar" dir="rtl">أي كيكة بتحبوا تذوقوا؟</p></details><label><input type="radio" name="cake-preference" value="chocolate"> Chocolate</label> <label><input type="radio" name="cake-preference" value="vanilla"> Vanilla</label></fieldset>' : '') +
-      (page.id === "farewell" ? '<p><a class="btn" href="#home">Back to Home</a></p>' : '') + '</div>';
+      (page.id === "farewell" ? cakeGameMarkup() + '<p><a class="btn" href="#home">Back to Home</a></p>' : '') + '</div>';
   }
   const corner = next ? '<button type="button" class="book-fold" data-book-turn="1" aria-label="Turn to the next page" title="Next Page"></button>' :
     '<span class="book-fold book-fold-end" aria-hidden="true"></span>';
@@ -2108,6 +2224,7 @@ function renderRecipeBook(move = 0) {
     '</nav><nav class="recipe-book-actions" aria-label="Recipe book navigation"><a class="btn alt" href="#home">Home</a>' +
     '<button type="button" class="btn alt" data-book-turn="-1"' + (previous ? '' : ' disabled') + '>Previous Page</button>' +
     '<button type="button" class="btn" data-book-turn="1"' + (next ? '' : ' disabled') + '>Next Page</button></nav></section>';
+  mountCakeGame();
   greetLessonPage("book:" + (page?.id || "cover"), page?.intro || "Let’s make a cake, step by step!");
   if (oldLeaf) {
     const volume = main.querySelector(".recipe-book-volume");
