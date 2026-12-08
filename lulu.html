@@ -438,8 +438,6 @@ iframe{aspect-ratio:16/9}
     <nav aria-label="Main navigation">
       <a href="#map">Lesson map</a>
       <button id="mute" class="quiet" type="button" aria-pressed="false">Sound on</button>
-      <a class="teacher-link" href="#teacher">Teacher guide</a>
-      <a class="edit-link" href="#edit-home">Edit media</a>
     </nav>
   </header>
   <main id="main" tabindex="-1"></main>
@@ -999,7 +997,7 @@ function renderStation(raw) {
   main.innerHTML = `<section class="wrap sheet">
     <header class="sheet-header">
     ${lessonNavigation(stations[index-1]?.id || "map", stations[index+1]?.id)}
-    <div class="actions"><a href="#map">Lesson map</a><a href="#edit-${station.id}" class="edit-link">Edit media</a></div><p class="kicker" style="margin-top:14px">${station.period} · ${index+1} of 6</p>
+    <div class="actions"><a href="#map">Lesson map</a></div><p class="kicker" style="margin-top:14px">${station.period} · ${index+1} of 6</p>
     <h1 style="font-size:clamp(2.6rem,6vw,4.5rem)">${escapeText(station.title)}</h1><p>${escapeText(station.goal)}${listenButton(station.goal,"teacher")}</p></header>
     <div class="lesson-grid">
       <aside class="panel guide">
@@ -1405,320 +1403,6 @@ function pageNotes(id) {
   return notes;
 }
 
-function renderTeacher(editing) {
-  const guidance = editing ? teacherEditIntro : teacherPageIntro;
-  main.innerHTML = `<section class="wrap sheet teacher" lang="ar" dir="rtl">
-    <header class="sheet-header"><p class="kicker">English for Palestine · Unit 11</p><h1 style="font-size:clamp(2.6rem,6vw,4.5rem)">للمعلّمة والعرض</h1><p>إعداد أمل محمد جميل الأغا · إشراف د. مجدي سعيد عقل</p></header>
-    <aside class="welcome-chef lesson-map-coach">
-      ${chef()}<div><strong>الشيف لولو</strong>
-      <p>${editing ? "اختاري الصفحة وأضيفي الصور والفيديوهات والملفات، ثم احفظي التعديلات." : "افتحي إحدى محطات الدرس من قائمة العرض."}</p>
-      <button class="btn alt" id="teacher-lulu">اسمعي لولو</button>
-      <details lang="en" dir="ltr"><summary>Read the English guide</summary><p>${escapeText(guidance)}</p></details>
-      <p id="teacher-lulu-status" class="task-notice" role="status"></p></div>
-    </aside>
-    ${editing ? "" : `<section class="panel"><h3>مسار العرض في سبع دقائق</h3><ol>
-      <li><a href="#home">دقيقة لواجهة الموقع وترحيب لولو</a></li>
-      <li><a href="#measure">دقيقة ونصف لشرح الكميات</a></li>
-      <li><a href="#mix">دقيقتان لتجربة إضافة بيضة واحدة ثم تصحيح الإجابة</a></li>
-      <li><a href="#palestine">دقيقة لنشاط التمر والهوية الفلسطينية</a></li>
-      <li><a href="#challenge">دقيقة ونصف للتقويم والخلاصة</a></li>
-    </ol></section>
-    <section class="panel"><h3>التصميم التعليمي وفق ASSURE</h3>
-    <ol>
-      <li><strong>تحليل المتعلمين.</strong> طلبة الصف الرابع. صُمّمت مهام قصيرة مع إعادة الاستماع ومساندة عربية اختيارية.</li>
-      <li><strong>تحديد الأهداف.</strong> يميّز الطالب المكوّنات، ويختار الكمية أو العدد، وينفّذ تعليمة مسموعة، ويرتّب خطوات الوصفة.</li>
-      <li><strong>اختيار الوسائط.</strong> صوت المعلّم للنمذجة، ولولو للتوجيه، وصور للمكوّنات وأدوات المطبخ.</li>
-      <li><strong>توظيف الوسائط.</strong> يسمع الطالب مثالًا ويقرأه عند الحاجة، ثم ينتقل إلى التطبيق.</li>
-      <li><strong>مشاركة المتعلم.</strong> التعلّم القائم على المهام هو الاستراتيجية الرئيسة. يستخدم الطالب اللغة لإنجاز الوصفة بدعم النمذجة والتدريب المتدرّج.</li>
-      <li><strong>التقويم والمراجعة.</strong> تلميحات فورية أثناء التدريب، وتحدٍّ ختامي واسترجاع المحطات. يمكن تعديل الدرس بعد تجربته مع الطلبة.</li>
-    </ol>
-    <p>المرجع هو كتاب <i lang="en">English for Palestine 4B</i>، الوحدة 11، الصفحات 10–15. وصفة الكب كيك المسموعة هنا تدريب رقمي إضافي. نشاط التمر يستخدم تعليمة واردة في الحصة الرابعة.</p>
-    <p>صور لولو والمطبخ والتمر مولّدة بالذكاء الاصطناعي. يتضمن الدرس تسجيلات نطق آلية تعمل عند الضغط على زر الاستماع. يمكن رفع مقاطع ElevenLabs لكل محطة لتشغيلها بدل الصوت المضمّن.</p>
-    <h3>من الهدف إلى التقويم</h3>
-    <ul><li>تمييز المكوّنات: يسمع الكلمة ويختار صورتها.</li><li>التمييز بين الكمية والعدد: يقيس الدقيق بالأكواب ويعدّ البيض.</li><li>فهم التعليمات: يضيف المكوّن الصحيح إلى الوعاء ويرتّب خطوات وصفة جديدة.</li></ul>
-    </section>`}
-    <section class="panel"><h3>تعديل الدرس وإضافة الصور والفيديو والملفات</h3>
-      <p>المسودة تُحفظ في هذا المتصفح. يمكنك معاينتها وتصدير نسخة مستقلة لتشاركيها.</p>
-      <label>الصفحة <select id="edit-station">${editablePages.map(item=>`<option value="${item.id}">${escapeText(item.title)}</option>`).join("")}</select></label>
-      <form id="editor"></form>
-      <p id="editor-status" role="status"></p>
-    </section>
-  </section>`;
-  const select = main.querySelector("#edit-station");
-  main.querySelector("#teacher-lulu").onclick = () => speak(guidance,"lulu","",main.querySelector("#teacher-lulu-status"));
-  select.value = editing || "ingredients";
-  select.onchange = () => renderEditor(select.value);
-  renderEditor(select.value);
-}
-
-function attachmentRemoval(name, value = "on") {
-  return `<label class="attachment-removal"><input type="checkbox" name="${name}" value="${escapeText(value)}">
-    حذف عند الحفظ</label>`;
-}
-
-function renderEditor(id) {
-  const raw = editablePages.find(station => station.id === id);
-  const station = activeStation(raw);
-  const isStation = stations.includes(raw);
-  const edits = overrides[id] || {};
-  const gallery = edits.gallery || [];
-  const speech = speechList(station);
-  const form = main.querySelector("#editor");
-  form.dataset.editorPage = id;
-  const status = main.querySelector("#editor-status");
-  status.textContent = "";
-  form.innerHTML = `<fieldset class="gallery-editor"><legend>صور وفيديوهات وملفات الصفحة</legend>
-    ${resourceGroups.map(({type,editorTitle})=>{
-      if (id === "home" && type === "image") return `<section class="resource-editor-section">
-        <h3>معرض صور الصفحة الرئيسية</h3>
-        <label>إضافة صور إلى المعرض (يمكن اختيار عدة صور)
-          <input id="add-home-pictures" type="file" accept="${uploadTypes.image.join(",")}" multiple></label>
-        <ol id="home-picture-list" class="gallery-grid home-gallery-grid"></ol>
-      </section>`;
-      const accept = type === "file" ? ".pdf,.docx,.pptx,.xlsx,.txt" : uploadTypes[type].join(",");
-      const items = gallery.map((item,index)=>item.type===type ? `<div>${galleryItemMarkup(type,galleryItemSource(id,item),item.label)}
-        ${attachmentRemoval("remove-gallery",String(index))}</div>` : "").filter(Boolean);
-      if (type === "video" && id === "mix" && mediaSource(id,"video")) {
-        items.unshift(`<div>${getVideoMarkup(mediaSource(id,"video"))}${attachmentRemoval("remove-video")}</div>`);
-      }
-      if (type === "file") {
-        for (const {source,label} of (recipeBookWorksheets[id] || [])) {
-          const removed = edits.removedWorksheets?.includes(label);
-          items.push(removed
-            ? `<div><span>${escapeText(label)}</span><label><input type="checkbox" name="restore-worksheet" value="${escapeText(label)}"> استعادة عند الحفظ</label></div>`
-            : `<div>${galleryItemMarkup("file",source,label)}${attachmentRemoval("remove-worksheet",label)}</div>`);
-        }
-      }
-      return `<section class="resource-editor-section"><h3>${editorTitle}</h3>
-        <label>${type === "video" ? "إضافة فيديوهات جديدة لهذه الصفحة" : "إضافة " + editorTitle} ${type==="file" ? "<small>(PDF، Word، PowerPoint، Excel، TXT)</small>" : ""}
-          <input name="gallery-${type}" type="file" accept="${accept}" multiple></label>
-        ${type === "video" ? '<p class="task-notice">اختاري عدة ملفات MP4 معًا، أو احفظي كل فيديو ثم أضيفي الفيديو التالي. تظهر المقاطع في قسم Videos في الصفحة والكتاب.</p>' + field("روابط الفيديو الاختيارية، رابط في كل سطر","gallery-links","",true) : ""}
-        ${items.length ? `<div class="gallery-grid">${items.join("")}</div>` : ""}</section>`;
-    }).join("")}
-    <div class="actions"><button type="button" class="btn alt" id="preview-gallery">معاينة الملفات المختارة</button>
-    <button type="submit" class="btn">حفظ الوسائط والتعديلات</button><a class="btn alt" href="#${id}">عرض الصفحة</a></div>
-    <p id="gallery-status" role="status"></p><div class="gallery-grid" id="pending-gallery"></div>
-  </fieldset><fieldset><legend>نصوص الصفحة</legend><div class="fields">
-    ${isStation ? field("عنوان المحطة","title",station.title) : ""}
-    ${field("تعليمات لولو","intro",station.intro,true)}
-    ${isStation ? field("شرح المعلّم","model",station.model,true) : ""}
-  </div></fieldset>
-  ${station.tasks.map((task,i)=>`<fieldset><legend>النشاط ${i+1}</legend><div class="fields">
-    ${field("التعليمة","say-"+i,task.say)}
-    ${field("التلميح","hint-"+i,task.hint)}
-    ${task.choices ? field("الخيارات، كل خيار في سطر","choices-"+i,task.choices.join("\n"),true) : ""}
-    ${field(task.count ? "العدد المطلوب" : task.type==="write" ? "الإجابات المقبولة، كل إجابة في سطر" : "أرقام الخيارات الصحيحة بالترتيب، تبدأ من 1","correct-"+i,
-      task.count || (task.type==="write" ? task.correct.join("\n") : task.correct.map(n=>n+1).join(",")),task.type==="write")}
-  </div></fieldset>`).join("")}
-  <fieldset><legend>الصورة والصوت والفيديو</legend><div class="fields">
-    ${Object.entries(id === "map" ? {audio:"صوت لولو في الخريطة"} : id === "home" ? {image:"صورة الغلاف الرئيسية (صورة واحدة)",audio:"صوت ترحيب لولو",video:"فيديو MP4"} : {image:"صورة المحطة",audio:"ملف صوت لولو",teacherAudio:"ملف صوت المعلّم",video:"الفيديو الرئيسي (ملف MP4 واحد، اختياري)"}).filter(([type]) => id !== "mix" || type !== "video").map(([type,label])=>
-      `<div><label>${label}<input name="${type}" type="file" accept="${uploadTypes[type].join(",")}"></label>${mediaSource(id,type) ? attachmentRemoval("remove-"+type) : ""}</div>`).join("")}
-    ${id === "map" || id === "mix" ? "" : field("رابط فيديو مباشر أو YouTube","videoLink",edits.video?.startsWith("https:") ? edits.video : "")}
-    ${isStation ? `<label>موضع الفيديو<select name="videoPosition"><option value="before">قبل النشاط</option><option value="after" ${edits.videoPosition==="after"?"selected":""}>بعد النشاط</option></select></label>
-    ${field("سؤال الفيديو (اختياري)","videoQuestion",edits.videoQuestion)}
-    ${field("الإجابة المقبولة","videoAnswer",edits.videoAnswer)}` : ""}
-  </div>${id === "map" ? "" : '<div class="actions"><button type="button" class="btn alt" id="media-preview">معاينة الوسائط قبل الحفظ</button></div><div id="media-preview-content"></div>'}</fieldset>
-  <details class="voice-editor"${location.hash==="#edit-"+id ? " open" : ""}>
-    <summary>تسجيلات ElevenLabs للولو والمعلّم</summary>
-    <p>ولّدي المقاطع بالنصوص أدناه، وسمّيها كما في القائمة. اختاري كل ملفات هذه الصفحة دفعة واحدة واضغطي حفظ.</p>
-    <label>رفع تسجيلات MP3 <input name="speech-files" type="file" accept="audio/mpeg,audio/mp3,.mp3" multiple></label>
-    <ul>${speech.map(({key,role,words})=>`<li><code dir="ltr">${key}.mp3</code> · ${role==="lulu" ? "لولو" : "المعلّم"}
-       ${edits.speech?.[key]?.words===words ? " · تسجيل محفوظ" : ""}
-       <div lang="en" dir="ltr">${escapeText(words)}</div></li>`).join("")}</ul>
-  </details>
-  <div class="actions"><button class="btn">حفظ المسودة</button>
-    <a class="btn alt" href="#${id}">معاينة كطالب</a>
-    <button class="btn alt" type="button" id="export-lesson">تصدير الموقع المحدّث</button></div>`;
-  const galleryStatus = form.querySelector("#gallery-status");
-  const homePictures = id === "home" ? homePicturesEditor(form,gallery,galleryStatus) : null;
-  form.querySelector("#preview-gallery").onclick = async () => {
-    try {
-      const added = galleryInputs(form);
-      const previews = await Promise.all(added.map(async item =>
-        galleryItemMarkup(item.type,item.source || await asDataURL(item.file),item.label)));
-      form.querySelector("#pending-gallery").innerHTML = previews.map(item=>`<div>${item}</div>`).join("");
-      galleryStatus.textContent = previews.length ? "معاينة قبل الحفظ" : "اختاري صورًا أو فيديوهات للمعاينة.";
-    } catch (error) { galleryStatus.textContent = error.message; }
-  };
-  const preview = form.querySelector("#media-preview");
-  if (preview) preview.onclick = async () => {
-    try {
-      const imageFile = form.elements.namedItem("image").files[0];
-      const videoFile = form.elements.namedItem("video").files[0];
-      const link = form.elements.namedItem("videoLink").value.trim();
-      for (const [file,type] of [[imageFile,"image"],[videoFile,"video"]]) {
-        if (file && (!uploadTypes[type].includes(file.type) || file.size > 25 * 1024 * 1024)) throw Error("نوع الملف غير مدعوم أو حجمه أكبر من 25 ميغابايت.");
-      }
-      if (link && !safeMedia(link,"video")) throw Error("أدخلي رابط فيديو يبدأ بـ HTTPS.");
-      const picture = imageFile?.size ? await asDataURL(imageFile) : mediaSource(id,"image") || (id === "home" ? images.lulu : "");
-      const movie = videoFile?.size ? safeMedia(await asDataURL(videoFile),"video") : safeMedia(link,"video") || mediaSource(id,"video");
-      form.querySelector("#media-preview-content").innerHTML = (picture && (picture === images.lulu || safeMedia(picture,"image")) ? `<img class="dates" src="${escapeText(picture)}" alt="معاينة الصورة">` : "") + (movie ? getVideoMarkup(movie) : "");
-      status.textContent = picture || movie ? "" : "اختاري صورة أو فيديو للمعاينة.";
-    } catch (error) {
-      status.textContent = error.message || "تعذّرت المعاينة.";
-    }
-  };
-  form.onsubmit = async event => {
-    event.preventDefault();
-    const saveButtons = [...form.querySelectorAll("button[type=submit],button:not([type])")];
-    if (saveButtons.some(button=>button.disabled)) return;
-    saveButtons.forEach(button=>button.disabled = true);
-    form.inert = true;
-    try {
-      const data = new FormData(form);
-      const value = name => String(data.get(name) || "").trim();
-      const lines = name => value(name).split(/\r?\n/).map(line=>line.trim()).filter(Boolean);
-      const tasks = station.tasks.map((task,i) => {
-        const next = {say:value("say-"+i) || task.say,hint:value("hint-"+i) || task.hint};
-        if (task.choices) {
-          next.choices = lines("choices-"+i);
-          if (next.choices.length < 2) throw Error("أضيفي خيارين على الأقل لكل نشاط اختيار.");
-        }
-        if (task.count) {
-          next.count = Number(value("correct-"+i));
-          if (!Number.isInteger(next.count) || next.count < 1 || next.count > next.choices.length) throw Error("راجعي العدد المطلوب في النشاط.");
-        } else if (task.type === "write") {
-          next.correct = lines("correct-"+i);
-          if (!next.correct.length) throw Error("أضيفي إجابة واحدة على الأقل.");
-        } else {
-          next.correct = value("correct-"+i).split(",").map(index=>Number(index.trim())-1);
-          if (next.correct.some(n=>!Number.isInteger(n) || n < 0 || n >= next.choices.length)
-            || new Set(next.correct).size !== next.correct.length
-            || next.correct.length !== (task.type==="sequence" ? next.choices.length : 1)) throw Error("راجعي أرقام الخيارات الصحيحة.");
-        }
-        return next;
-      });
-      const newEdits = {...edits,tasks};
-      for (const name of ["title","intro","model","videoPosition","videoQuestion","videoAnswer"]) newEdits[name] = value(name);
-      if (newEdits.videoQuestion && !newEdits.videoAnswer) throw Error("أضيفي إجابة لسؤال الفيديو.");
-      const link = value("videoLink");
-      if (link && !safeMedia(link,"video")) throw Error("أدخلي رابط فيديو يبدأ بـ HTTPS.");
-      let files;
-      for (const [type,mimes] of Object.entries(uploadTypes)) {
-        const selected = data.get(type);
-        if (selected?.size) {
-          if (!mimes.includes(selected.type) || selected.size > 25 * 1024 * 1024) throw Error("نوع الملف غير مدعوم أو حجمه أكبر من 25 ميغابايت.");
-          files ??= (await accessMedia(id)) || {};
-          files[type] = selected;
-          delete newEdits[type];
-        } else if (data.has("remove-"+type) || (type==="video" && link && link!==edits.video)) {
-          if (localMedia[id]?.[type]) {
-            files ??= (await accessMedia(id)) || {};
-            delete files[type];
-          }
-          delete newEdits[type];
-        }
-      }
-      if (link && newEdits.video === edits.video && !data.has("remove-video") && !data.get("video")?.size) newEdits.video = link;
-      if (id !== "mix" && !link && newEdits.video?.startsWith("https:")) delete newEdits.video;
-      const hidden = new Set(edits.removedWorksheets || []);
-      data.getAll("remove-worksheet").forEach(label => hidden.add(label));
-      data.getAll("restore-worksheet").forEach(label => hidden.delete(label));
-      if (hidden.size) newEdits.removedWorksheets = [...hidden];
-      else delete newEdits.removedWorksheets;
-      const removed = new Set(data.getAll("remove-gallery").map(Number));
-      newEdits.gallery = gallery.filter((item,index)=>!removed.has(index) && !(homePictures && item.type === "image"));
-      for (const index of removed) {
-        const key = gallery[index]?.key;
-        if (key && localMedia[id]?.[key]) {
-          files ??= (await accessMedia(id)) || {};
-          delete files[key];
-        }
-      }
-      for (const {file,type,label,source} of galleryInputs(form)) {
-        const key = "gallery-" + crypto.randomUUID();
-        if (file) {
-          files ??= (await accessMedia(id)) || {};
-          files[key] = file;
-        }
-        newEdits.gallery.push({key,type,label,source});
-      }
-      if (homePictures) {
-        const kept = new Set(homePictures.map(item=>item.key));
-        for (const item of gallery) {
-          if (item.type === "image" && !kept.has(item.key) && localMedia[id]?.[item.key]) {
-            files ??= (await accessMedia(id)) || {};
-            delete files[item.key];
-          }
-        }
-        for (const {file,...item} of homePictures) {
-          if (file) {
-            files ??= (await accessMedia(id)) || {};
-            files[item.key] = file;
-          }
-          newEdits.gallery.push(item);
-        }
-      }
-      const recordings = Array.from(form.elements.namedItem("speech-files").files);
-      if (recordings.length) {
-        const finalStation = {...station,intro:newEdits.intro || raw.intro,model:newEdits.model || raw.model,
-          tasks:station.tasks.map((task,index)=>({...task,...tasks[index]}))};
-        const allowed = new Map(speechList(finalStation).map(item=>[item.key+".mp3",item]));
-        newEdits.speech = {...edits.speech};
-        for (const file of recordings) {
-          const item = allowed.get(file.name.toLowerCase());
-          if (!item || !file.size || file.size > 25 * 1024 * 1024 || !["audio/mpeg","audio/mp3",""].includes(file.type)) {
-            throw Error("راجعي اسم ملف التسجيل ونوعه وحجمه: " + file.name);
-          }
-          files ??= (await accessMedia(id)) || {};
-          files[item.key] = file;
-          newEdits.speech[item.key] = {role:item.role,words:item.words};
-        }
-      }
-      const draft = {...overrides,[id]:newEdits};
-      if (files) await accessMedia(id,files);
-      write(draftKey,draft);
-      overrides = draft;
-      if (files) setMedia(id,files);
-      if (form.isConnected && form.dataset.editorPage === id) {
-        renderEditor(id);
-        main.querySelector("#gallery-status").textContent = "تم حفظ الوسائط على هذا الجهاز.";
-        status.textContent = "تم حفظ المسودة على هذا الجهاز.";
-      }
-    } catch (error) {
-      galleryStatus.textContent = error.message || "تعذّر حفظ الوسائط.";
-      status.textContent = error.message || "تعذّر حفظ المسودة.";
-    } finally {
-      form.inert = false;
-      saveButtons.forEach(button=>button.disabled = false);
-    }
-  };
-  form.querySelector("#export-lesson").onclick = async () => {
-    try {
-      status.textContent = "جارٍ تجهيز نسخة الموقع…";
-      const draft = structuredClone(overrides);
-      draft.instance = "export-" + Date.now().toString(36);
-      for (const item of editablePages) {
-        if (!Object.keys(localMedia[item.id] || {}).length) continue;
-        const files = (await accessMedia(item.id)) || {};
-        draft[item.id] ??= {};
-        for (const [type,file] of Object.entries(files)) {
-          if (type.startsWith("gallery-")) {
-            const entry = draft[item.id].gallery?.find(media=>media.key===type);
-            if (entry) entry.source = await asDataURL(file);
-          } else if (type.startsWith("speech-")) {
-            const entry = draft[item.id].speech?.[type];
-            if (entry) entry.source = await asDataURL(file.type ? file : new Blob([file],{type:"audio/mpeg"}));
-          } else draft[item.id][type] = await asDataURL(file);
-        }
-      }
-      const documentCopy = document.documentElement.cloneNode(true);
-      documentCopy.querySelector("#main").replaceChildren();
-      documentCopy.querySelector(".lesson-sidebar")?.remove();
-      documentCopy.querySelector("#lesson-config").textContent = JSON.stringify(draft).replace(/</g,"\\u003c");
-      const url = URL.createObjectURL(new Blob(["<!doctype html>\n" + documentCopy.outerHTML],{type:"text/html;charset=utf-8"}));
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = "Lets-Make-a-Cake.html";
-      link.click();
-      setTimeout(()=>URL.revokeObjectURL(url),10000);
-      status.textContent = "النسخة المصدّرة جاهزة للرفع.";
-    } catch {
-      status.textContent = "تعذّر تصدير النسخة. جرّبي ملف فيديو أصغر.";
-    }
-  };
-}
-
 function asDataURL(file) {
   return new Promise((resolve,reject) => {
     const reader = new FileReader();
@@ -1952,7 +1636,7 @@ function translationControl(arabic) {
   wrapper.className = "translation";
   const button = document.createElement("button");
   button.type = "button";
-  button.textContent = "✎";
+  button.textContent = "ع";
   button.title = "Arabic translation";
   button.setAttribute("aria-label","Show Arabic translation");
   const answer = document.createElement("span");
@@ -2201,7 +1885,7 @@ function renderRecipeBook(move = 0) {
       (recipeBookWorksheets[page.id] || []).filter(file => !overrides[page.id]?.removedWorksheets?.includes(file.label)), video);
     const eggPage = page.id === "challenge";
     const cakeCaption = "The cake is ready! Can you put the recipe steps in order?";
-    content = '<div class="recipe-book-paper"><a class="edit-link recipe-book-edit" href="#edit-' + page.id + '">Edit this page’s media</a><p class="kicker">Page ' + (recipeBookIndex+1) + ' of ' + recipeBookPages.length + '</p><h1 tabindex="-1">' +
+    content = '<div class="recipe-book-paper"><p class="kicker">Page ' + (recipeBookIndex+1) + ' of ' + recipeBookPages.length + '</p><h1 tabindex="-1">' +
       escapeText(page.title) + '</h1>' +
       (page.id === "home" ? '<section aria-label="Chef Lulu’s welcome"><video controls playsinline preload="metadata" aria-label="Chef Lulu’s welcome" style="display:block;width:100%;margin:0 0 12px;border-radius:12px" src="https://lmstamal22-alt.github.io/amal-alagha/lulu-media-13da66330f7a91.mp4"></video><p>What ingredients can you see?' + listenButton("What ingredients can you see?","lulu") + '</p><details><summary>العربية</summary><span lang="ar" dir="rtl">شو المكوّنات اللي بتشوفوها؟</span></details></section>' : '') +
       (eggPage ? '<div class="book-photo-caption">' + chef() + '<p>' + escapeText(page.intro) + listenButton(page.intro,"lulu") + '</p></div>' + eggStepGallery() + resources : '') +
@@ -2257,23 +1941,19 @@ function navigate() {
   const page = window.location.hash.slice(1);
   if (page && page !== "home" && page !== "main") homeGreetingPlayed = false;
   const station = stations.find(item=>item.id===page);
-  const editing = page.startsWith("edit-") && editablePages.find(item=>item.id===page.slice(5));
-  document.querySelector(".top .edit-link").href = "#edit-" + (station?.id || editing?.id || (page === "map" ? "map" : "home"));
   if (station) {
     renderStation(station);
     greetLessonPage(station.id,activeStation(station).intro,mediaSource(station.id,"audio"));
   }
-  else if (editing) renderTeacher(editing.id);
   else if (page === "map") {
     renderMap();
     greetLessonPage("map",activeStation(kitchenMap).intro,mediaSource("map","audio"));
   }
   else if (page === "taste" || page === "farewell") { recipeBookIndex = recipeBookPages.findIndex(item => item.id === page); renderRecipeBook(); }
   else if (page === "recipe-book") renderRecipeBook();
-  else if (page === "teacher") renderTeacher();
   else if (page === "main") return;
   else renderHome();
-  lessonSidebar.hidden = Boolean(editing || page === "teacher");
+  lessonSidebar.hidden = false;
   if (!lessonSidebar.hidden) updateLessonSidebar(station?.id || (["map","recipe-book"].includes(page) ? page : "home"));
   window.scrollTo(0,0);
   main.focus({preventScroll:true});
