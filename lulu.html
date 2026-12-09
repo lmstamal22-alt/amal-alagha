@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head>
   <meta charset="utf-8">
-  <meta name="lulu-revision" content="book-video-2026-12-08">
+  <meta name="lulu-revision" content="keyword-highlights-2026-12-08">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="An interactive Grade 4 English lesson for Unit 11 of English for Palestine.">
   <title>Let’s Make a Cake!</title>
@@ -441,6 +441,14 @@ iframe{aspect-ratio:16/9}
 .map-card{position:relative}.map-card-link::after{content:"";position:absolute;inset:0}.map-card:focus-within{outline:2px solid #285e46}
 @media(prefers-reduced-motion:reduce){.chef-stage .chef.chef-photo.talking,.chef-stage .chef.chef-photo[data-mood="celebrate"]{animation:none}}
 .video-practice{margin:12px 0;padding:10px;border-top:1px solid #b7d1b9}.video-practice [role="group"]{display:flex;flex-wrap:wrap;gap:8px}.video-practice .task-notice:empty{display:none}
+.kw{color:inherit;font-weight:700;padding:0 .1em;border-radius:3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.kw-food{background:linear-gradient(transparent 55%,#cfe8c4 55%)}
+.kw-num{background:linear-gradient(transparent 55%,#f7da8e 55%)}
+.kw-act{background:linear-gradient(transparent 55%,#f4c8d4 55%)}
+.kw-much{background:#fde3a7;outline:1.5px solid #d9a441;outline-offset:1px}
+.kw-many{background:#cfe4f3;outline:1.5px solid #6d9bc3;outline-offset:1px}
+.kw-legend{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:6px 0 2px;font-size:.88rem;color:var(--muted)}
+.kw-legend mark{font-size:.95rem}
 </style>
 </head>
 <body>
@@ -1085,6 +1093,7 @@ function renderStation(raw) {
           <div class="actions"><button id="model" class="btn alt">Hear the teacher</button></div>
           <details id="model-text"><summary>Read the example</summary><p>${escapeText(station.model)}</p></details>
           <div class="recipe-slip"><strong>${station.id === "challenge" ? "New order" : "Chef’s order"}</strong><span>${recipeNotes[station.id]}</span>${listenButton(recipeNotes[station.id],"teacher")}</div>
+          <p class="kw-legend" aria-label="Colour key for key words"><span>Key words:</span><mark class="kw kw-food">ingredients</mark><mark class="kw kw-num">numbers</mark><mark class="kw kw-act">actions</mark>${station.id === "measure" ? '<mark class="kw kw-much">How much</mark><mark class="kw kw-many">How many</mark>' : ""}</p>
           <div id="order-tray" class="order-tray" aria-label="Steps finished for this order"></div>
           ${station.cards ? `<div class="choices" aria-label="Vocabulary cards">${station.cards.map(word => `<button class="choice vocab" data-word="${word}">${labelChoice(word,station.id === "ingredients")}</button>`).join("")}</div>` : ""}
           <div id="task"></div>
@@ -1792,10 +1801,49 @@ function addTranslations(root = main) {
   }
 }
 
+const keywordPattern = /\b(how much|how many|measuring cups?|flour|butter|sugar|milk|eggs?|cups?|bowl|spoon|dates|chocolate|oven|batter|one|two|three|six|\d+|put|add|mix|pour|crack|bake|measure|count|stir)\b/gi;
+const keywordAreas = ".task-text, .recipe-slip > span, #model-text p, .guide-copy p, .feedback, .lesson-photo figcaption, .recipe-book-paper p, .recipe-book-illustration figcaption, .egg-step-gallery figcaption, .cake-game-instruction, .cake-game-feedback, .welcome-note p, .sheet-header > p, .home-picture-text p, .home-mission li, #home-caption";
+function keywordClass(word) {
+  const value = word.toLowerCase();
+  if (value === "how much") return "kw-much";
+  if (value === "how many") return "kw-many";
+  if (/^(one|two|three|six|\d+)$/.test(value)) return "kw-num";
+  if (/^(put|add|mix|pour|crack|bake|measure|count|stir)$/.test(value)) return "kw-act";
+  return "kw-food";
+}
+function highlightKeywords(root = main) {
+  const walker = document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode(node) {
+      const parent = node.parentElement;
+      return !parent.closest(keywordAreas) || parent.closest(".translation, [lang=ar], button, a, mark, .kicker, .kw-legend, script, style")
+        ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
+    }});
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    for (const node of nodes) {
+      const text = node.data;
+      keywordPattern.lastIndex = 0;
+      if (!keywordPattern.test(text)) continue;
+      keywordPattern.lastIndex = 0;
+      const pieces = document.createDocumentFragment();
+      let last = 0;
+      for (const match of text.matchAll(keywordPattern)) {
+        pieces.append(text.slice(last,match.index));
+        const mark = document.createElement("mark");
+        mark.className = "kw " + keywordClass(match[0]);
+        mark.textContent = match[0];
+        pieces.append(mark);
+        last = match.index + match[0].length;
+      }
+      pieces.append(text.slice(last));
+      node.replaceWith(pieces);
+    }
+}
+
 // Stations insert new instructions and feedback as learners progress.
 const translationObserver = new MutationObserver(() => {
   translationObserver.disconnect();
   addTranslations();
+  highlightKeywords();
   translationObserver.observe(main,{childList:true,subtree:true,characterData:true});
 });
 translationObserver.observe(main,{childList:true,subtree:true,characterData:true});
