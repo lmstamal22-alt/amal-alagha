@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head>
   <meta charset="utf-8">
-  <meta name="lulu-revision" content="lulu-instant-feedback-2026-12-08">
+  <meta name="lulu-revision" content="lulu-short-feedback-2026-12-08">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="An interactive Grade 4 English lesson for Unit 11 of English for Palestine.">
   <title>Let’s Make a Cake!</title>
@@ -647,13 +647,13 @@ function talking(active) {
   main.querySelector(".chef")?.classList.toggle("talking",active);
 }
 
-const answerVideoFiles = ["./lulu-feedback-try-again-close", "./lulu-feedback-well-done-close"];
+const answerVideoFiles = ["./lulu-feedback-try-again", "./lulu-feedback-well-done"];
 const warmedAnswerVideos = new Map();
 if (location.protocol === "https:" || location.protocol === "http:") {
   for (const asset of answerVideoFiles) {
     const poster = new Image();
-    poster.src = asset + ".webp";
-    fetch(asset + ".mp4")
+    poster.src = asset + "-close.webp";
+    fetch(asset + "-short.mp4")
       .then(response => {
         if (!response.ok) throw new Error("Feedback video unavailable");
         return response.blob();
@@ -676,8 +676,8 @@ function showAnswerVideo(anchor, correct) {
   figure.className = "answer-celebration";
   const video = document.createElement("video");
   const asset = answerVideoFiles[Number(correct)];
-  video.src = warmedAnswerVideos.get(asset) || asset + ".mp4";
-  video.poster = asset + ".webp";
+  video.src = warmedAnswerVideos.get(asset) || asset + "-short.mp4";
+  video.poster = asset + "-close.webp";
   video.preload = "auto";
   video.controls = true;
   video.playsInline = true;
