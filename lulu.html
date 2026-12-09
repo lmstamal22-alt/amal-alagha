@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head>
   <meta charset="utf-8">
-  <meta name="lulu-revision" content="lulu-video-hover-2026-12-08">
+  <meta name="lulu-revision" content="lulu-quick-feedback-2026-12-08">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="An interactive Grade 4 English lesson for Unit 11 of English for Palestine.">
   <title>Let’s Make a Cake!</title>
@@ -660,8 +660,9 @@ function showAnswerVideo(anchor, correct) {
   const figure = document.createElement("figure");
   figure.className = "answer-celebration";
   const video = document.createElement("video");
-  video.src = correct ? "./lulu-media-ede24c717834ae.mp4" : "./lulu-media-375b47da8f842f.mp4";
-  video.preload = "none";
+  video.src = correct ? "./lulu-feedback-well-done-light.mp4" : "./lulu-feedback-try-again-light.mp4";
+  video.poster = images.lulu;
+  video.preload = "auto";
   video.controls = true;
   video.playsInline = true;
   video.muted = muted;
