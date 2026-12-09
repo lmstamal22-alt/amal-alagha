@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head>
   <meta charset="utf-8">
-  <meta name="lulu-revision" content="lulu-quick-feedback-2026-12-08">
+  <meta name="lulu-revision" content="lulu-close-feedback-2026-12-08">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="An interactive Grade 4 English lesson for Unit 11 of English for Palestine.">
   <title>Let’s Make a Cake!</title>
@@ -459,7 +459,7 @@ iframe{aspect-ratio:16/9}
 .kw-many{background:#cfe4f3;outline:1.5px solid #6d9bc3;outline-offset:1px}
 .kw-legend{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:6px 0 2px;font-size:.88rem;color:var(--muted)}
 .kw-legend mark{font-size:.95rem}
-.answer-celebration{margin:12px 0;max-width:min(100%,330px)}
+.answer-celebration{margin:12px 0;max-width:min(100%,220px)}
 .answer-celebration video{display:block;width:100%;max-height:220px;border-radius:14px;background:#221d19}
 </style>
 </head>
@@ -660,8 +660,8 @@ function showAnswerVideo(anchor, correct) {
   const figure = document.createElement("figure");
   figure.className = "answer-celebration";
   const video = document.createElement("video");
-  video.src = correct ? "./lulu-feedback-well-done-light.mp4" : "./lulu-feedback-try-again-light.mp4";
-  video.poster = images.lulu;
+  video.src = correct ? "./lulu-feedback-well-done-close.mp4" : "./lulu-feedback-try-again-close.mp4";
+  video.poster = correct ? "./lulu-feedback-well-done-close.webp" : "./lulu-feedback-try-again-close.webp";
   video.preload = "auto";
   video.controls = true;
   video.playsInline = true;
