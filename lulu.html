@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head>
   <meta charset="utf-8">
-  <meta name="lulu-revision" content="keyword-highlights-2026-12-08">
+  <meta name="lulu-revision" content="lulu-guided-practice-2026-12-08">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="An interactive Grade 4 English lesson for Unit 11 of English for Palestine.">
   <title>Let’s Make a Cake!</title>
@@ -431,15 +431,25 @@ iframe{aspect-ratio:16/9}
 .cake-game figure{margin:10px 0}.cake-game figure img{max-width:300px;width:100%;border-radius:12px}
 @media(max-width:520px){.cake-game-workspace{grid-template-columns:1fr}.cake-game-bowl{min-height:105px}.cake-game-actions{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
-.chef-photo-stage{position:relative}.chef-photo-reaction{position:absolute;z-index:2;inset:2px 4px auto auto;display:none;color:#164432;background:#fff;border:2px solid #72a786;border-radius:50%;width:1.7rem;height:1.7rem;text-align:center;font-weight:800;pointer-events:none}
-.chef-photo-stage:has(.chef[data-mood="hint"]) .chef-photo-reaction,.chef-photo-stage:has(.chef[data-mood="celebrate"]) .chef-photo-reaction{display:block}
+.chef-photo-stage{position:relative}
+.chef-photo-reaction{position:absolute;z-index:2;inset:2px 4px auto auto;display:none;color:#164432;background:#fff;border:2px solid #72a786;border-radius:50%;width:1.7rem;height:1.7rem;text-align:center;font-weight:800;pointer-events:none}
+.chef-photo-stage:has(.chef.talking,.chef[data-mood="hint"],.chef[data-mood="celebrate"]) .chef-photo-reaction{display:block}
+.chef-photo-stage:has(.chef.talking) .chef-photo-reaction::before{content:"♪"}
 .chef-photo-stage:has(.chef[data-mood="hint"]) .chef-photo-reaction::before{content:"?"}
 .chef-photo-stage:has(.chef[data-mood="celebrate"]) .chef-photo-reaction::before{content:"✓"}
+.chef-stage .chef.chef-photo{transform-origin:50% 90%}
 .chef-stage .chef.chef-photo.talking{animation:lulu-photo-talk 1s ease-in-out infinite}
-.chef-stage .chef.chef-photo[data-mood="celebrate"]{animation:chef-cheer .58s ease-out}
-@keyframes lulu-photo-talk{50%{transform:translateY(-3px) scale(1.02)}}
+.chef-stage .chef.chef-photo[data-mood="hint"]{animation:lulu-photo-think .65s ease-out}
+.chef-stage .chef.chef-photo[data-mood="celebrate"]{animation:lulu-photo-cheer .65s ease-out;box-shadow:0 0 0 3px #eac779}
+@keyframes lulu-photo-talk{50%{transform:translateY(-3px) rotate(1.2deg)}}
+@keyframes lulu-photo-think{45%{transform:rotate(-5deg)}}
+@keyframes lulu-photo-cheer{35%{transform:translateY(-9px) scale(1.04)}}
 .map-card{position:relative}.map-card-link::after{content:"";position:absolute;inset:0}.map-card:focus-within{outline:2px solid #285e46}
-@media(prefers-reduced-motion:reduce){.chef-stage .chef.chef-photo.talking,.chef-stage .chef.chef-photo[data-mood="celebrate"]{animation:none}}
+.cake-game-guide{display:grid;grid-template-columns:minmax(54px,78px) 1fr;gap:12px;align-items:center;margin:10px 0}
+.cake-game-guide .chef-stage{margin:0;padding:0;min-height:0}
+.cake-game-guide .chef-photo{width:100%;height:auto;margin:0}
+.station-reference{margin-top:14px}
+@media(prefers-reduced-motion:reduce){.chef-stage .chef.chef-photo{animation:none!important;transition:none!important}}
 .video-practice{margin:12px 0;padding:10px;border-top:1px solid #b7d1b9}.video-practice [role="group"]{display:flex;flex-wrap:wrap;gap:8px}.video-practice .task-notice:empty{display:none}
 .kw{color:inherit;font-weight:700;padding:0 .1em;border-radius:3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .kw-food{background:linear-gradient(transparent 55%,#cfe8c4 55%)}
@@ -754,8 +764,8 @@ function chef() {
   return `<div class="chef-stage chef-photo-stage"><span class="chef-photo-reaction" aria-hidden="true"></span><img class="chef chef-photo" src="${escapeText(images.lulu)}" alt="Chef Lulu"></div>`;
 }
 
-function chefMood(mood) {
-  const character = main.querySelector(".chef");
+function chefMood(mood, scope = main) {
+  const character = scope.querySelector(".chef");
   if (character && character.dataset.mood !== mood) character.dataset.mood = mood;
 }
 
@@ -1088,16 +1098,18 @@ function renderStation(raw) {
       </aside>
       <div>
         <section class="panel activity">
-          ${guideImage ? `<img class="dates" src="${escapeText(guideImage)}" alt="Lesson image">` : ""}
-          ${station.id === "palestine" ? `<img class="dates" src="${images.dates}" alt="Dates and date-filled cookies on ceramic plates"><details><summary>Look at the embroidery</summary><p>The red patterns beside the dates are inspired by Palestinian embroidery. This art is passed from one generation to the next.${listenButton("The red patterns beside the dates are inspired by Palestinian embroidery. This art is passed from one generation to the next.","teacher")} <a href="https://www.unesco.org/en/fieldoffice/ramallah/palestinian-embroidery" target="_blank" rel="noopener">Learn more at UNESCO</a>.</p></details>` : ""}
+          <p class="kw-legend" aria-label="Colour key for key words"><span>Key words:</span><mark class="kw kw-food">ingredients</mark><mark class="kw kw-num">numbers</mark><mark class="kw kw-act">actions</mark>${station.id === "measure" ? '<mark class="kw kw-much">How much</mark><mark class="kw kw-many">How many</mark>' : ""}</p>
+          <div id="task"></div>
+          <div id="order-tray" class="order-tray" aria-label="Steps finished for this order"></div>
+          <details class="station-reference"><summary>Recipe example and word cards</summary>
           <div class="actions"><button id="model" class="btn alt">Hear the teacher</button></div>
           <details id="model-text"><summary>Read the example</summary><p>${escapeText(station.model)}</p></details>
           <div class="recipe-slip"><strong>${station.id === "challenge" ? "New order" : "Chef’s order"}</strong><span>${recipeNotes[station.id]}</span>${listenButton(recipeNotes[station.id],"teacher")}</div>
-          <p class="kw-legend" aria-label="Colour key for key words"><span>Key words:</span><mark class="kw kw-food">ingredients</mark><mark class="kw kw-num">numbers</mark><mark class="kw kw-act">actions</mark>${station.id === "measure" ? '<mark class="kw kw-much">How much</mark><mark class="kw kw-many">How many</mark>' : ""}</p>
-          <div id="order-tray" class="order-tray" aria-label="Steps finished for this order"></div>
           ${station.cards ? `<div class="choices" aria-label="Vocabulary cards">${station.cards.map(word => `<button class="choice vocab" data-word="${word}">${labelChoice(word,station.id === "ingredients")}</button>`).join("")}</div>` : ""}
-          <div id="task"></div>
+          </details>
         </section>
+          ${guideImage ? `<img class="dates" src="${escapeText(guideImage)}" alt="Lesson image" loading="lazy">` : ""}
+          ${station.id === "palestine" ? `<img class="dates" src="${images.dates}" alt="Dates and date-filled cookies on ceramic plates" loading="lazy"><details><summary>Look at the embroidery</summary><p>The red patterns beside the dates are inspired by Palestinian embroidery. This art is passed from one generation to the next.${listenButton("The red patterns beside the dates are inspired by Palestinian embroidery. This art is passed from one generation to the next.","teacher")} <a href="https://www.unesco.org/en/fieldoffice/ramallah/palestinian-embroidery" target="_blank" rel="noopener">Learn more at UNESCO</a>.</p></details>` : ""}
         ${gallerySection(station.id,"station-pictures",["image"])}
         ${videoPanel}
         ${gallerySection(station.id,"",["video","file"])}
@@ -1257,7 +1269,7 @@ function renderActivity(station, stationIndex, listen) {
         if (retryCount >= 2) target.dataset.translationReady = "true";
         feedback.textContent = message + (retryCount > 1 ? " You can replay the instruction and read the teacher’s example." : "");
         listen(message, "lulu");
-        if (retryCount > 1) main.querySelector("#model-text").open = true;
+        if (retryCount > 1) { const model = main.querySelector("#model-text"); model.closest(".station-reference").open = true; model.open = true; }
         return;
       }
       target.dataset.translationReady = "true";
@@ -1920,7 +1932,7 @@ function cakeGameMarkup() {
   return `<section class="panel cake-game" aria-labelledby="cake-game-title">
     <h2 id="cake-game-title">Make Your Own Cake!</h2>
     <p>Drag an ingredient to the bowl or tap a button. Follow Lulu’s instructions one step at a time.</p>
-    <p class="cake-game-instruction"><strong data-cake-instruction></strong></p>
+    <div class="cake-game-guide">${chef()}<p class="cake-game-instruction"><strong data-cake-instruction></strong></p></div>
     <details><summary>العربية</summary><p data-cake-arabic lang="ar" dir="rtl"></p></details>
     <div class="cake-game-workspace">
       <div class="cake-game-actions">${Object.entries(cakeGameActions).map(([id,[icon,label]]) => `<button class="btn alt" type="button" data-cake-action="${id}" draggable="true"><span aria-hidden="true">${icon}</span> ${label}</button>`).join("")}</div>
@@ -1963,6 +1975,7 @@ function mountCakeGame() {
    if (!update) return;
    if (update.error) {
      const step = cakeGameSteps[state.step];
+     chefMood("hint",panel);
      render("Try again. " + step[2] + " / جربوا مرة ثانية. " + step[3],true);
      return;
    }
@@ -1971,6 +1984,7 @@ function mountCakeGame() {
    state = update;
    const message = sameStep ? "Good! " + state.count + " of " + total + (name === "egg" ? " eggs." : " cups.") :
      (state.step === cakeGameSteps.length ? "Well done, little chef! / أحسنتم يا شيفات!" : "Good job! Now try the next step. / أحسنتم! يلا عالخطوة التالية.");
+   chefMood(sameStep ? "ready" : "celebrate",panel);
    render(message);
    if (state.step === cakeGameSteps.length) find("[data-cake-reset]").focus();
  };
