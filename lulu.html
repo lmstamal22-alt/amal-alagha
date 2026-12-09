@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head>
   <meta charset="utf-8">
-  <meta name="lulu-revision" content="lulu-close-feedback-2026-12-08">
+  <meta name="lulu-revision" content="lulu-instant-feedback-2026-12-08">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="An interactive Grade 4 English lesson for Unit 11 of English for Palestine.">
   <title>Let’s Make a Cake!</title>
@@ -647,6 +647,21 @@ function talking(active) {
   main.querySelector(".chef")?.classList.toggle("talking",active);
 }
 
+const answerVideoFiles = ["./lulu-feedback-try-again-close", "./lulu-feedback-well-done-close"];
+const warmedAnswerVideos = new Map();
+if (location.protocol === "https:" || location.protocol === "http:") {
+  for (const asset of answerVideoFiles) {
+    const poster = new Image();
+    poster.src = asset + ".webp";
+    fetch(asset + ".mp4")
+      .then(response => {
+        if (!response.ok) throw new Error("Feedback video unavailable");
+        return response.blob();
+      })
+      .then(blob => warmedAnswerVideos.set(asset, URL.createObjectURL(blob)))
+      .catch(() => {});
+  }
+}
 let answerCelebration;
 function clearAnswerCelebration() {
   answerCelebration?.querySelector("video")?.pause();
@@ -660,8 +675,9 @@ function showAnswerVideo(anchor, correct) {
   const figure = document.createElement("figure");
   figure.className = "answer-celebration";
   const video = document.createElement("video");
-  video.src = correct ? "./lulu-feedback-well-done-close.mp4" : "./lulu-feedback-try-again-close.mp4";
-  video.poster = correct ? "./lulu-feedback-well-done-close.webp" : "./lulu-feedback-try-again-close.webp";
+  const asset = answerVideoFiles[Number(correct)];
+  video.src = warmedAnswerVideos.get(asset) || asset + ".mp4";
+  video.poster = asset + ".webp";
   video.preload = "auto";
   video.controls = true;
   video.playsInline = true;
@@ -673,9 +689,15 @@ function showAnswerVideo(anchor, correct) {
   figure.append(video,caption);
   anchor.after(figure);
   answerCelebration = figure;
-  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    video.play().catch(() => {});
-  }
+  video.addEventListener("ended", () => {
+    if (answerCelebration === figure) clearAnswerCelebration();
+  }, {once:true});
+  video.play().catch(error => {
+    if (error.name === "NotAllowedError" && !video.muted && figure.isConnected) {
+      video.muted = true;
+      video.play().catch(() => {});
+    }
+  });
 }
 
 function stopSound(exceptVideo) {
@@ -1217,6 +1239,7 @@ function renderActivity(station, stationIndex, listen) {
     const sequence = task.type === "sequence";
     const writing = task.type === "write";
     const usesBowl = Boolean(task.count || task.bowl || bowlItems.length);
+    const directAnswer = !sequence && !task.count && !writing && task.correct.length === 1;
     target.innerHTML = `<hr style="border:0;border-top:1px solid var(--line);margin:20px 0">
       <p class="kicker">Task ${position+1} of ${station.tasks.length}</p>
       <h2>${sequence ? "Build the recipe" : writing ? "Write what you hear" : task.count ? "Add to the bowl" : "Listen and choose"}</h2>
@@ -1226,7 +1249,7 @@ function renderActivity(station, stationIndex, listen) {
       ${sequence ? '<ol class="sequence" aria-label="Your recipe steps"></ol>' : ""}
       ${writing ? '<label for="written">Write the number</label><input id="written" type="text" autocomplete="off">' :
       `<div class="choices">${task.choices.map((choice,i) => `<span class="answer-option"><button class="choice answer" data-index="${i}" aria-pressed="false"${usesBowl && !sequence ? ' draggable="true"' : ""}>${choiceDisplay(task,choice,station.id === "ingredients")}</button></span>`).join("")}</div>`}
-      <div class="actions"><button id="check" class="btn">Check</button><button id="advance" class="btn" hidden>Continue</button></div>
+      <div class="actions"><button id="check" class="btn"${directAnswer ? " hidden" : ""}>Check</button><button id="advance" class="btn" hidden>Continue</button></div>
       <p class="feedback" id="feedback" role="status"></p>`;
     const feedback = target.querySelector("#feedback");
     const check = target.querySelector("#check");
@@ -1270,7 +1293,8 @@ function renderActivity(station, stationIndex, listen) {
       if (prior >= 0) selection.splice(prior,1);
       else selection.push(i);
       drawSelection();
-      if (sequence) (choices.find(button => !button.disabled) || check).focus();
+      if (directAnswer) answer();
+      else if (sequence) (choices.find(button => !button.disabled) || check).focus();
     });
     if (bowl && !sequence) {
       choices.forEach((choice,i) => choice.ondragstart = event => {
