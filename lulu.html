@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head>
   <meta charset="utf-8">
-  <meta name="lulu-revision" content="lulu-answer-celebration-2026-12-08">
+  <meta name="lulu-revision" content="lulu-answer-videos-2026-12-08">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="An interactive Grade 4 English lesson for Unit 11 of English for Palestine.">
   <title>Let’s Make a Cake!</title>
@@ -653,21 +653,22 @@ function clearAnswerCelebration() {
   answerCelebration?.remove();
   answerCelebration = undefined;
 }
-function showAnswerCelebration(anchor) {
+function showAnswerVideo(anchor, correct) {
   clearAnswerCelebration();
   stopSound();
   main.querySelectorAll("video").forEach(video => video.pause());
   const figure = document.createElement("figure");
   figure.className = "answer-celebration";
   const video = document.createElement("video");
-  video.src = "./lulu-media-ede24c717834ae.mp4";
+  video.src = correct ? "./lulu-media-ede24c717834ae.mp4" : "./lulu-media-375b47da8f842f.mp4";
   video.preload = "none";
   video.controls = true;
   video.playsInline = true;
   video.muted = muted;
-  video.setAttribute("aria-label","Lulu says: Well done, little chef!");
+  const message = correct ? "Well done, little chef!" : "Try again. I’ll help you!";
+  video.setAttribute("aria-label","Lulu says: " + message);
   const caption = document.createElement("figcaption");
-  caption.textContent = "Well done, little chef!";
+  caption.textContent = message;
   figure.append(video,caption);
   anchor.after(figure);
   answerCelebration = figure;
@@ -1077,8 +1078,7 @@ function checkVideoPractice(event) {
  const feedback = group.querySelector("[role=status]");
  feedback.textContent=correct?"Good job! "+item[1][item[2]]+".":"Try again. "+item[3];
  chefMood(correct?"celebrate":"hint");
- if (correct) showAnswerCelebration(feedback);
- else clearAnswerCelebration();
+ showAnswerVideo(feedback,correct);
 }
 main.addEventListener("click",checkVideoPractice);
 
@@ -1165,8 +1165,7 @@ function renderStation(raw) {
     const correct = actual === edits.videoAnswer?.trim().toLowerCase();
     const feedback = mediaQuestion.querySelector("[role=status]");
     feedback.textContent = correct ? "Correct!" : "Watch that part again and try once more.";
-    if (correct) showAnswerCelebration(feedback);
-    else clearAnswerCelebration();
+    showAnswerVideo(feedback,correct);
   };
   renderActivity(station, index, listen);
 }
@@ -1307,7 +1306,7 @@ function renderActivity(station, stationIndex, listen) {
         const message = countFeedback + correction + task.hint;
         if (retryCount >= 2) target.dataset.translationReady = "true";
         feedback.textContent = message + (retryCount > 1 ? " You can replay the instruction and read the teacher’s example." : "");
-        listen(message, "lulu");
+        showAnswerVideo(feedback,false);
         if (retryCount > 1) { const model = main.querySelector("#model-text"); model.closest(".station-reference").open = true; model.open = true; }
         return;
       }
@@ -1321,7 +1320,7 @@ function renderActivity(station, stationIndex, listen) {
       main.querySelector("#order-tray").append(stamp);
       feedback.classList.add("good");
       feedback.textContent = task.success || (task.count ? `Great! You added ${task.count} eggs.` : "Well done!");
-      showAnswerCelebration(feedback);
+      showAnswerVideo(feedback,true);
       check.hidden = true;
       advance.hidden = false;
       choices.forEach(button => button.disabled = true);
@@ -2015,9 +2014,9 @@ function mountCakeGame() {
    if (!update) return;
    if (update.error) {
      const step = cakeGameSteps[state.step];
-     clearAnswerCelebration();
      chefMood("hint",panel);
      render("Try again. " + step[2] + " / جربوا مرة ثانية. " + step[3],true);
+     showAnswerVideo(feedback,false);
      return;
    }
    const [name,total] = cakeGameSteps[state.step];
@@ -2027,7 +2026,7 @@ function mountCakeGame() {
      (state.step === cakeGameSteps.length ? "Well done, little chef! / أحسنتم يا شيفات!" : "Good job! Now try the next step. / أحسنتم! يلا عالخطوة التالية.");
    chefMood(sameStep ? "ready" : "celebrate",panel);
    render(message);
-   showAnswerCelebration(feedback);
+   showAnswerVideo(feedback,true);
    if (state.step === cakeGameSteps.length) find("[data-cake-reset]").focus();
  };
  controls.forEach(button => {
