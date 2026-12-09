@@ -429,6 +429,38 @@ iframe{aspect-ratio:16/9}
 .cake-game-feedback[data-error="true"]{color:#9a3412}
 .cake-game figure{margin:10px 0}.cake-game figure img{max-width:300px;width:100%;border-radius:12px}
 @media(max-width:520px){.cake-game-workspace{grid-template-columns:1fr}.cake-game-bowl{min-height:105px}.cake-game-actions{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Mayer: embodiment (Lulu reacts) */
+.chef-frame{position:relative;display:block;width:100%;max-width:138px;margin:auto}
+.guide .chef-frame{max-width:148px}
+.chef-stage .chef.chef-photo{transform-origin:50% 92%;animation:lulu-breathe 4.5s ease-in-out infinite}
+.chef-stage .chef.chef-photo[data-mood=welcome]{animation:lulu-wave .5s ease-in-out 4 alternate}
+.chef-stage .chef.chef-photo[data-mood=hint]{animation:lulu-think .7s ease-in-out 1 both}
+.chef-stage .chef.chef-photo[data-mood=celebrate]{animation:lulu-cheer .65s ease-out 2;box-shadow:0 0 0 4px #f3d98f,0 0 24px #f3d98fcc}
+.chef-stage .chef.chef-photo.talking:not([data-mood=hint]):not([data-mood=celebrate]){animation:lulu-talk .38s ease-in-out infinite alternate}
+.chef-badge{position:absolute;top:-8px;inset-inline-end:-10px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font:800 19px/1 Arial,sans-serif;background:#fff;opacity:0;transform:scale(.3);transition:opacity .2s,transform .25s;box-shadow:0 2px 7px #4d281840;pointer-events:none}
+.chef[data-mood=hint]+.chef-badge{opacity:1;transform:none;background:#f6dbe5;color:#833b55}
+.chef[data-mood=hint]+.chef-badge::before{content:"?"}
+.chef[data-mood=celebrate]+.chef-badge{opacity:1;transform:none;background:#e3f2e2;color:#2d5a31;animation:badge-pop .45s ease-out}
+.chef[data-mood=celebrate]+.chef-badge::before{content:"✓"}
+.chef.talking:not([data-mood=hint]):not([data-mood=celebrate])+.chef-badge{opacity:1;transform:none;background:#fff8e7;color:#6d4419}
+.chef.talking:not([data-mood=hint]):not([data-mood=celebrate])+.chef-badge::before{content:"♪";animation:note-bob .5s ease-in-out infinite alternate}
+@keyframes lulu-breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes lulu-talk{from{transform:rotate(-1.5deg) scale(1)}to{transform:rotate(1.5deg) scale(1.03)}}
+@keyframes lulu-wave{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+@keyframes lulu-think{0%{transform:rotate(0)}40%{transform:rotate(-6deg) translateX(-3px)}100%{transform:rotate(-3deg)}}
+@keyframes lulu-cheer{0%,100%{transform:translateY(0) scale(1)}35%{transform:translateY(-12px) scale(1.06) rotate(-3deg)}65%{transform:translateY(-4px) rotate(3deg)}}
+@keyframes badge-pop{0%{transform:scale(.3)}70%{transform:scale(1.25)}100%{transform:scale(1)}}
+@keyframes note-bob{from{transform:translateY(1px)}to{transform:translateY(-2px)}}
+@media(prefers-reduced-motion:reduce){.chef-stage .chef.chef-photo,.chef-badge,.chef-badge::before{animation:none!important;transition:none!important}}
+/* Mayer: signaling (key words) */
+mark.kw{color:inherit;font-weight:700;padding:0 .1em;border-radius:3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+mark.kw-food{background:linear-gradient(transparent 55%,#cfe8c4 55%)}
+mark.kw-num{background:linear-gradient(transparent 55%,#f7da8e 55%)}
+mark.kw-act{background:linear-gradient(transparent 55%,#f4c8d4 55%)}
+mark.kw-much{background:#fde3a7;outline:1.5px solid #d9a441;outline-offset:1px}
+mark.kw-many{background:#cfe4f3;outline:1.5px solid #6d9bc3;outline-offset:1px}
+.kw-legend{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:6px 0 2px;font-size:.88rem;color:var(--muted)}
+.kw-legend mark{font-size:.95rem}
 </style>
 </head>
 <body>
@@ -709,7 +741,7 @@ const bookFarewell = {id:"farewell",title:"You’re a Little Chef!",intro:"We ma
 const editablePages = [kitchenHome, kitchenMap, ...stations, cakeTasting, bookFarewell];
 
 function chef() {
-  return `<div class="chef-stage chef-photo-stage"><img class="chef chef-photo" src="${escapeText(images.lulu)}" alt="Chef Lulu"></div>`;
+  return `<div class="chef-stage chef-photo-stage"><span class="chef-frame"><img class="chef chef-photo" src="${escapeText(images.lulu)}" alt="Chef Lulu"><span class="chef-badge" aria-hidden="true"></span></span></div>`;
 }
 
 function chefMood(mood) {
@@ -1007,7 +1039,6 @@ function renderStation(raw) {
           <p class="task-notice" id="audio-note" role="status"></p></div>
       </aside>
       <div>
-        ${gallerySection(station.id,"station-pictures",["image"])}
         ${edits.videoPosition !== "after" ? videoPanel : ""}
         <section class="panel activity">
           ${guideImage ? `<img class="dates" src="${escapeText(guideImage)}" alt="Lesson image">` : ""}
@@ -1015,11 +1046,13 @@ function renderStation(raw) {
           <div class="actions"><button id="model" class="btn alt">Hear the teacher</button></div>
           <details id="model-text"><summary>Read the example</summary><p>${escapeText(station.model)}</p></details>
           <div class="recipe-slip"><strong>${station.id === "challenge" ? "New order" : "Chef’s order"}</strong><span>${recipeNotes[station.id]}</span>${listenButton(recipeNotes[station.id],"teacher")}</div>
+          <p class="kw-legend" aria-label="Colour key for key words"><span>Key words:</span><mark class="kw kw-food">ingredients</mark><mark class="kw kw-num">numbers</mark><mark class="kw kw-act">actions</mark>${station.id === "measure" ? '<mark class="kw kw-much">How much</mark><mark class="kw kw-many">How many</mark>' : ""}</p>
           <div id="order-tray" class="order-tray" aria-label="Steps finished for this order"></div>
           ${station.cards ? `<div class="choices" aria-label="Vocabulary cards">${station.cards.map(word => `<button class="choice vocab" data-word="${word}">${labelChoice(word,station.id === "ingredients")}</button>`).join("")}</div>` : ""}
           <div id="task"></div>
         </section>
         ${edits.videoPosition === "after" ? videoPanel : ""}
+        ${gallerySection(station.id,"station-pictures",["image"])}
         ${gallerySection(station.id,"",["video","file"])}
         ${station.id === "ingredients" ? '<div class="recipe-book-entry"><a class="btn" href="#recipe-book"><span aria-hidden="true">📖</span> Open the Recipe Book</a></div>' : ""}
       </div>
@@ -1691,10 +1724,52 @@ function addTranslations(root = main) {
   }
 }
 
+// Mayer's signaling principle: colour the target words of the lesson.
+const keywordPattern = /\b(how much|how many|measuring cups?|flour|butter|sugar|milk|eggs?|cups?|bowl|spoon|dates|chocolate|oven|batter|one|two|three|six|\d+|put|add|mix|pour|crack|bake|measure|count|stir)\b/gi;
+const keywordAreas = ".task-text, .recipe-slip > span, #model-text p, .guide-copy p, .feedback, .lesson-photo figcaption, .recipe-book-paper p, .recipe-book-illustration figcaption, .egg-step-gallery figcaption, .cake-game-instruction, .cake-game-feedback, .welcome-note p, .sheet-header > p, .home-picture-text p, #home-caption";
+function keywordClass(word) {
+  const value = word.toLowerCase();
+  if (value === "how much") return "kw-much";
+  if (value === "how many") return "kw-many";
+  if (/^(one|two|three|six|\d+)$/.test(value)) return "kw-num";
+  if (/^(put|add|mix|pour|crack|bake|measure|count|stir)$/.test(value)) return "kw-act";
+  return "kw-food";
+}
+function highlightKeywords(root = main) {
+  root.querySelectorAll(keywordAreas).forEach(area => {
+    if (area.closest(".kicker, .kw-legend")) return;
+    const walker = document.createTreeWalker(area,NodeFilter.SHOW_TEXT,{acceptNode(node) {
+      return node.parentElement.closest(".translation, [lang=ar], button, a, mark, .kicker, script, style")
+        ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
+    }});
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    for (const node of nodes) {
+      const text = node.data;
+      keywordPattern.lastIndex = 0;
+      if (!keywordPattern.test(text)) continue;
+      keywordPattern.lastIndex = 0;
+      const pieces = document.createDocumentFragment();
+      let last = 0;
+      for (const match of text.matchAll(keywordPattern)) {
+        pieces.append(text.slice(last,match.index));
+        const mark = document.createElement("mark");
+        mark.className = "kw " + keywordClass(match[0]);
+        mark.textContent = match[0];
+        pieces.append(mark);
+        last = match.index + match[0].length;
+      }
+      pieces.append(text.slice(last));
+      node.replaceWith(pieces);
+    }
+  });
+}
+
 // Stations insert new instructions and feedback as learners progress.
 const translationObserver = new MutationObserver(() => {
   translationObserver.disconnect();
   addTranslations();
+  highlightKeywords();
   translationObserver.observe(main,{childList:true,subtree:true,characterData:true});
 });
 translationObserver.observe(main,{childList:true,subtree:true,characterData:true});
