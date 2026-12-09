@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head>
   <meta charset="utf-8">
-  <meta name="lulu-revision" content="review-2026-12-08">
+  <meta name="lulu-revision" content="book-video-2026-12-08">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="An interactive Grade 4 English lesson for Unit 11 of English for Palestine.">
   <title>Let’s Make a Cake!</title>
@@ -2000,13 +2000,13 @@ function renderRecipeBook(move = 0) {
   } else {
     const uploadedImage = mediaSource(page.id,"image");
     const video = getVideoMarkup(mediaSource(page.id,"video"));
-    const resources = gallerySection(page.id,"",["image","video","file"],
+    const resources = gallerySection(page.id,"",page.id === "home" ? ["image","file"] : ["image","video","file"],
       (recipeBookWorksheets[page.id] || []).filter(file => !overrides[page.id]?.removedWorksheets?.includes(file.label)), video);
     const eggPage = page.id === "challenge";
     const cakeCaption = "The cake is ready! Can you put the recipe steps in order?";
     content = '<div class="recipe-book-paper"><p class="kicker">Page ' + (recipeBookIndex+1) + ' of ' + recipeBookPages.length + '</p><h1 tabindex="-1">' +
       escapeText(page.title) + '</h1>' +
-      (page.id === "home" ? '<section aria-label="Chef Lulu’s welcome"><video controls playsinline preload="none" aria-label="Chef Lulu’s welcome" style="display:block;width:100%;margin:0 0 12px;border-radius:12px" src="./lulu-media-13da66330f7a91.mp4"></video><p>What ingredients can you see?' + listenButton("What ingredients can you see?","lulu") + '</p><details><summary>العربية</summary><span lang="ar" dir="rtl">شو المكوّنات اللي بتشوفوها؟</span></details>' + videoPracticeMarkup("book-welcome") + '</section>' : '') +
+      (page.id === "home" ? '<section aria-label="Chef Lulu’s welcome"><video controls playsinline preload="none" aria-label="Chef Lulu’s welcome" style="display:block;width:100%;margin:0 0 12px;border-radius:12px" src="./lulu-media-1dfd6e7b6760ae.mp4"></video><p>What ingredients can you see?' + listenButton("What ingredients can you see?","lulu") + '</p><details><summary>العربية</summary><span lang="ar" dir="rtl">شو المكوّنات اللي بتشوفوها؟</span></details>' + videoPracticeMarkup("book-welcome") + '</section>' : '') +
       (eggPage ? '<div class="book-photo-caption">' + chef() + '<p>' + escapeText(page.intro) + listenButton(page.intro,"lulu") + '</p></div>' + eggStepGallery() + resources : '') +
       (recipeBookIllustrations[page.id] ? '<figure class="recipe-book-illustration"><img fetchpriority="high" src="' +
         recipeBookIllustrations[page.id] + '" alt="' + escapeText(page.alt) + '"><figcaption class="book-photo-caption">' + chef() + '<div><strong>Chef Lulu</strong><p>' + escapeText(eggPage ? cakeCaption : page.intro) + '</p>' + listenButton(eggPage ? cakeCaption : page.intro,"lulu") + '</div>' +
