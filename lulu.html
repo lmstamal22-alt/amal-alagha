@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head>
   <meta charset="utf-8">
-  <meta name="lulu-revision" content="lulu-answer-videos-2026-12-08">
+  <meta name="lulu-revision" content="lulu-video-hover-2026-12-08">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="An interactive Grade 4 English lesson for Unit 11 of English for Palestine.">
   <title>Let’s Make a Cake!</title>
@@ -2206,7 +2206,7 @@ const enableLessonAudio = () => {
 document.addEventListener("click",enableLessonAudio,true);
 document.addEventListener("keydown",enableLessonAudio,true);
 const mouseVideo = event => event.pointerType === "mouse" && event.target instanceof HTMLVideoElement
-  && event.target.controls && !event.target.closest(".answer-celebration") && !event.target.contains(event.relatedTarget);
+  && event.target.controls && !event.target.contains(event.relatedTarget);
 main.addEventListener("pointerover", event => {
   if (!mouseVideo(event)) return;
   const video = event.target;
@@ -2214,7 +2214,7 @@ main.addEventListener("pointerover", event => {
   const sound = video.muted;
   hoverVideos.set(video,sound);
   stopSound();
-  video.muted = !lessonAudioReady;
+  video.muted = muted || !lessonAudioReady;
   const playPreview = async () => {
     try { await video.play(); }
     catch (error) {
