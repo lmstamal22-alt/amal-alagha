@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head>
   <meta charset="utf-8">
-  <meta name="lulu-revision" content="lulu-real-paper-2026-12-10">
+  <meta name="lulu-revision" content="lulu-cake-order-2026-12-10">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="An interactive Grade 4 English lesson for Unit 11 of English for Palestine.">
   <title>Let’s Make a Cake!</title>
@@ -2165,7 +2165,7 @@ function renderRecipeBook(move = 0) {
       (uploadedImage ? '<img class="recipe-book-upload" src="'+escapeText(uploadedImage)+'" alt="Lesson picture">' : '') +
       (eggPage ? '' : resources) +
       (page.id === "taste" ? '<fieldset class="panel"><legend>Which cake would you like to try?</legend><details><summary>العربية</summary><p lang="ar" dir="rtl">أي كيكة بتحبوا تذوقوا؟</p></details><label><input type="radio" name="cake-preference" value="chocolate"> Chocolate</label> <label><input type="radio" name="cake-preference" value="vanilla"> Vanilla</label></fieldset>' : '') +
-      (page.id === "farewell" ? cakeGameMarkup() + '<p><a class="btn" href="#home">Back to Home</a></p>' : '') + '</div>';
+      (page.id === "farewell" ? cakeGameMarkup() + '<p><a href="lulu-cake-game.html" class="btn recipe-game-btn">Play Lulu’s Cake Order</a></p><p><a class="btn" href="#home">Back to Home</a></p>' : '') + '</div>';
   }
   const corner = next ? '<button type="button" class="book-fold" data-book-turn="1" aria-label="Turn to the next page" title="Next Page"></button>' :
     '<span class="book-fold book-fold-end" aria-hidden="true"></span>';

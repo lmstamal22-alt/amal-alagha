@@ -1,0 +1,2376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lulu’s Cake Order — Unit 11: Let’s Make a Cake</title>
+  <style>
+    /* =====================================================================
+       WARM KITCHEN DESIGN TOKENS & ACCESSIBLE RESET
+       ===================================================================== */
+    :root {
+      --wall-cream: #fff9eb;
+      --wall-warm: #fef0d3;
+      --tile-light: #fffdf8;
+      --tile-border: #f0dfc2;
+      --wood-light: #e2a76f;
+      --wood-mid: #c88447;
+      --wood-dark: #8c5220;
+      --card-bg: #fffdf9;
+      --card-border: #ebd4b0;
+      --ink-dark: #3b2615;
+      --ink-soft: #6e4e34;
+      --accent-berry: #d94e67;
+      --accent-berry-dark: #b3364d;
+      --accent-mint: #2f9e66;
+      --accent-mint-bg: #e6f7ee;
+      --accent-gold: #f59e0b;
+      --accent-gold-bg: #fef3c7;
+      --accent-blue: #2b7de9;
+      --bowl-outer: #d95d67;
+      --bowl-rim: #f2848d;
+      --bowl-inner: #f5ebe0;
+      --shadow-soft: 0 8px 20px rgba(84, 48, 18, 0.12);
+      --shadow-card: 0 6px 0 #d9be96, 0 12px 24px rgba(84, 48, 18, 0.14);
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+      --font-main: "Trebuchet MS", "Segoe UI", "Rounded Mplus 1c", system-ui, -apple-system, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      font-family: var(--font-main);
+      color: var(--ink-dark);
+      background-color: var(--wall-cream);
+      /* Warm tiled kitchen backsplash pattern */
+      background-image:
+        linear-gradient(to bottom, rgba(255, 249, 235, 0.72), rgba(254, 240, 211, 0.9)),
+        linear-gradient(90deg, var(--tile-border) 1px, transparent 1px),
+        linear-gradient(var(--tile-border) 1px, transparent 1px);
+      background-size: 100% 100%, 48px 48px, 48px 48px;
+      overflow-x: hidden;
+    }
+
+    /* Respect reduced-motion preferences globally */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* =====================================================================
+       HEADER BAR
+       ===================================================================== */
+    .kitchen-header {
+      background: linear-gradient(180deg, #9e5d27 0%, #7d4518 100%);
+      color: #fffaf0;
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 4px solid #592f0d;
+      box-shadow: 0 4px 12px rgba(59, 38, 21, 0.2);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .unit-badge {
+      background: #ffd166;
+      color: #4a2a0c;
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.3px;
+      box-shadow: 0 2px 0 #c9921e;
+      white-space: nowrap;
+    }
+
+    .game-title {
+      margin: 0;
+      font-size: clamp(1.1rem, 2.5vw, 1.45rem);
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      text-shadow: 0 2px 0 rgba(0, 0, 0, 0.25);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      appearance: none;
+      border: 2px solid #f7d9a8;
+      background: #fff8eb;
+      color: var(--ink-dark);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 8px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 3px 0 #c79c63;
+      transition: transform 0.12s ease, background-color 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      background: #ffefd1;
+    }
+
+    .icon-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #c79c63;
+    }
+
+    .icon-btn:focus-visible,
+    .ingredient-card:focus-visible,
+    .choice-btn:focus-visible,
+    .primary-btn:focus-visible,
+    .secondary-btn:focus-visible,
+    .arabic-btn:focus-visible {
+      outline: 3px solid var(--accent-blue);
+      outline-offset: 3px;
+    }
+
+    /* =====================================================================
+       MAIN KITCHEN WORKSPACE LAYOUT
+       ===================================================================== */
+    .kitchen-stage {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 16px 14px 28px;
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      grid-template-rows: auto auto;
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (max-width: 880px) {
+      .kitchen-stage {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* =====================================================================
+       RECIPE CARD (LEFT / TOP)
+       ===================================================================== */
+    .recipe-card {
+      background: var(--card-bg);
+      border: 3px solid var(--card-border);
+      border-radius: var(--radius-lg);
+      padding: 16px 16px 18px;
+      box-shadow: var(--shadow-card);
+      position: relative;
+      /* Subtle lined notepad feel */
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 39px,
+        #f5ead6 40px
+      );
+    }
+
+    .recipe-pin {
+      width: 18px;
+      height: 18px;
+      background: radial-gradient(circle at 35% 35%, #ff8fa3, #c9184a);
+      border-radius: 50%;
+      margin: -6px auto 6px;
+      box-shadow: 0 3px 5px rgba(0, 0, 0, 0.25);
+    }
+
+    .recipe-header {
+      text-align: center;
+      border-bottom: 2px dashed #dfc298;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+    }
+
+    .recipe-header h2 {
+      margin: 0;
+      font-size: 1.15rem;
+      color: var(--wood-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .recipe-subtitle {
+      margin: 3px 0 0;
+      font-size: 0.82rem;
+      color: var(--ink-soft);
+      font-weight: 600;
+    }
+
+    .recipe-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .recipe-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 10px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 253, 249, 0.85);
+      border: 2px solid transparent;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--ink-dark);
+      transition: all 0.2s ease;
+    }
+
+    .recipe-item.is-active {
+      background: var(--accent-gold-bg);
+      border-color: var(--accent-gold);
+      transform: scale(1.02);
+    }
+
+    .recipe-item.is-done {
+      background: var(--accent-mint-bg);
+      border-color: #9be0bc;
+      color: #1d6942;
+    }
+
+    .check-box {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      border: 2px solid #c9a87c;
+      background: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 0.95rem;
+      font-weight: 900;
+      color: #fff;
+      transition: all 0.2s ease;
+    }
+
+    .recipe-item.is-done .check-box {
+      background: var(--accent-mint);
+      border-color: var(--accent-mint);
+    }
+
+    .recipe-qty-pill {
+      margin-left: auto;
+      font-size: 0.78rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #f3e4cb;
+      color: var(--wood-dark);
+      font-weight: 800;
+    }
+
+    .recipe-item.is-done .recipe-qty-pill {
+      background: #bfead3;
+      color: #175736;
+    }
+
+    @media (max-width: 880px) {
+      .recipe-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+        gap: 6px;
+      }
+      .recipe-item {
+        padding: 6px 8px;
+        font-size: 0.88rem;
+      }
+    }
+
+    /* =====================================================================
+       CENTER COUNTERTOP STAGE (LULU + SPEECH + MIXING BOWL)
+       ===================================================================== */
+    .center-counter {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Chef Lulu & Dialogue Banner */
+    .lulu-dialogue-card {
+      background: var(--card-bg);
+      border: 3px solid var(--card-border);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      position: relative;
+    }
+
+    @media (max-width: 560px) {
+      .lulu-dialogue-card {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+
+    .lulu-avatar-frame {
+      width: 108px;
+      height: 108px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 50% 35%, #fff5dc, #f7d9a3);
+      border: 4px solid #e6a95c;
+      box-shadow: 0 5px 12px rgba(92, 54, 20, 0.16);
+      flex-shrink: 0;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .lulu-avatar-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .lulu-speech-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .lulu-tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .chef-name-pill {
+      background: #ffe5ec;
+      color: #a32643;
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1.5px solid #f7b2c4;
+    }
+
+    .speech-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .listen-btn {
+      appearance: none;
+      border: 2px solid #63a4ff;
+      background: #eaf3ff;
+      color: #164e9e;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.86rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 2px 0 #9cc4ff;
+      transition: transform 0.12s ease, background-color 0.15s ease;
+    }
+
+    .listen-btn:hover {
+      background: #d7e8ff;
+    }
+
+    .listen-btn:active {
+      transform: translateY(2px);
+    }
+
+    .arabic-btn {
+      appearance: none;
+      border: 2px solid #d97706;
+      background: #fef3c7;
+      color: #92400e;
+      font-family: inherit;
+      font-weight: 900;
+      font-size: 1rem;
+      min-width: 38px;
+      height: 36px;
+      padding: 0 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      box-shadow: 0 2px 0 #eab308;
+      animation: popIn 0.25s ease;
+    }
+
+    .arabic-btn:hover {
+      background: #fde68a;
+    }
+
+    .lulu-instruction-text {
+      margin: 0;
+      font-size: clamp(1.08rem, 2.2vw, 1.32rem);
+      font-weight: 800;
+      line-height: 1.35;
+      color: var(--ink-dark);
+    }
+
+    .feedback-banner {
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.96rem;
+      font-weight: 700;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      animation: popIn 0.2s ease;
+    }
+
+    .feedback-banner.is-visible {
+      display: flex;
+    }
+
+    .feedback-banner.is-success {
+      background: var(--accent-mint-bg);
+      border: 2px solid #86d9ae;
+      color: #165b38;
+    }
+
+    .feedback-banner.is-retry {
+      background: #fff1f2;
+      border: 2px solid #fda4af;
+      color: #9f1239;
+    }
+
+    .arabic-hint-box {
+      display: none;
+      background: #fffbeb;
+      border: 2px dashed #f59e0b;
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+      color: #78350f;
+      font-size: 1.02rem;
+      font-weight: 700;
+      line-height: 1.5;
+      direction: rtl;
+      text-align: right;
+    }
+
+    .arabic-hint-box.is-visible {
+      display: block;
+      animation: popIn 0.2s ease;
+    }
+
+    /* =====================================================================
+       QUANTITY QUESTION CARD (HOW MUCH / HOW MANY CHALLENGE)
+       ===================================================================== */
+    .question-panel {
+      display: none;
+      background: linear-gradient(180deg, #fffdf7 0%, #fff4db 100%);
+      border: 3px solid #f59e0b;
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: 0 6px 0 #d98207, var(--shadow-soft);
+      text-align: center;
+      animation: popIn 0.25s ease;
+    }
+
+    .question-panel.is-visible {
+      display: block;
+    }
+
+    .grammar-badge {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      border: 1.5px solid #fbbf24;
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .question-title {
+      margin: 4px 0 12px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--ink-dark);
+    }
+
+    .choice-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 520px) {
+      .choice-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .choice-btn {
+      appearance: none;
+      border: 3px solid #e2b878;
+      background: #ffffff;
+      color: var(--ink-dark);
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 1.02rem;
+      padding: 13px 12px;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      box-shadow: 0 4px 0 #d1a362;
+      transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .choice-btn:hover {
+      background: #fff7e6;
+      border-color: #d98207;
+      transform: translateY(-2px);
+    }
+
+    .choice-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #d1a362;
+    }
+
+    /* =====================================================================
+       WOODEN COUNTERTOP & INTERACTIVE MIXING BOWL ARENA
+       ===================================================================== */
+    .countertop-arena {
+      background: linear-gradient(180deg, #e8b47c 0%, #cf8f52 65%, #b57338 100%);
+      border: 3px solid #8c5220;
+      border-radius: var(--radius-lg);
+      padding: 18px 16px 22px;
+      box-shadow: inset 0 4px 10px rgba(255, 240, 214, 0.45), var(--shadow-card);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 255px;
+      transition: box-shadow 0.2s ease, transform 0.2s ease;
+    }
+
+    .countertop-arena.is-drag-over {
+      box-shadow: inset 0 0 0 4px #ffd166, 0 0 24px rgba(255, 209, 102, 0.8);
+    }
+
+    /* Live quantity counter beside/above the bowl */
+    .bowl-status-row {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      position: relative;
+    }
+
+    .bowl-dropzone {
+      position: relative;
+      width: 240px;
+      height: 190px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .bowl-dropzone svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      filter: drop-shadow(0 10px 10px rgba(59, 32, 10, 0.28));
+    }
+
+    .bowl-dropzone.bowl-bounce {
+      animation: bowlBounce 0.42s ease;
+    }
+
+    .bowl-dropzone.bowl-mix {
+      animation: bowlWiggle 0.6s ease;
+    }
+
+    .counter-badge {
+      background: #fffdf8;
+      border: 3px solid #f59e0b;
+      border-radius: var(--radius-md);
+      padding: 10px 16px;
+      box-shadow: 0 5px 0 #c97d06, 0 8px 16px rgba(59, 32, 10, 0.2);
+      text-align: center;
+      min-width: 150px;
+      display: none;
+      animation: popIn 0.25s ease;
+    }
+
+    .counter-badge.is-visible {
+      display: block;
+    }
+
+    .counter-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--ink-soft);
+      margin-bottom: 2px;
+    }
+
+    .counter-value {
+      display: block;
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: var(--accent-berry-dark);
+    }
+
+    .counter-dots {
+      display: flex;
+      justify-content: center;
+      gap: 5px;
+      margin-top: 6px;
+    }
+
+    .counter-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #eddcc4;
+      border: 1.5px solid #c2a072;
+      transition: all 0.2s ease;
+    }
+
+    .counter-dot.is-filled {
+      background: var(--accent-mint);
+      border-color: #1b6e44;
+      transform: scale(1.15);
+    }
+
+    .drop-hint-caption {
+      margin: 8px 0 0;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #fff8eb;
+      text-shadow: 0 1px 2px rgba(59, 32, 10, 0.55);
+      text-align: center;
+    }
+
+    /* =====================================================================
+       INGREDIENT & ACTION TRAY (BOTTOM / FULL SPAN)
+       ===================================================================== */
+    .ingredients-section {
+      grid-column: 1 / -1;
+      background: var(--card-bg);
+      border: 3px solid var(--card-border);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px 18px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .tray-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .tray-title {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--wood-dark);
+    }
+
+    .tray-help {
+      font-size: 0.82rem;
+      color: var(--ink-soft);
+      font-weight: 600;
+    }
+
+    .ingredient-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 960px) {
+      .ingredient-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    @media (max-width: 540px) {
+      .ingredient-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .ingredient-card {
+      appearance: none;
+      background: linear-gradient(180deg, #ffffff 0%, #fff6e5 100%);
+      border: 3px solid #e2be8a;
+      border-radius: var(--radius-md);
+      padding: 10px 8px 11px;
+      cursor: grab;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-family: inherit;
+      color: var(--ink-dark);
+      box-shadow: 0 5px 0 #cca066;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.15s ease, opacity 0.2s ease;
+      position: relative;
+      touch-action: none;
+      user-select: none;
+    }
+
+    .ingredient-card:hover:not(:disabled) {
+      transform: translateY(-3px);
+      border-color: #d98207;
+      background: linear-gradient(180deg, #ffffff 0%, #ffedd1 100%);
+    }
+
+    .ingredient-card:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 #cca066;
+    }
+
+    .ingredient-card:disabled {
+      opacity: 0.52;
+      cursor: not-allowed;
+    }
+
+    .ingredient-card.is-dragging {
+      opacity: 0.45;
+      transform: scale(0.96);
+    }
+
+    .key-shortcut {
+      position: absolute;
+      top: 6px;
+      left: 7px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #8c6239;
+      background: #f5e6cc;
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ingredient-art {
+      width: 64px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .ingredient-art svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .ingredient-label {
+      font-size: 0.94rem;
+      font-weight: 800;
+      text-align: center;
+      line-height: 1.2;
+      pointer-events: none;
+    }
+
+    .ingredient-sub {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--ink-soft);
+      pointer-events: none;
+    }
+
+    /* Floating touch-drag ghost */
+    .touch-drag-ghost {
+      position: fixed;
+      z-index: 1000;
+      pointer-events: none;
+      width: 78px;
+      height: 78px;
+      transform: translate(-50%, -50%) scale(1.12);
+      filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.25));
+      display: none;
+    }
+
+    /* =====================================================================
+       OVERLAY MODALS (WELCOME SCREEN, CELEBRATION CAKE, LULU VIDEO CLIP)
+       ===================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(45, 25, 10, 0.65);
+      backdrop-filter: blur(3px);
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .modal-card {
+      background: var(--card-bg);
+      border: 4px solid #e6b873;
+      border-radius: 26px;
+      max-width: 520px;
+      width: 100%;
+      padding: 24px 22px;
+      text-align: center;
+      box-shadow: 0 16px 36px rgba(34, 18, 6, 0.35);
+      position: relative;
+      animation: popIn 0.25s ease;
+    }
+
+    .modal-lulu-large {
+      width: 146px;
+      height: 146px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 50% 35%, #fff7e0, #f5d08e);
+      border: 5px solid #e09f45;
+      box-shadow: 0 8px 18px rgba(84, 48, 18, 0.2);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-lulu-large img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .modal-title {
+      margin: 4px 0 8px;
+      font-size: clamp(1.35rem, 3vw, 1.75rem);
+      font-weight: 900;
+      color: var(--wood-dark);
+    }
+
+    .modal-quote {
+      margin: 0 auto 18px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--ink-dark);
+      background: #fff4db;
+      border: 2px solid #f0cf95;
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      line-height: 1.4;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .primary-btn {
+      appearance: none;
+      border: none;
+      background: linear-gradient(180deg, #34b371 0%, #248f57 100%);
+      color: #ffffff;
+      font-family: inherit;
+      font-weight: 900;
+      font-size: 1.1rem;
+      padding: 13px 24px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 5px 0 #17613a, 0 8px 16px rgba(23, 97, 58, 0.25);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+
+    .primary-btn:hover {
+      filter: brightness(1.05);
+      transform: translateY(-2px);
+    }
+
+    .primary-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 #17613a;
+    }
+
+    .secondary-btn {
+      appearance: none;
+      border: 3px solid #d99b4e;
+      background: #fff6e5;
+      color: var(--wood-dark);
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 1.02rem;
+      padding: 11px 20px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #c2853a;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      transition: transform 0.12s ease, background-color 0.15s ease;
+    }
+
+    .secondary-btn:hover {
+      background: #ffebd0;
+      transform: translateY(-2px);
+    }
+
+    .secondary-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #c2853a;
+    }
+
+    /* Finished Cake Display */
+    .finished-cake-stage {
+      width: 220px;
+      height: 185px;
+      margin: 0 auto 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Optional Feedback Video Clip Overlay */
+    .video-overlay-card {
+      background: #231409;
+      border: 4px solid #ffd166;
+      border-radius: 22px;
+      max-width: 440px;
+      width: 100%;
+      padding: 14px;
+      text-align: center;
+      color: #fff;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+    }
+
+    .video-overlay-card video {
+      width: 100%;
+      max-height: 300px;
+      border-radius: 14px;
+      background: #000;
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    /* =====================================================================
+       KEYFRAME ANIMATIONS
+       ===================================================================== */
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.92); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes fadeIn {
+      0% { opacity: 0; }
+      100% { opacity: 1; }
+    }
+
+    @keyframes bowlBounce {
+      0% { transform: scale(1, 1); }
+      30% { transform: scale(1.08, 0.92); }
+      60% { transform: scale(0.96, 1.04); }
+      100% { transform: scale(1, 1); }
+    }
+
+    @keyframes bowlWiggle {
+      0%, 100% { transform: rotate(0deg); }
+      20% { transform: rotate(-5deg); }
+      40% { transform: rotate(5deg); }
+      60% { transform: rotate(-4deg); }
+      80% { transform: rotate(4deg); }
+    }
+  </style>
+</head>
+<body>
+  <!-- =====================================================================
+       TOP KITCHEN HEADER
+       ===================================================================== -->
+  <header class="kitchen-header">
+    <div class="brand-group">
+      <span class="unit-badge">Unit 11 • Let’s Make a Cake</span>
+      <h1 class="game-title">Lulu’s Cake Order</h1>
+    </div>
+    <div class="header-actions">
+      <button type="button" id="mute-toggle-btn" class="icon-btn" aria-pressed="false" title="Mute or unmute voice and kitchen sounds">
+        <span id="mute-icon" aria-hidden="true">🔊</span>
+        <span id="mute-label">Sound On</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       MAIN KITCHEN GAME BOARD
+       ===================================================================== -->
+  <main class="kitchen-stage" aria-label="Lulu's Kitchen Game Board">
+    <!-- LEFT / TOP: RECIPE CHECKLIST CARD -->
+    <aside class="recipe-card" aria-label="Cake Recipe Checklist">
+      <div class="recipe-pin" aria-hidden="true"></div>
+      <div class="recipe-header">
+        <h2>📋 Lulu’s Cake Recipe</h2>
+        <p class="recipe-subtitle">Follow the steps in order!</p>
+      </div>
+      <ol class="recipe-list" id="recipe-list">
+        <li class="recipe-item" data-step="flour">
+          <span class="check-box" aria-hidden="true"></span>
+          <span>Flour</span>
+          <span class="recipe-qty-pill">3 cups</span>
+        </li>
+        <li class="recipe-item" data-step="butter">
+          <span class="check-box" aria-hidden="true"></span>
+          <span>Butter</span>
+          <span class="recipe-qty-pill">1 block</span>
+        </li>
+        <li class="recipe-item" data-step="sugar">
+          <span class="check-box" aria-hidden="true"></span>
+          <span>Sugar</span>
+          <span class="recipe-qty-pill">1 bowl</span>
+        </li>
+        <li class="recipe-item" data-step="milk">
+          <span class="check-box" aria-hidden="true"></span>
+          <span>Milk</span>
+          <span class="recipe-qty-pill">1 jug</span>
+        </li>
+        <li class="recipe-item" data-step="eggs">
+          <span class="check-box" aria-hidden="true"></span>
+          <span>Eggs (one at a time)</span>
+          <span class="recipe-qty-pill">6 eggs</span>
+        </li>
+        <li class="recipe-item" data-step="mix">
+          <span class="check-box" aria-hidden="true"></span>
+          <span>Mix the batter</span>
+          <span class="recipe-qty-pill">Whisk</span>
+        </li>
+        <li class="recipe-item" data-step="bake">
+          <span class="check-box" aria-hidden="true"></span>
+          <span>Bake with an adult</span>
+          <span class="recipe-qty-pill">Oven</span>
+        </li>
+      </ol>
+    </aside>
+
+    <!-- CENTER STAGE: CHEF LULU + QUANTITY QUESTION + MIXING BOWL -->
+    <section class="center-counter" aria-label="Cooking Counter">
+      <!-- Chef Lulu Speech & Feedback Card -->
+      <div class="lulu-dialogue-card" role="region" aria-live="polite">
+        <div class="lulu-avatar-frame" id="lulu-game-avatar" aria-label="Chef Lulu"></div>
+        <div class="lulu-speech-area">
+          <div class="lulu-tag-row">
+            <span class="chef-name-pill">👩‍🍳 Chef Lulu</span>
+            <div class="speech-controls">
+              <button type="button" id="listen-again-btn" class="listen-btn" title="Listen to Lulu's instruction again">
+                <span aria-hidden="true">🔈</span>
+                <span>Listen Again</span>
+              </button>
+              <button type="button" id="arabic-hint-btn" class="arabic-btn" style="display: none;" title="Show Arabic Hint (مساعدة بالعربية)" aria-label="Show Arabic Hint">
+                ع
+              </button>
+            </div>
+          </div>
+
+          <p class="lulu-instruction-text" id="lulu-instruction-text">
+            We have a cake order! Can you help me?
+          </p>
+
+          <div class="feedback-banner" id="feedback-banner" role="status">
+            <span id="feedback-icon" aria-hidden="true">✅</span>
+            <span id="feedback-text"></span>
+          </div>
+
+          <div class="arabic-hint-box" id="arabic-hint-box" lang="ar"></div>
+        </div>
+      </div>
+
+      <!-- English Grammar Challenge Panel ("How much...?" / "How many...?") -->
+      <div class="question-panel" id="question-panel" role="group" aria-labelledby="question-title">
+        <span class="grammar-badge" id="grammar-badge">English Check</span>
+        <h2 class="question-title" id="question-title">How much flour do we need?</h2>
+        <div class="choice-grid" id="choice-grid"></div>
+      </div>
+
+      <!-- Wooden Countertop & Interactive Mixing Bowl -->
+      <div class="countertop-arena" id="countertop-arena">
+        <div class="bowl-status-row">
+          <div
+            class="bowl-dropzone"
+            id="bowl-dropzone"
+            role="button"
+            tabindex="0"
+            aria-label="Mixing Bowl. Tap or drop ingredients here."
+          >
+            <!-- Dynamic SVG Mixing Bowl -->
+            <svg viewBox="0 0 240 190" aria-hidden="true">
+              <!-- Bowl Back Rim -->
+              <ellipse cx="120" cy="76" rx="96" ry="26" fill="#c94a55" />
+              <ellipse cx="120" cy="78" rx="88" ry="21" fill="#f5ebe0" />
+
+              <!-- Batter & Ingredient Layers inside Bowl -->
+              <g id="bowl-contents">
+                <!-- Flour mound -->
+                <path id="layer-flour" d="M48 80 Q120 44 192 80 Q165 96 120 96 Q75 96 48 80 Z" fill="#fffdf7" stroke="#eadcc5" stroke-width="2" style="display:none;" />
+                <!-- Butter pat -->
+                <g id="layer-butter" style="display:none;">
+                  <rect x="78" y="64" width="38" height="20" rx="5" fill="#ffd166" stroke="#e09f1f" stroke-width="2" />
+                  <rect x="83" y="67" width="28" height="6" rx="3" fill="#ffe699" />
+                </g>
+                <!-- Sugar sparkles -->
+                <g id="layer-sugar" style="display:none;">
+                  <path d="M115 78 Q145 58 176 78 Q150 92 115 78 Z" fill="#ffffff" stroke="#dbeafe" stroke-width="1.5" />
+                  <circle cx="136" cy="71" r="2" fill="#93c5fd" />
+                  <circle cx="152" cy="74" r="2" fill="#93c5fd" />
+                  <circle cx="144" cy="67" r="1.8" fill="#93c5fd" />
+                </g>
+                <!-- Milk pool -->
+                <ellipse id="layer-milk" cx="120" cy="81" rx="76" ry="15" fill="#f0f7ff" opacity="0.92" style="display:none;" />
+                <!-- Egg yolks (up to 6) -->
+                <g id="layer-eggs">
+                  <circle id="egg-yolk-1" cx="74" cy="79" r="8" fill="#fb8500" stroke="#ffb703" stroke-width="2" style="display:none;" />
+                  <circle id="egg-yolk-2" cx="96" cy="75" r="8" fill="#fb8500" stroke="#ffb703" stroke-width="2" style="display:none;" />
+                  <circle id="egg-yolk-3" cx="120" cy="82" r="8" fill="#fb8500" stroke="#ffb703" stroke-width="2" style="display:none;" />
+                  <circle id="egg-yolk-4" cx="142" cy="75" r="8" fill="#fb8500" stroke="#ffb703" stroke-width="2" style="display:none;" />
+                  <circle id="egg-yolk-5" cx="164" cy="80" r="8" fill="#fb8500" stroke="#ffb703" stroke-width="2" style="display:none;" />
+                  <circle id="egg-yolk-6" cx="110" cy="71" r="8" fill="#fb8500" stroke="#ffb703" stroke-width="2" style="display:none;" />
+                </g>
+                <!-- Smooth mixed cake batter -->
+                <g id="layer-batter" style="display:none;">
+                  <ellipse cx="120" cy="80" rx="84" ry="18" fill="#f7cf78" stroke="#e0a93a" stroke-width="2" />
+                  <path d="M72 79 Q100 71 124 80 T172 78" fill="none" stroke="#fff3c4" stroke-width="3" stroke-linecap="round" />
+                  <path d="M88 85 Q120 79 154 85" fill="none" stroke="#e6a832" stroke-width="2.5" stroke-linecap="round" />
+                </g>
+              </g>
+
+              <!-- Bowl Front Body -->
+              <path d="M24 76 C24 142, 62 168, 120 168 C178 168, 216 142, 216 76 C192 96, 48 96, 24 76 Z" fill="url(#bowlGrad)" stroke="#9e333e" stroke-width="3" />
+              <!-- Decorative polka dots on bowl -->
+              <circle cx="68" cy="118" r="7" fill="#fff5f5" opacity="0.85" />
+              <circle cx="120" cy="128" r="8" fill="#fff5f5" opacity="0.85" />
+              <circle cx="172" cy="118" r="7" fill="#fff5f5" opacity="0.85" />
+              <circle cx="94" cy="146" r="6" fill="#fff5f5" opacity="0.75" />
+              <circle cx="146" cy="146" r="6" fill="#fff5f5" opacity="0.75" />
+              <!-- Bowl Base -->
+              <path d="M82 166 L158 166 L152 176 L88 176 Z" fill="#9e333e" />
+              <defs>
+                <linearGradient id="bowlGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#f27480" />
+                  <stop offset="100%" stop-color="#c94450" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+
+          <!-- Live Quantity Counter Beside Bowl -->
+          <div class="counter-badge" id="counter-badge" aria-live="polite">
+            <span class="counter-label" id="counter-label">Flour Added</span>
+            <span class="counter-value" id="counter-value">0 of 3 cups</span>
+            <div class="counter-dots" id="counter-dots"></div>
+          </div>
+        </div>
+
+        <p class="drop-hint-caption" id="drop-hint-caption">
+          Tap an ingredient below or drag it into the mixing bowl!
+        </p>
+      </div>
+    </section>
+
+    <!-- BOTTOM TRAY: LARGE ILLUSTRATED INGREDIENT & ACTION BUTTONS -->
+    <section class="ingredients-section" aria-label="Kitchen Ingredients and Tools">
+      <div class="tray-header">
+        <h2 class="tray-title">🧺 Kitchen Ingredients &amp; Tools</h2>
+        <span class="tray-help">Tap, drag to the bowl, or press keys 1–7</span>
+      </div>
+
+      <div class="ingredient-grid" id="ingredient-grid">
+        <!-- 1. Flour -->
+        <button type="button" class="ingredient-card" data-item="flour" draggable="true" aria-label="Flour, 1 cup">
+          <span class="key-shortcut" aria-hidden="true">1</span>
+          <div class="ingredient-art">
+            <svg viewBox="0 0 80 80" aria-hidden="true">
+              <rect x="18" y="16" width="44" height="52" rx="10" fill="#f7ebd2" stroke="#b88c52" stroke-width="3" />
+              <path d="M18 26 Q40 20 62 26" fill="none" stroke="#b88c52" stroke-width="2.5" />
+              <circle cx="40" cy="45" r="13" fill="#fffdf8" stroke="#d9b37c" stroke-width="2" />
+              <path d="M35 45 L45 45 M40 40 L40 50" stroke="#e09f3e" stroke-width="2.5" stroke-linecap="round" />
+            </svg>
+          </div>
+          <span class="ingredient-label">Flour</span>
+          <span class="ingredient-sub">1 cup scoop</span>
+        </button>
+
+        <!-- 2. Butter -->
+        <button type="button" class="ingredient-card" data-item="butter" draggable="true" aria-label="Butter">
+          <span class="key-shortcut" aria-hidden="true">2</span>
+          <div class="ingredient-art">
+            <svg viewBox="0 0 80 80" aria-hidden="true">
+              <ellipse cx="40" cy="56" rx="30" ry="10" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2.5" />
+              <rect x="20" y="32" width="40" height="22" rx="5" fill="#ffd166" stroke="#d98207" stroke-width="2.5" />
+              <rect x="25" y="36" width="30" height="6" rx="3" fill="#fff0b3" />
+            </svg>
+          </div>
+          <span class="ingredient-label">Butter</span>
+          <span class="ingredient-sub">Soft butter</span>
+        </button>
+
+        <!-- 3. Sugar -->
+        <button type="button" class="ingredient-card" data-item="sugar" draggable="true" aria-label="Sugar">
+          <span class="key-shortcut" aria-hidden="true">3</span>
+          <div class="ingredient-art">
+            <svg viewBox="0 0 80 80" aria-hidden="true">
+              <path d="M18 42 Q40 18 62 42 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" />
+              <path d="M14 42 L66 42 C64 60, 54 66, 40 66 C26 66, 16 60, 14 42 Z" fill="#60a5fa" stroke="#2563eb" stroke-width="2.5" />
+              <circle cx="34" cy="34" r="2" fill="#93c5fd" />
+              <circle cx="45" cy="32" r="2" fill="#93c5fd" />
+            </svg>
+          </div>
+          <span class="ingredient-label">Sugar</span>
+          <span class="ingredient-sub">Sweet sugar</span>
+        </button>
+
+        <!-- 4. Milk -->
+        <button type="button" class="ingredient-card" data-item="milk" draggable="true" aria-label="Milk">
+          <span class="key-shortcut" aria-hidden="true">4</span>
+          <div class="ingredient-art">
+            <svg viewBox="0 0 80 80" aria-hidden="true">
+              <path d="M28 16 L52 16 L56 30 L56 64 C56 67 53 69 50 69 L30 69 C27 69 24 67 24 64 L24 30 Z" fill="#f8fafc" stroke="#64748b" stroke-width="2.5" />
+              <rect x="27" y="11" width="26" height="6" rx="3" fill="#3b82f6" />
+              <rect x="25" y="38" width="30" height="16" fill="#dbeafe" />
+              <circle cx="40" cy="46" r="5" fill="#3b82f6" />
+            </svg>
+          </div>
+          <span class="ingredient-label">Milk</span>
+          <span class="ingredient-sub">Fresh milk</span>
+        </button>
+
+        <!-- 5. Egg -->
+        <button type="button" class="ingredient-card" data-item="eggs" draggable="true" aria-label="Egg, add one egg">
+          <span class="key-shortcut" aria-hidden="true">5</span>
+          <div class="ingredient-art">
+            <svg viewBox="0 0 80 80" aria-hidden="true">
+              <path d="M40 14 C54 14, 62 34, 62 49 C62 61, 52 68, 40 68 C28 68, 18 61, 18 49 C18 34, 26 14, 40 14 Z" fill="#fde6c4" stroke="#c88a4b" stroke-width="3" />
+              <ellipse cx="33" cy="34" rx="5" ry="9" transform="rotate(-18 33 34)" fill="#fff8ee" opacity="0.85" />
+            </svg>
+          </div>
+          <span class="ingredient-label">Egg</span>
+          <span class="ingredient-sub">1 egg at a time</span>
+        </button>
+
+        <!-- 6. Mix (Whisk) -->
+        <button type="button" class="ingredient-card" data-item="mix" draggable="true" aria-label="Mix the batter with a whisk">
+          <span class="key-shortcut" aria-hidden="true">6</span>
+          <div class="ingredient-art">
+            <svg viewBox="0 0 80 80" aria-hidden="true">
+              <rect x="35" y="10" width="10" height="24" rx="5" fill="#d97706" stroke="#92400e" stroke-width="2.5" />
+              <ellipse cx="40" cy="50" rx="16" ry="19" fill="none" stroke="#64748b" stroke-width="2.5" />
+              <ellipse cx="40" cy="50" rx="10" ry="19" fill="none" stroke="#475569" stroke-width="2.5" />
+              <line x1="40" y1="31" x2="40" y2="69" stroke="#475569" stroke-width="2.5" />
+            </svg>
+          </div>
+          <span class="ingredient-label">Mix</span>
+          <span class="ingredient-sub">Stir batter</span>
+        </button>
+
+        <!-- 7. Bake with an Adult (Oven) -->
+        <button type="button" class="ingredient-card" data-item="bake" draggable="true" aria-label="Bake with an adult">
+          <span class="key-shortcut" aria-hidden="true">7</span>
+          <div class="ingredient-art">
+            <svg viewBox="0 0 80 80" aria-hidden="true">
+              <rect x="14" y="14" width="52" height="52" rx="9" fill="#f1f5f9" stroke="#475569" stroke-width="3" />
+              <circle cx="26" cy="22" r="3" fill="#ef4444" />
+              <circle cx="40" cy="22" r="3" fill="#f59e0b" />
+              <circle cx="54" cy="22" r="3" fill="#10b981" />
+              <rect x="21" y="30" width="38" height="28" rx="5" fill="#fed7aa" stroke="#9a3412" stroke-width="2.5" />
+              <path d="M27 52 Q40 42 53 52" fill="#f59e0b" />
+            </svg>
+          </div>
+          <span class="ingredient-label">Bake</span>
+          <span class="ingredient-sub">With an adult</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating ghost element used during touch/pointer drag -->
+  <div class="touch-drag-ghost" id="touch-drag-ghost" aria-hidden="true"></div>
+
+  <!-- =====================================================================
+       MODAL 1: WELCOME / START COOKING OVERLAY
+       ===================================================================== -->
+  <div class="modal-backdrop is-open" id="welcome-modal" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
+    <div class="modal-card">
+      <div class="modal-lulu-large" id="lulu-welcome-avatar" aria-label="Chef Lulu"></div>
+      <span class="unit-badge">Unit 11 • Let’s Make a Cake</span>
+      <h2 class="modal-title" id="welcome-title">Lulu’s Cake Order</h2>
+      <p class="modal-quote">“We have a cake order! Can you help me?”</p>
+      <div class="modal-actions">
+        <button type="button" id="welcome-listen-btn" class="secondary-btn">
+          <span aria-hidden="true">🔈</span>
+          <span>Listen</span>
+        </button>
+        <button type="button" id="start-cooking-btn" class="primary-btn">
+          <span aria-hidden="true">👩‍🍳</span>
+          <span>Start Cooking</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 2: CELEBRATION / FINISHED CAKE OVERLAY
+       ===================================================================== -->
+  <div class="modal-backdrop" id="win-modal" role="dialog" aria-modal="true" aria-labelledby="win-title">
+    <div class="modal-card">
+      <div class="finished-cake-stage" aria-hidden="true">
+        <!-- Festive Illustrated Finished Cake -->
+        <svg viewBox="0 0 220 185" width="220" height="185">
+          <!-- Confetti stars -->
+          <circle cx="32" cy="34" r="5" fill="#f59e0b" />
+          <circle cx="188" cy="30" r="5" fill="#ec4899" />
+          <circle cx="48" cy="18" r="4" fill="#10b981" />
+          <circle cx="172" cy="52" r="4" fill="#3b82f6" />
+          <!-- Cake Stand -->
+          <ellipse cx="110" cy="154" rx="88" ry="14" fill="#e2e8f0" stroke="#94a3b8" stroke-width="3" />
+          <rect x="96" y="156" width="28" height="16" fill="#cbd5e1" />
+          <ellipse cx="110" cy="173" rx="44" ry="8" fill="#94a3b8" />
+          <!-- Bottom Cake Tier -->
+          <rect x="44" y="106" width="132" height="44" rx="12" fill="#f9a8d4" stroke="#db2777" stroke-width="3" />
+          <!-- Cream Drip Bottom -->
+          <path d="M44 114 Q58 128 72 114 Q86 128 100 114 Q114 128 128 114 Q142 128 156 114 Q168 126 176 114 L176 106 L44 106 Z" fill="#fffdf7" />
+          <!-- Top Cake Tier -->
+          <rect x="64" y="66" width="92" height="40" rx="10" fill="#fde68a" stroke="#d97706" stroke-width="3" />
+          <!-- Frosting Swirl Top -->
+          <path d="M64 74 Q78 86 92 74 Q106 86 120 74 Q134 86 148 74 L156 74 L156 66 L64 66 Z" fill="#fffdf7" />
+          <!-- Strawberries -->
+          <circle cx="84" cy="62" r="7" fill="#ef4444" />
+          <circle cx="136" cy="62" r="7" fill="#ef4444" />
+          <!-- Candle -->
+          <rect x="106" y="34" width="8" height="30" rx="3" fill="#60a5fa" stroke="#2563eb" stroke-width="2" />
+          <path d="M110 16 C116 24, 115 31, 110 33 C105 31, 104 24, 110 16 Z" fill="#f59e0b" />
+          <circle cx="110" cy="26" r="3" fill="#fef08a" />
+        </svg>
+      </div>
+
+      <h2 class="modal-title" id="win-title">Well done, little chef!</h2>
+      <p class="modal-quote">“Well done, little chef! Our cake is ready for the order!”</p>
+
+      <div class="modal-actions">
+        <button type="button" id="play-again-btn" class="primary-btn">
+          <span aria-hidden="true">🔄</span>
+          <span>Play Again</span>
+        </button>
+        <a
+          href="./lulu.html#farewell"
+          class="secondary-btn"
+          id="back-to-book-btn"
+        >
+          <span aria-hidden="true">📖</span>
+          <span>Back to the Recipe Book</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 3: OPTIONAL CHEF LULU VIDEO FEEDBACK PLAYER
+       (Only activates if correctVideoUrl or retryVideoUrl is configured)
+       ===================================================================== -->
+  <div class="modal-backdrop" id="video-modal" role="dialog" aria-modal="true" aria-label="Chef Lulu Video Feedback">
+    <div class="video-overlay-card">
+      <video id="lulu-feedback-video" playsinline></video>
+      <button type="button" id="close-video-btn" class="secondary-btn" style="padding: 7px 16px; font-size: 0.9rem;">
+        Continue Cooking
+      </button>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * =========================================================================
+     * TEACHER / RECIPE BOOK INTEGRATION SETTINGS
+     * =========================================================================
+     * Add your existing Chef Lulu video clip URLs or relative file paths below.
+     * - When set (e.g., "videos/lulu-great-job.mp4"), each clip plays once and
+     *   automatically hides when it finishes.
+     * - When left empty (""), the game runs smoothly using Chef Lulu's built-in
+     *   voice, sound effects, and text feedback.
+     */
+    const LULU_GAME_CONFIG = {
+      // Setting 1: Chef Lulu video clip for CORRECT answers
+      correctVideoUrl: "./lulu-feedback-well-done-short.mp4",
+
+      // Setting 2: Chef Lulu video clip for RETRY / try-again feedback
+      retryVideoUrl: "./lulu-feedback-try-again-short.mp4",
+
+      // Optional: Path to your local Chef Lulu portrait image (e.g., "images/lulu.png").
+      // Leave empty ("") to use the built-in illustrated Chef Lulu.
+      luluAvatarUrl: "./lulu-picture-b876a6db3ac4.webp"
+    };
+
+    /**
+     * =========================================================================
+     * BUILT-IN CHEF LULU PORTRAIT (FALLBACK OR DEFAULT)
+     * =========================================================================
+     */
+    const BUILTIN_LULU_SVG = `
+      <svg viewBox="0 0 140 140" width="100%" height="100%" aria-hidden="true">
+        <!-- Chef Hat -->
+        <circle cx="50" cy="30" r="16" fill="#ffffff" stroke="#d6c5ad" stroke-width="2.5" />
+        <circle cx="70" cy="24" r="19" fill="#ffffff" stroke="#d6c5ad" stroke-width="2.5" />
+        <circle cx="90" cy="30" r="16" fill="#ffffff" stroke="#d6c5ad" stroke-width="2.5" />
+        <rect x="44" y="34" width="52" height="16" rx="5" fill="#ffffff" stroke="#d6c5ad" stroke-width="2.5" />
+        <rect x="46" y="44" width="48" height="5" fill="#f43f5e" />
+
+        <!-- Hair (Back) -->
+        <path d="M36 56 C28 76, 30 98, 42 108 L98 108 C110 98, 112 76, 104 56 Z" fill="#4a2c18" />
+
+        <!-- Apron & Chef Coat -->
+        <path d="M34 134 C36 106, 50 96, 70 96 C90 96, 104 106, 106 134 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="2.5" />
+        <path d="M48 102 L92 102 L96 134 L44 134 Z" fill="#fb7185" />
+        <line x1="54" y1="96" x2="54" y2="104" stroke="#fb7185" stroke-width="4" />
+        <line x1="86" y1="96" x2="86" y2="104" stroke="#fb7185" stroke-width="4" />
+
+        <!-- Face -->
+        <circle cx="70" cy="72" r="24" fill="#f9cba7" stroke="#dfa477" stroke-width="2" />
+        <!-- Rosy Cheeks -->
+        <circle cx="55" cy="77" r="4.5" fill="#fb7185" opacity="0.45" />
+        <circle cx="85" cy="77" r="4.5" fill="#fb7185" opacity="0.45" />
+        <!-- Eyes -->
+        <circle cx="61" cy="69" r="3.2" fill="#2b180a" />
+        <circle cx="79" cy="69" r="3.2" fill="#2b180a" />
+        <circle cx="62" cy="68" r="1.1" fill="#ffffff" />
+        <circle cx="80" cy="68" r="1.1" fill="#ffffff" />
+        <!-- Warm Smile -->
+        <path d="M62 80 Q70 88 78 80" fill="none" stroke="#9f1239" stroke-width="3" stroke-linecap="round" />
+        <!-- Bangs -->
+        <path d="M46 66 C48 50, 92 50, 94 66 C84 57, 74 62, 70 56 C64 62, 54 57, 46 66 Z" fill="#4a2c18" />
+
+        <!-- Wooden Spoon -->
+        <g transform="rotate(24 108 106)">
+          <rect x="105" y="92" width="6" height="36" rx="3" fill="#c88447" />
+          <ellipse cx="108" cy="86" rx="8" ry="11" fill="#d99b5e" stroke="#9e5d27" stroke-width="2" />
+        </g>
+      </svg>
+    `;
+
+    function renderLuluAvatars() {
+      const targets = [
+        document.getElementById("lulu-game-avatar"),
+        document.getElementById("lulu-welcome-avatar")
+      ];
+      targets.forEach((container) => {
+        if (!container) return;
+        if (LULU_GAME_CONFIG.luluAvatarUrl && LULU_GAME_CONFIG.luluAvatarUrl.trim() !== "") {
+          const img = document.createElement("img");
+          img.src = LULU_GAME_CONFIG.luluAvatarUrl;
+          img.alt = "Chef Lulu";
+          img.onerror = () => {
+            container.innerHTML = BUILTIN_LULU_SVG;
+          };
+          container.innerHTML = "";
+          container.appendChild(img);
+        } else {
+          container.innerHTML = BUILTIN_LULU_SVG;
+        }
+      });
+    }
+
+    /**
+     * =========================================================================
+     * RECIPE CURRICULUM & PEDAGOGICAL STEPS (UNIT 11: LET'S MAKE A CAKE)
+     * =========================================================================
+     */
+    const GAME_STEPS = [
+      {
+        id: "flour_question",
+        recipeKey: "flour",
+        type: "question",
+        grammarLabel: "Quantity Question • Uncountable Noun",
+        instruction: "How much flour do we need?",
+        arabicHint: "كم كمية الدقيق التي نحتاجها؟ انظر إلى بطاقة الوصفة: نحتاج إلى 3 أكواب من الدقيق (3 cups of flour).",
+        choices: [
+          { label: "1 cup of flour", correct: false },
+          { label: "3 cups of flour", correct: true },
+          { label: "6 cups of flour", correct: false }
+        ],
+        wrongChoiceClue: "Look at the recipe card! How many cups of flour are written next to Flour?"
+      },
+      {
+        id: "flour_add",
+        recipeKey: "flour",
+        type: "ingredient",
+        targetItem: "flour",
+        requiredCount: 3,
+        unitSingular: "cup",
+        unitPlural: "cups",
+        counterTitle: "Flour Added",
+        instruction: "Great! Add 3 cups of flour to the bowl.",
+        arabicHint: "رائع! أضف 3 أكواب من الدقيق إلى الوعاء. اضغط على الدقيق (Flour) 3 مرات.",
+        wrongClues: {
+          butter: "Not the butter yet! We need flour first.",
+          sugar: "Not the sugar yet! Add the flour first.",
+          milk: "Not the milk yet! Start with the flour.",
+          eggs: "Not the eggs yet! We add flour at the beginning.",
+          mix: "The bowl is empty! Add 3 cups of flour first.",
+          bake: "We cannot bake yet! Add 3 cups of flour first."
+        }
+      },
+      {
+        id: "butter_add",
+        recipeKey: "butter",
+        type: "ingredient",
+        targetItem: "butter",
+        requiredCount: 1,
+        instruction: "Next, add the butter.",
+        arabicHint: "الخطوة التالية: أضف الزبدة (Butter) إلى الوعاء.",
+        wrongClues: {
+          flour: "We already added 3 cups of flour! Next is the butter.",
+          sugar: "Almost! Add the butter before the sugar.",
+          milk: "Not the milk yet! Check the recipe: butter comes next.",
+          eggs: "Not the eggs yet! Add the butter next.",
+          mix: "Do not mix yet! Add the butter next.",
+          bake: "Not ready to bake! Add the butter next."
+        }
+      },
+      {
+        id: "sugar_add",
+        recipeKey: "sugar",
+        type: "ingredient",
+        targetItem: "sugar",
+        requiredCount: 1,
+        instruction: "Now, add the sugar.",
+        arabicHint: "الآن، أضف السكر (Sugar) إلى الوعاء.",
+        wrongClues: {
+          flour: "We already have flour! Look at the recipe: sugar is next.",
+          butter: "The butter is already in the bowl! Add the sugar now.",
+          milk: "Add the sugar before the milk.",
+          eggs: "Not the eggs yet! Add the sugar first.",
+          mix: "Hold on! We still need sugar, milk, and eggs before mixing.",
+          bake: "Not ready to bake! Add the sugar next."
+        }
+      },
+      {
+        id: "milk_add",
+        recipeKey: "milk",
+        type: "ingredient",
+        targetItem: "milk",
+        requiredCount: 1,
+        instruction: "Pour in the milk.",
+        arabicHint: "اسكب الحليب (Milk) في الوعاء.",
+        wrongClues: {
+          flour: "We already added the flour! Pour in the milk now.",
+          butter: "We already added the butter! Pour in the milk now.",
+          sugar: "We already added the sugar! Pour in the milk now.",
+          eggs: "Pour in the milk before adding the eggs.",
+          mix: "Not yet! Pour in the milk first.",
+          bake: "Not ready to bake! Pour in the milk next."
+        }
+      },
+      {
+        id: "eggs_question",
+        recipeKey: "eggs",
+        type: "question",
+        grammarLabel: "Quantity Question • Countable Noun",
+        instruction: "How many eggs do we need?",
+        arabicHint: "كم عدد البيضات التي نحتاجها؟ انظر إلى الوصفة: نحتاج إلى 6 بيضات (6 eggs).",
+        choices: [
+          { label: "2 eggs", correct: false },
+          { label: "4 eggs", correct: false },
+          { label: "6 eggs", correct: true }
+        ],
+        wrongChoiceClue: "Check the recipe card! Look at the number next to Eggs."
+      },
+      {
+        id: "eggs_add",
+        recipeKey: "eggs",
+        type: "ingredient",
+        targetItem: "eggs",
+        requiredCount: 6,
+        unitSingular: "egg",
+        unitPlural: "eggs",
+        counterTitle: "Eggs Added",
+        instruction: "Add 6 eggs, one at a time.",
+        arabicHint: "أضف 6 بيضات، واحدة تلو الأخرى. اضغط على البيضة (Egg) حتى تصل إلى 6.",
+        wrongClues: {
+          flour: "We already added flour! Now add the 6 eggs.",
+          butter: "We already added butter! Now add the 6 eggs.",
+          sugar: "We already added sugar! Now add the 6 eggs.",
+          milk: "We already poured the milk! Now add the 6 eggs.",
+          mix: "We need all 6 eggs in the bowl before we mix!",
+          bake: "Do not bake yet! Finish adding all 6 eggs first."
+        }
+      },
+      {
+        id: "mix_step",
+        recipeKey: "mix",
+        type: "ingredient",
+        targetItem: "mix",
+        requiredCount: 1,
+        instruction: "Awesome! Now let’s mix the batter.",
+        arabicHint: "ممتاز! الآن لنخلط العجين باستخدام الخفاقة (Mix).",
+        wrongClues: {
+          flour: "All ingredients are in! Tap Mix to stir the batter.",
+          butter: "All ingredients are in! Tap Mix to stir the batter.",
+          sugar: "All ingredients are in! Tap Mix to stir the batter.",
+          milk: "All ingredients are in! Tap Mix to stir the batter.",
+          eggs: "We already added all 6 eggs! Now tap Mix.",
+          bake: "We must mix the batter before we bake!"
+        }
+      },
+      {
+        id: "bake_step",
+        recipeKey: "bake",
+        type: "ingredient",
+        targetItem: "bake",
+        requiredCount: 1,
+        instruction: "Time to bake! Always bake with an adult.",
+        arabicHint: "حان وقت الخبز! اخبز الكعكة دائماً بمساعدة شخص بالغ (Bake with an adult).",
+        wrongClues: {
+          flour: "The batter is mixed and ready! Tap Bake with an adult.",
+          butter: "The batter is mixed and ready! Tap Bake with an adult.",
+          sugar: "The batter is mixed and ready! Tap Bake with an adult.",
+          milk: "The batter is mixed and ready! Tap Bake with an adult.",
+          eggs: "The batter is mixed and ready! Tap Bake with an adult.",
+          mix: "The batter is already smooth! Now tap Bake with an adult."
+        }
+      }
+    ];
+
+    /**
+     * =========================================================================
+     * GAME STATE
+     * =========================================================================
+     */
+    const state = {
+      started: false,
+      stepIndex: 0,
+      currentItemCount: 0,
+      completedRecipeKeys: new Set(),
+      addedIngredients: {
+        flour: false,
+        butter: false,
+        sugar: false,
+        milk: false,
+        eggsCount: 0,
+        mixed: false
+      },
+      muted: false,
+      hasMistakeOnStep: false,
+      arabicVisible: false,
+      completed: false
+    };
+
+    /**
+     * =========================================================================
+     * SOUND EFFECTS (WEB AUDIO API) & VOICE (WEB SPEECH API)
+     * =========================================================================
+     */
+    let audioCtx = null;
+
+    function ensureAudioContext() {
+      if (!audioCtx && (window.AudioContext || window.webkitAudioContext)) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume().catch(() => {});
+      }
+    }
+
+    function playSoundEffect(type) {
+      if (state.muted) return;
+      try {
+        ensureAudioContext();
+        if (!audioCtx) return;
+
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (type === "drop") {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(340, now);
+          osc.frequency.exponentialRampToValueAtTime(560, now + 0.14);
+          gain.gain.setValueAtTime(0.18, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+          osc.start(now);
+          osc.stop(now + 0.17);
+        } else if (type === "stepComplete") {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(523.25, now); // C5
+          osc.frequency.setValueAtTime(659.25, now + 0.1); // E5
+          osc.frequency.setValueAtTime(783.99, now + 0.2); // G5
+          gain.gain.setValueAtTime(0.2, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
+          osc.start(now);
+          osc.stop(now + 0.38);
+        } else if (type === "retry") {
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(240, now);
+          osc.frequency.linearRampToValueAtTime(185, now + 0.22);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+          osc.start(now);
+          osc.stop(now + 0.26);
+        } else if (type === "win") {
+          const notes = [523.25, 659.25, 783.99, 1046.5];
+          notes.forEach((freq, idx) => {
+            const noteOsc = audioCtx.createOscillator();
+            const noteGain = audioCtx.createGain();
+            noteOsc.type = "triangle";
+            noteOsc.connect(noteGain);
+            noteGain.connect(audioCtx.destination);
+            const t = now + idx * 0.12;
+            noteOsc.frequency.setValueAtTime(freq, t);
+            noteGain.gain.setValueAtTime(0.2, t);
+            noteGain.gain.exponentialRampToValueAtTime(0.001, t + 0.3);
+            noteOsc.start(t);
+            noteOsc.stop(t + 0.32);
+          });
+        }
+      } catch (e) {
+        // Gracefully ignore audio errors on restricted devices
+      }
+    }
+
+    function speakEnglish(text) {
+      if (state.muted) return;
+      if (!("speechSynthesis" in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = "en-US";
+        utterance.rate = 0.92; // Clear, friendly pace for 4th-grade learners
+        utterance.pitch = 1.08;
+        window.speechSynthesis.speak(utterance);
+      } catch (e) {
+        // Fallback silently to text UI
+      }
+    }
+
+    /**
+     * =========================================================================
+     * OPTIONAL CHEF LULU FEEDBACK VIDEO CLIP PLAYER
+     * =========================================================================
+     */
+    const videoModal = document.getElementById("video-modal");
+    const videoEl = document.getElementById("lulu-feedback-video");
+    const closeVideoBtn = document.getElementById("close-video-btn");
+
+    function hideFeedbackVideo() {
+      try {
+        videoEl.pause();
+        videoEl.removeAttribute("src");
+        videoEl.load();
+      } catch (e) {}
+      videoModal.classList.remove("is-open");
+    }
+
+    function playFeedbackVideoClip(kind) {
+      const url = kind === "correct"
+        ? (LULU_GAME_CONFIG.correctVideoUrl || "").trim()
+        : (LULU_GAME_CONFIG.retryVideoUrl || "").trim();
+
+      if (!url) return;
+
+      try {
+        if ("speechSynthesis" in window) {
+          window.speechSynthesis.cancel();
+        }
+        videoEl.src = url;
+        videoEl.muted = state.muted;
+        videoEl.loop = false;
+        videoModal.classList.add("is-open");
+
+        videoEl.onended = () => {
+          hideFeedbackVideo();
+        };
+        videoEl.onerror = () => {
+          hideFeedbackVideo();
+        };
+
+        const playPromise = videoEl.play();
+        if (playPromise && typeof playPromise.catch === "function") {
+          playPromise.catch(() => {
+            // If autoplay is blocked, user sees controls or Continue Cooking button
+            videoEl.controls = true;
+          });
+        }
+      } catch (e) {
+        hideFeedbackVideo();
+      }
+    }
+
+    closeVideoBtn.addEventListener("click", hideFeedbackVideo);
+
+    /**
+     * =========================================================================
+     * UI RENDERING & VISUAL UPDATES
+     * =========================================================================
+     */
+    const instructionEl = document.getElementById("lulu-instruction-text");
+    const feedbackBanner = document.getElementById("feedback-banner");
+    const feedbackIcon = document.getElementById("feedback-icon");
+    const feedbackText = document.getElementById("feedback-text");
+    const arabicBtn = document.getElementById("arabic-hint-btn");
+    const arabicBox = document.getElementById("arabic-hint-box");
+    const questionPanel = document.getElementById("question-panel");
+    const grammarBadge = document.getElementById("grammar-badge");
+    const questionTitle = document.getElementById("question-title");
+    const choiceGrid = document.getElementById("choice-grid");
+    const counterBadge = document.getElementById("counter-badge");
+    const counterLabel = document.getElementById("counter-label");
+    const counterValue = document.getElementById("counter-value");
+    const counterDots = document.getElementById("counter-dots");
+    const bowlDropzone = document.getElementById("bowl-dropzone");
+    const dropHintCaption = document.getElementById("drop-hint-caption");
+    const ingredientCards = Array.from(document.querySelectorAll(".ingredient-card"));
+
+    function getCurrentStep() {
+      return GAME_STEPS[state.stepIndex] || null;
+    }
+
+    function clearFeedback() {
+      feedbackBanner.classList.remove("is-visible", "is-success", "is-retry");
+      feedbackText.textContent = "";
+    }
+
+    function showFeedback(type, message) {
+      feedbackBanner.classList.remove("is-success", "is-retry");
+      feedbackBanner.classList.add("is-visible", type === "success" ? "is-success" : "is-retry");
+      feedbackIcon.textContent = type === "success" ? "✅" : "💡";
+      feedbackText.textContent = message;
+    }
+
+    function updateRecipeChecklist() {
+      const currentStep = getCurrentStep();
+      const activeKey = currentStep ? currentStep.recipeKey : null;
+
+      document.querySelectorAll(".recipe-item").forEach((li) => {
+        const key = li.getAttribute("data-step");
+        const box = li.querySelector(".check-box");
+        const isDone = state.completedRecipeKeys.has(key);
+
+        li.classList.toggle("is-done", isDone);
+        li.classList.toggle("is-active", !isDone && key === activeKey && state.started);
+        box.textContent = isDone ? "✓" : "";
+      });
+    }
+
+    function updateBowlVisuals() {
+      const setVis = (id, visible) => {
+        const el = document.getElementById(id);
+        if (el) el.style.display = visible ? "" : "none";
+      };
+
+      const isMixed = state.addedIngredients.mixed;
+      setVis("layer-flour", !isMixed && state.addedIngredients.flour);
+      setVis("layer-butter", !isMixed && state.addedIngredients.butter);
+      setVis("layer-sugar", !isMixed && state.addedIngredients.sugar);
+      setVis("layer-milk", !isMixed && state.addedIngredients.milk);
+
+      for (let i = 1; i <= 6; i++) {
+        setVis(`egg-yolk-${i}`, !isMixed && state.addedIngredients.eggsCount >= i);
+      }
+
+      setVis("layer-batter", isMixed);
+    }
+
+    function updateQuantityCounter(step) {
+      if (!step || step.type !== "ingredient" || step.requiredCount <= 1) {
+        counterBadge.classList.remove("is-visible");
+        return;
+      }
+
+      counterBadge.classList.add("is-visible");
+      counterLabel.textContent = step.counterTitle;
+      const unit = step.requiredCount === 1 ? step.unitSingular : step.unitPlural;
+      counterValue.textContent = `${state.currentItemCount} of ${step.requiredCount} ${unit}`;
+
+      counterDots.innerHTML = "";
+      for (let i = 1; i <= step.requiredCount; i++) {
+        const dot = document.createElement("span");
+        dot.className = "counter-dot" + (i <= state.currentItemCount ? " is-filled" : "");
+        counterDots.appendChild(dot);
+      }
+    }
+
+    function animateBowl(className) {
+      bowlDropzone.classList.remove("bowl-bounce", "bowl-mix");
+      void bowlDropzone.offsetWidth; // trigger reflow
+      bowlDropzone.classList.add(className);
+    }
+
+    function renderStep(shouldSpeak = true) {
+      const step = getCurrentStep();
+      updateRecipeChecklist();
+      updateBowlVisuals();
+
+      // Arabic hint visibility state
+      arabicBtn.style.display = state.hasMistakeOnStep ? "inline-flex" : "none";
+      if (state.arabicVisible && step) {
+        arabicBox.textContent = step.arabicHint;
+        arabicBox.classList.add("is-visible");
+      } else {
+        arabicBox.classList.remove("is-visible");
+      }
+
+      if (!step) return;
+
+      instructionEl.textContent = step.instruction;
+
+      if (step.type === "question") {
+        // Show English comprehension choice cards ("How much...?" / "How many...?")
+        questionPanel.classList.add("is-visible");
+        grammarBadge.textContent = step.grammarLabel;
+        questionTitle.textContent = step.instruction;
+        counterBadge.classList.remove("is-visible");
+        dropHintCaption.textContent = "Answer Lulu’s question above first!";
+
+        choiceGrid.innerHTML = "";
+        step.choices.forEach((choice) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "choice-btn";
+          btn.textContent = choice.label;
+          btn.addEventListener("click", () => handleQuestionAnswer(choice));
+          choiceGrid.appendChild(btn);
+        });
+
+        // Disable ingredient tray while answering the question
+        ingredientCards.forEach((card) => {
+          card.disabled = true;
+          card.setAttribute("draggable", "false");
+        });
+      } else {
+        // Ingredient / Action step
+        questionPanel.classList.remove("is-visible");
+        updateQuantityCounter(step);
+        dropHintCaption.textContent = "Tap an ingredient below or drag it into the mixing bowl!";
+
+        ingredientCards.forEach((card) => {
+          card.disabled = false;
+          card.setAttribute("draggable", "true");
+        });
+      }
+
+      if (shouldSpeak && state.started) {
+        speakEnglish(step.instruction);
+      }
+    }
+
+    /**
+     * =========================================================================
+     * CORE GAMEPLAY HANDLERS
+     * =========================================================================
+     */
+    function advanceStep() {
+      state.stepIndex += 1;
+      state.currentItemCount = 0;
+      state.hasMistakeOnStep = false;
+      state.arabicVisible = false;
+
+      if (state.stepIndex >= GAME_STEPS.length) {
+        completeGame();
+      } else {
+        renderStep(true);
+      }
+    }
+
+    function handleQuestionAnswer(choice) {
+      const step = getCurrentStep();
+      if (!step || step.type !== "question") return;
+
+      if (choice.correct) {
+        playSoundEffect("stepComplete");
+        showFeedback("success", `Yes! We need ${choice.label}.`);
+        playFeedbackVideoClip("correct");
+        advanceStep();
+      } else {
+        state.hasMistakeOnStep = true;
+        playSoundEffect("retry");
+        const msg = `Try again. I’ll help you! ${step.wrongChoiceClue}`;
+        showFeedback("retry", msg);
+        speakEnglish(msg);
+        playFeedbackVideoClip("retry");
+        renderStep(false);
+      }
+    }
+
+    function handleIngredientAction(itemKey) {
+      if (!state.started || state.completed) return;
+      const step = getCurrentStep();
+      if (!step) return;
+
+      // If student taps an ingredient during a question step, remind them gently
+      if (step.type === "question") {
+        state.hasMistakeOnStep = true;
+        playSoundEffect("retry");
+        const msg = `Try again. I’ll help you! Answer Lulu’s question first: "${step.instruction}"`;
+        showFeedback("retry", msg);
+        speakEnglish(msg);
+        renderStep(false);
+        return;
+      }
+
+      // Check if chosen ingredient/action matches the current step
+      if (itemKey === step.targetItem) {
+        state.currentItemCount += 1;
+
+        // Update visual state inside the mixing bowl
+        if (itemKey === "flour") state.addedIngredients.flour = true;
+        if (itemKey === "butter") state.addedIngredients.butter = true;
+        if (itemKey === "sugar") state.addedIngredients.sugar = true;
+        if (itemKey === "milk") state.addedIngredients.milk = true;
+        if (itemKey === "eggs") state.addedIngredients.eggsCount = state.currentItemCount;
+        if (itemKey === "mix") state.addedIngredients.mixed = true;
+
+        updateBowlVisuals();
+        animateBowl(itemKey === "mix" ? "bowl-mix" : "bowl-bounce");
+
+        if (state.currentItemCount < step.requiredCount) {
+          // Multi-count ingredient in progress (e.g., 2 of 3 cups, 4 of 6 eggs)
+          playSoundEffect("drop");
+          updateQuantityCounter(step);
+          const unit = step.unitPlural;
+          const progressText = `Good job! ${state.currentItemCount} of ${step.requiredCount} ${unit}. Keep going!`;
+          showFeedback("success", progressText);
+          speakEnglish(`${state.currentItemCount} of ${step.requiredCount} ${unit}.`);
+        } else {
+          // Step complete!
+          playSoundEffect("stepComplete");
+          state.completedRecipeKeys.add(step.recipeKey);
+          updateRecipeChecklist();
+          updateQuantityCounter(step);
+
+          const doneMessages = {
+            flour: "3 of 3 cups of flour! Check mark earned!",
+            butter: "Butter added! Check mark earned!",
+            sugar: "Sugar added! Check mark earned!",
+            milk: "Milk poured in! Check mark earned!",
+            eggs: "6 of 6 eggs added! Check mark earned!",
+            mix: "The batter is smooth and mixed! Check mark earned!",
+            bake: "Baked safely with an adult! Check mark earned!"
+          };
+
+          showFeedback("success", doneMessages[itemKey] || "Great job!");
+          playFeedbackVideoClip("correct");
+          advanceStep();
+        }
+      } else {
+        // Wrong ingredient/action: preserve progress and offer tailored clue + Arabic option
+        state.hasMistakeOnStep = true;
+        playSoundEffect("retry");
+        const clue = (step.wrongClues && step.wrongClues[itemKey]) || "Check the recipe card on the left!";
+        const fullMessage = `Try again. I’ll help you! ${clue}`;
+        showFeedback("retry", fullMessage);
+        speakEnglish(fullMessage);
+        playFeedbackVideoClip("retry");
+        renderStep(false);
+      }
+    }
+
+    function completeGame() {
+      state.completed = true;
+      updateRecipeChecklist();
+      counterBadge.classList.remove("is-visible");
+      questionPanel.classList.remove("is-visible");
+      instructionEl.textContent = "Well done, little chef!";
+      playSoundEffect("win");
+      speakEnglish("Well done, little chef!");
+      document.getElementById("win-modal").classList.add("is-open");
+    }
+
+    function resetGame(autoStart = true) {
+      state.started = autoStart;
+      state.stepIndex = 0;
+      state.currentItemCount = 0;
+      state.completedRecipeKeys.clear();
+      state.addedIngredients = {
+        flour: false,
+        butter: false,
+        sugar: false,
+        milk: false,
+        eggsCount: 0,
+        mixed: false
+      };
+      state.hasMistakeOnStep = false;
+      state.arabicVisible = false;
+      state.completed = false;
+
+      clearFeedback();
+      hideFeedbackVideo();
+      document.getElementById("win-modal").classList.remove("is-open");
+      if (autoStart) {
+        document.getElementById("welcome-modal").classList.remove("is-open");
+      }
+      renderStep(autoStart);
+    }
+
+    /**
+     * =========================================================================
+     * INTERACTION BINDINGS: CLICK, DRAG-AND-DROP (MOUSE & TOUCH), KEYBOARD
+     * =========================================================================
+     */
+    // Welcome modal buttons
+    document.getElementById("welcome-listen-btn").addEventListener("click", () => {
+      ensureAudioContext();
+      speakEnglish("We have a cake order! Can you help me?");
+    });
+
+    document.getElementById("start-cooking-btn").addEventListener("click", () => {
+      ensureAudioContext();
+      resetGame(true);
+    });
+
+    // Listen Again & Arabic hint toggle
+    document.getElementById("listen-again-btn").addEventListener("click", () => {
+      ensureAudioContext();
+      const step = getCurrentStep();
+      if (step) {
+        speakEnglish(step.instruction);
+      } else if (state.completed) {
+        speakEnglish("Well done, little chef!");
+      }
+    });
+
+    arabicBtn.addEventListener("click", () => {
+      state.arabicVisible = !state.arabicVisible;
+      const step = getCurrentStep();
+      if (state.arabicVisible && step) {
+        arabicBox.textContent = step.arabicHint;
+        arabicBox.classList.add("is-visible");
+      } else {
+        arabicBox.classList.remove("is-visible");
+      }
+    });
+
+    // Mute / Unmute toggle
+    const muteToggleBtn = document.getElementById("mute-toggle-btn");
+    const muteIcon = document.getElementById("mute-icon");
+    const muteLabel = document.getElementById("mute-label");
+
+    muteToggleBtn.addEventListener("click", () => {
+      state.muted = !state.muted;
+      muteToggleBtn.setAttribute("aria-pressed", String(state.muted));
+      muteIcon.textContent = state.muted ? "🔇" : "🔊";
+      muteLabel.textContent = state.muted ? "Muted" : "Sound On";
+      if (state.muted && "speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+    });
+
+    // Play Again button
+    document.getElementById("play-again-btn").addEventListener("click", () => {
+      ensureAudioContext();
+      resetGame(true);
+    });
+
+    // HTML5 Desktop Drag & Drop onto Bowl / Countertop
+    const countertopArena = document.getElementById("countertop-arena");
+    let draggedItemKey = null;
+
+    ingredientCards.forEach((card) => {
+      const itemKey = card.getAttribute("data-item");
+
+      // Standard Tap / Click
+      card.addEventListener("click", () => {
+        ensureAudioContext();
+        handleIngredientAction(itemKey);
+      });
+
+      // HTML5 Drag start/end
+      card.addEventListener("dragstart", (e) => {
+        draggedItemKey = itemKey;
+        card.classList.add("is-dragging");
+        if (e.dataTransfer) {
+          e.dataTransfer.setData("text/plain", itemKey);
+          e.dataTransfer.effectAllowed = "move";
+        }
+      });
+
+      card.addEventListener("dragend", () => {
+        draggedItemKey = null;
+        card.classList.remove("is-dragging");
+        countertopArena.classList.remove("is-drag-over");
+      });
+    });
+
+    countertopArena.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      countertopArena.classList.add("is-drag-over");
+    });
+
+    countertopArena.addEventListener("dragleave", () => {
+      countertopArena.classList.remove("is-drag-over");
+    });
+
+    countertopArena.addEventListener("drop", (e) => {
+      e.preventDefault();
+      countertopArena.classList.remove("is-drag-over");
+      ensureAudioContext();
+      const itemKey = (e.dataTransfer && e.dataTransfer.getData("text/plain")) || draggedItemKey;
+      if (itemKey) {
+        handleIngredientAction(itemKey);
+      }
+    });
+
+    // Touch Drag-and-Drop support for phones & tablets
+    const touchGhost = document.getElementById("touch-drag-ghost");
+    let activeTouchItem = null;
+    let touchMoved = false;
+
+    ingredientCards.forEach((card) => {
+      const itemKey = card.getAttribute("data-item");
+
+      card.addEventListener("touchstart", (e) => {
+        if (card.disabled) return;
+        const touch = e.touches[0];
+        if (!touch) return;
+        activeTouchItem = itemKey;
+        touchMoved = false;
+        const art = card.querySelector(".ingredient-art");
+        if (art) {
+          touchGhost.innerHTML = art.innerHTML;
+        }
+      }, { passive: true });
+
+      card.addEventListener("touchmove", (e) => {
+        if (!activeTouchItem) return;
+        const touch = e.touches[0];
+        if (!touch) return;
+        touchMoved = true;
+        touchGhost.style.display = "block";
+        touchGhost.style.left = `${touch.clientX}px`;
+        touchGhost.style.top = `${touch.clientY}px`;
+
+        const rect = countertopArena.getBoundingClientRect();
+        const overBowl =
+          touch.clientX >= rect.left &&
+          touch.clientX <= rect.right &&
+          touch.clientY >= rect.top &&
+          touch.clientY <= rect.bottom;
+        countertopArena.classList.toggle("is-drag-over", overBowl);
+      }, { passive: true });
+
+      card.addEventListener("touchend", (e) => {
+        if (!activeTouchItem) return;
+        const item = activeTouchItem;
+        activeTouchItem = null;
+        touchGhost.style.display = "none";
+        countertopArena.classList.remove("is-drag-over");
+
+        if (touchMoved && e.changedTouches && e.changedTouches[0]) {
+          const touch = e.changedTouches[0];
+          const rect = countertopArena.getBoundingClientRect();
+          const droppedOnBowl =
+            touch.clientX >= rect.left &&
+            touch.clientX <= rect.right &&
+            touch.clientY >= rect.top &&
+            touch.clientY <= rect.bottom;
+
+          if (droppedOnBowl) {
+            ensureAudioContext();
+            handleIngredientAction(item);
+          }
+        }
+      });
+    });
+
+    // Keyboard shortcuts (Keys 1–7 for ingredients, R to listen again)
+    const KEY_MAP = {
+      "1": "flour",
+      "2": "butter",
+      "3": "sugar",
+      "4": "milk",
+      "5": "eggs",
+      "6": "mix",
+      "7": "bake"
+    };
+
+    document.addEventListener("keydown", (e) => {
+      if (!state.started || state.completed) return;
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+
+      if (KEY_MAP[e.key]) {
+        e.preventDefault();
+        ensureAudioContext();
+        handleIngredientAction(KEY_MAP[e.key]);
+      } else if (e.key.toLowerCase() === "r") {
+        const step = getCurrentStep();
+        if (step) speakEnglish(step.instruction);
+      }
+    });
+
+    // Initialize Chef Lulu artwork and initial board state
+    renderLuluAvatars();
+    updateRecipeChecklist();
+  </script>
+</body>
+</html>
