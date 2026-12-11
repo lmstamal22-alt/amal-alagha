@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head>
   <meta charset="utf-8">
-  <meta name="lulu-revision" content="lulu-bake-video-2026-12-11">
+  <meta name="lulu-revision" content="lulu-video-audit-2026-12-11">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="An interactive Grade 4 English lesson for Unit 11 of English for Palestine.">
   <title>Let’s Make a Cake!</title>
@@ -630,6 +630,7 @@ function escapeText(value) {
 
 function safeMedia(value, type) {
   if (!value) return "";
+  if (type === "video" && value === "./lulu-palestine.mp4") return value;
   if (/^\.\/lulu-media-[0-9a-f]{14}\.(?:pdf|jpe?g|png|webp|mp4)$/i.test(value)) return value;
   if (value.startsWith("blob:") || (type === "image" && /^lulu-picture-[a-f0-9]{12}\.(jpg|png|webp)$/.test(value))) return value;
   if (/^https:\/\/lmstamal22-alt\.github\.io\/amal-alagha\/lulu-media-[0-9a-f]{14}\.(?:pdf|jpe?g|png|webp|mp4)$/i.test(value)) return value;
