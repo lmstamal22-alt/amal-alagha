@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head>
   <meta charset="utf-8">
-  <meta name="lulu-revision" content="lulu-video-sound-2026-12-13">
+  <meta name="lulu-revision" content="lulu-flour-challenge-2026-12-13">
   <script>if (location.protocol === "https:" && !location.search && (!location.hash || location.hash === "#home")) location.replace("./lulu-entrance.html");</script>
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="An interactive Grade 4 English lesson for Unit 11 of English for Palestine.">
@@ -2087,6 +2087,55 @@ function mountCakeGame() {
  render();
 }
 
+function flourChallengeMarkup() {
+  return `<section class="panel" aria-labelledby="flour-challenge-title" data-flour-challenge>
+    <h2 id="flour-challenge-title">Lulu mixed up the recipe!</h2>
+    <p><strong>“Two cups of flour. Is that right?”</strong></p>
+    <details><summary>العربية</summary><p lang="ar" dir="rtl">حطّت لولو كوبين من الطحين. هل الكمية صحيحة؟ افتح بطاقة الوصفة وأضف الكوب الناقص.</p></details>
+    <details><summary>Open the recipe card</summary><p>We need <strong>three cups of flour</strong>.</p></details>
+    <p><span aria-hidden="true" data-flour-cups>🥄 🥄</span> <strong data-flour-count>2 cups in the bowl</strong></p>
+    <div class="actions">
+      <button type="button" class="btn" data-flour-add>Add one cup</button>
+      <button type="button" class="btn alt" data-flour-check>Check my answer</button>
+      <button type="button" class="btn alt" data-flour-reset>Start again</button>
+    </div>
+    <p role="status" aria-live="polite" data-flour-message></p>
+  </section>`;
+}
+
+function mountFlourChallenge() {
+  const panel = main.querySelector("[data-flour-challenge]");
+  if (!panel) return;
+  const add = panel.querySelector("[data-flour-add]");
+  const count = panel.querySelector("[data-flour-count]");
+  const cups = panel.querySelector("[data-flour-cups]");
+  const message = panel.querySelector("[data-flour-message]");
+  const check = panel.querySelector("[data-flour-check]");
+  let total = 2;
+  function render() {
+    count.textContent = total + " cups in the bowl";
+    cups.textContent = Array(total).fill("🥄").join(" ");
+    add.disabled = total === 3;
+  }
+  add.onclick = () => {
+    total = 3;
+    render();
+    message.textContent = "You added one cup. Check your answer!";
+    check.focus();
+  };
+  check.onclick = () => {
+    message.textContent = total === 3
+      ? "That’s right! Now we have three cups of flour."
+      : "Look at the recipe card. How many more cups do we need?";
+  };
+  panel.querySelector("[data-flour-reset]").onclick = () => {
+    total = 2;
+    render();
+    message.textContent = "Lulu has two cups again.";
+    add.focus();
+  };
+}
+
 function mountTasteFeedback() {
  const choices=main.querySelectorAll("[name=cake-preference]");
  if(!choices.length) return;
@@ -2163,6 +2212,7 @@ function renderRecipeBook(move = 0) {
       (uploadedImage ? '<img class="recipe-book-upload" src="'+escapeText(uploadedImage)+'" alt="Lesson picture">' : '') +
       (eggPage ? '' : resources) +
       (page.id === "taste" ? '<fieldset class="panel"><legend>Which cake would you like to try?</legend><details><summary>العربية</summary><p lang="ar" dir="rtl">أي كيكة بتحبوا تذوقوا؟</p></details><label><input type="radio" name="cake-preference" value="chocolate"> Chocolate</label> <label><input type="radio" name="cake-preference" value="vanilla"> Vanilla</label></fieldset>' : '') +
+      (page.id === "measure" ? flourChallengeMarkup() : "") +
       (page.id === "farewell" ? '<p><a href="lulu-cake-game.html?v=cake-order-1" class="btn recipe-game-btn">Play Lulu’s Cake Order</a></p><p><a class="btn" href="#home">Back to Home</a></p>' : '') + '</div>';
   }
   const corner = next ? '<button type="button" class="book-fold" data-book-turn="1" aria-label="Turn to the next page" title="Next Page"></button>' :
@@ -2178,6 +2228,7 @@ function renderRecipeBook(move = 0) {
     '<button type="button" class="btn" data-book-turn="1"' + (next ? '' : ' disabled') + '>Next Page</button></nav></section>';
 
   mountTasteFeedback();
+  mountFlourChallenge();
   greetLessonPage("book:" + (page?.id || "cover"), page?.intro || "Let’s make a cake, step by step!");
   if (oldLeaf) {
     const volume = main.querySelector(".recipe-book-volume");
