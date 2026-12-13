@@ -369,39 +369,46 @@
      * For voice narration:
      * - Place optional MP3 recordings inside an `audio/` folder matching the
      *   filenames in AUDIO_FILES below.
-     * - If an MP3 file is not found, the game automatically speaks the exact
-     *   line using a warm, cheerful young female English voice via Web Speech API!
+     * - Every line below has an ElevenLabs recording (voice: Emma - Bright Kids
+     *   Educator) in audio/game/. If a file cannot load, the game falls back
+     *   to the browser's speech voice so Lulu is never silent.
      */
     const LESSON_URL = "https://lmstamal22-alt.github.io/amal-alagha/lulu.html?v=cake-order-live#home";
 
     const AUDIO_FILES = {
-      test_voice:       { file: null,       text: "Add three cups of flour." },
-      welcome:          { file: null,          text: "A cake order! Can you help me?" },
-      find_flour:       { file: null,       text: "Find the flour." },
-      wrong_sugar:      { file: null,      text: "That is sugar. We need flour! Try again." },
-      wrong_milk:       { file: null,       text: "That is milk. We need flour! Try again." },
-      wrong_butter:     { file: null,     text: "That is butter. We need flour! Try again." },
-      flour_correct:    { file: null,    text: "Yes! Flour." },
-      ask_flour:        { file: null,        text: "How much flour do we need? Add three cups of flour." },
-      flour_hint_1:     { file: null,     text: "You added one cup. We need three. Add two more!" },
-      flour_hint_2:     { file: null,     text: "You added two cups. We need three. Add one more!" },
-      flour_hint_0:     { file: null,     text: "The bowl is empty! Tap the measuring cup to add three cups of flour." },
-      flour_done:       { file: null,       text: "Yes! Three cups of flour." },
-      ask_eggs:         { file: null,         text: "How many eggs do we need? Add six eggs, one at a time." },
-      count_1:          { file: null,          text: "One!" },
-      count_2:          { file: null,          text: "Two!" },
-      count_3:          { file: null,          text: "Three!" },
-      count_4:          { file: null,          text: "Four!" },
-      count_5:          { file: null,          text: "Five!" },
-      count_6:          { file: null,          text: "Six! Yes! Six eggs." },
-      eggs_hint_generic:{ file: null,        text: "" }, // Dynamic text fallback
-      order_steps:      { file: null,      text: "Put the recipe steps in order!" },
-      order_wrong:      { file: null,      text: "First, we add the ingredients, then mix the batter, then bake with an adult. Try again!" },
-      mix_batter:       { file: null,       text: "Great job! Now let's mix the batter." },
-      bake_adult:       { file: null,       text: "Now, bake with an adult!" },
-      deliver_quiz:     { file: null,     text: "Before we deliver the cake, match the picture to the right instruction!" },
-      deliver_wrong:    { file: null,    text: "Look closely at the spoon in the bowl! Try again." },
-      celebration:      { file: null,      text: "You did it, little chef!" }
+      test_voice:       { file: "audio/game/test_voice.mp3",       text: "Add three cups of flour." },
+      welcome:          { file: "audio/game/welcome.mp3",          text: "A cake order! Can you help me?" },
+      find_flour:       { file: "audio/game/find_flour.mp3",       text: "Find the flour." },
+      wrong_sugar:      { file: "audio/game/wrong_sugar.mp3",      text: "That is sugar. We need flour! Try again." },
+      wrong_milk:       { file: "audio/game/wrong_milk.mp3",       text: "That is milk. We need flour! Try again." },
+      wrong_butter:     { file: "audio/game/wrong_butter.mp3",     text: "That is butter. We need flour! Try again." },
+      flour_correct:    { file: "audio/game/flour_correct.mp3",    text: "Yes! Flour." },
+      ask_flour:        { file: "audio/game/ask_flour.mp3",        text: "How much flour do we need? Add three cups of flour." },
+      flour_hint_1:     { file: "audio/game/flour_hint_1.mp3",     text: "You added one cup. We need three. Add two more!" },
+      flour_hint_2:     { file: "audio/game/flour_hint_2.mp3",     text: "You added two cups. We need three. Add one more!" },
+      flour_hint_0:     { file: "audio/game/flour_hint_0.mp3",     text: "The bowl is empty! Tap the measuring cup to add three cups of flour." },
+      flour_done:       { file: "audio/game/flour_done.mp3",       text: "Yes! Three cups of flour." },
+      ask_eggs:         { file: "audio/game/ask_eggs.mp3",         text: "How many eggs do we need? Add six eggs, one at a time." },
+      count_1:          { file: "audio/game/count_1.mp3",          text: "One!" },
+      count_2:          { file: "audio/game/count_2.mp3",          text: "Two!" },
+      count_3:          { file: "audio/game/count_3.mp3",          text: "Three!" },
+      count_4:          { file: "audio/game/count_4.mp3",          text: "Four!" },
+      count_5:          { file: "audio/game/count_5.mp3",          text: "Five!" },
+      count_6:          { file: "audio/game/count_6.mp3",          text: "Six! Yes! Six eggs." },
+      // Egg hints: one ElevenLabs recording for each number of eggs already added (0 to 5)
+      eggs_hint_0:      { file: "audio/game/eggs_hint_0.mp3", text: "" },
+      eggs_hint_1:      { file: "audio/game/eggs_hint_1.mp3", text: "" },
+      eggs_hint_2:      { file: "audio/game/eggs_hint_2.mp3", text: "" },
+      eggs_hint_3:      { file: "audio/game/eggs_hint_3.mp3", text: "" },
+      eggs_hint_4:      { file: "audio/game/eggs_hint_4.mp3", text: "" },
+      eggs_hint_5:      { file: "audio/game/eggs_hint_5.mp3", text: "" },
+      order_steps:      { file: "audio/game/order_steps.mp3",      text: "Put the recipe steps in order!" },
+      order_wrong:      { file: "audio/game/order_wrong.mp3",      text: "First, we add the ingredients, then mix the batter, then bake with an adult. Try again!" },
+      mix_batter:       { file: "audio/game/mix_batter.mp3",       text: "Great job! Now let's mix the batter." },
+      bake_adult:       { file: "audio/game/bake_adult.mp3",       text: "Now, bake with an adult!" },
+      deliver_quiz:     { file: "audio/game/deliver_quiz.mp3",     text: "Before we deliver the cake, match the picture to the right instruction!" },
+      deliver_wrong:    { file: "audio/game/deliver_wrong.mp3",    text: "Look closely at the spoon in the bowl! Try again." },
+      celebration:      { file: "audio/game/celebration.mp3",      text: "You did it, little chef!" }
     };
 
     /**
@@ -1357,7 +1364,7 @@
         </span>
       `;
       luluSay({
-        key: "eggs_hint_generic",
+        key: `eggs_hint_${n}`,
         english: msg,
         arabic: arMsg
       });
