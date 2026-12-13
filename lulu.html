@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head>
   <meta charset="utf-8">
-  <meta name="lulu-revision" content="lulu-book-opening-video-2026-12-13">
+  <meta name="lulu-revision" content="lulu-site-opening-video-2026-12-13">
   <script>if (location.protocol === "https:" && !location.search && (!location.hash || location.hash === "#home")) location.replace("./lulu-entrance.html");</script>
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="An interactive Grade 4 English lesson for Unit 11 of English for Palestine.">
@@ -354,7 +354,7 @@ iframe{aspect-ratio:16/9}
 .recipe-book{max-width:1150px;padding-block:28px 42px}
 .recipe-book-volume{position:relative;isolation:isolate;perspective:1750px;border:6px solid #345a43;border-inline-start-width:13px;border-radius:9px 19px 19px 9px;box-shadow:0 5px 0 #c8bca4,0 9px 0 #e5ddc8,0 13px 0 #aa9a7d,0 21px 30px #2b473828;background:#e2d6bb}
 .recipe-book-leaf{position:relative;transform-origin:left center;backface-visibility:hidden;border-radius:2px 12px 12px 2px;overflow:hidden}
-.book-opening-video{box-sizing:border-box;width:min(94vw,780px);border:1px solid #d3e4d2;border-radius:16px;padding:16px;background:#fffdf7;color:#23291e}.book-opening-video::backdrop{background:#171a15da}.book-opening-video video{display:block;width:100%;max-height:70vh;background:#000;border-radius:10px}.book-opening-video .actions{margin-top:10px}.recipe-book-cover,.recipe-book-paper{min-width:0;padding:clamp(20px,4vw,42px);padding-right:clamp(48px,6vw,70px)}
+.recipe-book-cover,.recipe-book-paper{min-width:0;padding:clamp(20px,4vw,42px);padding-right:clamp(48px,6vw,70px)}
 .recipe-book-cover{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:center;background:#dcebd6;min-height:390px}
 .recipe-book-cover img,.recipe-book-upload{width:100%;height:auto;display:block;border-radius:12px}
 .recipe-book-cover h1,.recipe-book-paper h1{font-size:clamp(1.9rem,4.4vw,3.5rem);letter-spacing:-.04em}
@@ -2165,31 +2165,6 @@ function playBookTurn() {
   bookTurnAudio.play().catch(() => {});
 }
 
-function playBookOpeningVideo(startPage) {
-  const dialog = document.createElement("dialog");
-  dialog.className = "book-opening-video";
-  dialog.setAttribute("aria-label", "Recipe book opening video");
-  dialog.innerHTML = '<video controls playsinline preload="auto" src="./lulu-book-abc-opening.mp4" aria-label="Recipe book opening video"></video><div class="actions"><button class="btn alt" type="button" autofocus>Skip to page 1</button></div>';
-  const video = dialog.querySelector("video");
-  const button = dialog.querySelector("button");
-  video.muted = muted;
-  main.append(dialog);
-  dialog.addEventListener("close", () => {
-    video.pause();
-    if (!dialog.isConnected) return;
-    dialog.remove();
-    startPage();
-  }, {once:true});
-  const finish = () => { if (dialog.open) dialog.close(); };
-  video.addEventListener("ended", finish, {once:true});
-  video.addEventListener("error", finish, {once:true});
-  button.onclick = finish;
-  stopSound();
-  main.querySelectorAll("video").forEach(other => { if (other !== video) other.pause(); });
-  dialog.showModal();
-  video.play().catch(() => {});
-}
-
 function renderRecipeBook(move = 0) {
   const currentLeaf = move ? main.querySelector(".recipe-book-leaf") : null;
   const oldLeaf = currentLeaf?.cloneNode(true);
@@ -2273,18 +2248,14 @@ function renderRecipeBook(move = 0) {
     const destination = button.dataset.bookPage === undefined
       ? recipeBookIndex+Number(button.dataset.bookTurn) : Number(button.dataset.bookPage);
     if (destination === recipeBookIndex || destination < -1 || destination >= recipeBookPages.length) return;
-    const nextPage = () => {
-      const move = destination > recipeBookIndex ? 1 : -1;
-      stopSound();
-      main.querySelectorAll("video").forEach(video=>video.pause());
-      recipeBookIndex = destination;
-      renderRecipeBook(move);
-      playBookTurn();
-      main.querySelector("h1").focus();
-      window.scrollTo(0,0);
-    };
-    if (recipeBookIndex === -1 && destination === 0) playBookOpeningVideo(nextPage);
-    else nextPage();
+    const move = destination > recipeBookIndex ? 1 : -1;
+    stopSound();
+    main.querySelectorAll("video").forEach(video=>video.pause());
+    recipeBookIndex = destination;
+    renderRecipeBook(move);
+    playBookTurn();
+    main.querySelector("h1").focus();
+    window.scrollTo(0,0);
   });
 }
 
@@ -2415,4 +2386,41 @@ Promise.allSettled(editablePages.map(async item => {
 </script>
 
 
+<style>
+.site-intro{box-sizing:border-box;width:min(94vw,850px);border:1px solid #d3e4d2;border-radius:16px;padding:16px;background:#fffdf7;color:#23291e;font:16px/1.6 Arial,sans-serif}.site-intro::backdrop{background:#171a15df}.site-intro video{display:block;width:100%;max-height:70vh;background:#171a15;border-radius:10px}.site-intro div{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.site-intro button{min-height:44px;font:inherit;font-weight:bold;padding:8px 16px;border:1px solid #244a35;border-radius:9px;background:#244a35;color:#fff;cursor:pointer}.site-intro button[hidden]{display:none}
+</style>
+<dialog class="site-intro" aria-label="فيديو افتتاح الموقع" dir="rtl">
+ <video controls playsinline preload="auto" aria-label="فيديو افتتاح الموقع"></video>
+ <div><button type="button" data-intro-play hidden>شغّل الفيديو بالصوت</button><button type="button" data-intro-skip autofocus>تخطّي الفيديو</button></div>
+</dialog>
+<script>
+(() => {
+  const dialog = document.querySelector(".site-intro");
+  const video = dialog.querySelector("video");
+  const play = dialog.querySelector("[data-intro-play]");
+  const key = "lulu-site-opening-seen-1";
+  let shown = false;
+  try { shown = sessionStorage.getItem(key) === "yes"; } catch {}
+  if (shown || (location.pathname.endsWith("/lulu.html") && location.hash && location.hash !== "#home")) return;
+  dialog.addEventListener("close", () => {
+    video.pause();
+    try { sessionStorage.setItem(key, "yes"); } catch {}
+  }, {once:true});
+  const close = () => { if (dialog.open) dialog.close(); };
+  if (location.pathname.endsWith("/lulu.html")) {
+    window.addEventListener("hashchange", () => { if (location.hash !== "#home") close(); });
+  }
+  video.addEventListener("ended", close, {once:true});
+  video.addEventListener("error", close, {once:true});
+  dialog.querySelector("[data-intro-skip]").onclick = close;
+  play.onclick = () => {
+    video.muted = false;
+    video.play().then(() => { play.hidden = true; }).catch(() => {});
+  };
+  if (location.protocol === "https:" && !location.search) return;
+  video.src = "./lulu-book-abc-opening.mp4";
+  dialog.showModal();
+  video.play().catch(() => { if (dialog.open) { play.hidden = false; play.focus(); } });
+})();
+</script>
 </body></html>
