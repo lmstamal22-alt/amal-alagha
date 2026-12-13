@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head>
   <meta charset="utf-8">
-  <meta name="lulu-revision" content="lulu-auto-wave-2026-12-13">
+  <meta name="lulu-revision" content="lulu-bakery-app-link-2026-12-13">
   <script>if (location.protocol === "https:" && !location.search && (!location.hash || location.hash === "#home")) location.replace("./lulu-entrance.html");</script>
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="An interactive Grade 4 English lesson for Unit 11 of English for Palestine.">
@@ -1218,7 +1218,7 @@ function renderActivity(station, stationIndex, listen) {
         ${station.id === "ingredients" ? `<p>We found the flour. How much flour do we need?${listenButton("We found the flour. How much flour do we need?","lulu")}</p>` : ""}
         <p>${firstTry} of ${station.tasks.length} correct on the first try.</p>
         <p>Mastery goal: at least ${minimum} of ${station.tasks.length} on the first try.</p>
-        ${station.id === "challenge" ? '<p><a href="#recipe-book">Review the recipe book</a> · <a href="lulu-cake-game.html?v=cake-order-1">Practise in the cake game</a></p>' : ''}
+        ${station.id === "challenge" ? '<p><a href="#recipe-book">Review the recipe book</a> · <a href="lulu-cake-game.html?v=little-bakery">Practise in the cake game</a></p>' : ''}
         ${reviewed.length ? `<p>Try these instructions again:</p><ul>${reviewed.map(text => `<li>${escapeText(text)}</li>`).join("")}</ul>` : ""}
         <div class="actions">${next ? `<a class="btn" href="#${next.id}">Next: ${escapeText(activeStation(next).title)}</a><a class="btn alt" href="#map">Lesson map</a>` : '<a class="btn" href="#map">Back to the recipe book</a>'}
         <button class="btn alt" id="restart">Try again</button></div>`;
@@ -2152,7 +2152,7 @@ function mountTasteFeedback() {
  }));
  const nav=document.createElement("p");
  nav.className="actions";
- nav.innerHTML='<a class="btn alt" href="#challenge">Previous Activity</a><a class="btn" href="lulu-cake-game.html?v=cake-order-1">Play Lulu’s Cake Order</a>';
+ nav.innerHTML='<a class="btn alt" href="#challenge">Previous Activity</a><a class="btn" href="lulu-cake-game.html?v=little-bakery">Play Lulu’s Little Bakery</a>';
  group.append(nav);
 }
 // Real hardcover page recording by planish, public domain: https://commons.wikimedia.org/wiki/File:Turning_a_page.ogg
@@ -2216,7 +2216,7 @@ function renderRecipeBook(move = 0) {
       (eggPage ? '' : resources) +
       (page.id === "taste" ? '<fieldset class="panel"><legend>Which cake would you like to try?</legend><details><summary>العربية</summary><p lang="ar" dir="rtl">أي كيكة بتحبوا تذوقوا؟</p></details><label><input type="radio" name="cake-preference" value="chocolate"> Chocolate</label> <label><input type="radio" name="cake-preference" value="vanilla"> Vanilla</label></fieldset>' : '') +
       (page.id === "measure" ? flourChallengeMarkup() : "") +
-      (page.id === "farewell" ? '<p><a href="lulu-cake-game.html?v=cake-order-1" class="btn recipe-game-btn">Play Lulu’s Cake Order</a></p><p><a class="btn" href="#home">Back to Home</a></p>' : '') + '</div>';
+      (page.id === "farewell" ? '<p><a href="lulu-cake-game.html?v=little-bakery" class="btn recipe-game-btn">Play Lulu’s Little Bakery</a></p><p><a class="btn" href="#home">Back to Home</a></p>' : '') + '</div>';
   }
   const corner = next ? '<button type="button" class="book-fold" data-book-turn="1" aria-label="Turn to the next page" title="Next Page"></button>' :
     '<span class="book-fold book-fold-end" aria-hidden="true"></span>';
