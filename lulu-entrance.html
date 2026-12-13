@@ -56,15 +56,15 @@ figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;obj
   const key = "lulu-site-opening-seen-1";
   let shown = false;
   try { shown = sessionStorage.getItem(key) === "yes"; } catch {}
-  if (shown || (location.pathname.endsWith("/lulu.html") && location.hash && location.hash !== "#home")) return;
+  if (shown) return;
+  const close = () => { if (dialog.open) dialog.close(); };
   dialog.addEventListener("close", () => {
     video.pause();
+    video.removeAttribute("src");
+    video.load();
     try { sessionStorage.setItem(key, "yes"); } catch {}
   }, {once:true});
-  const close = () => { if (dialog.open) dialog.close(); };
-  if (location.pathname.endsWith("/lulu.html")) {
-    window.addEventListener("hashchange", () => { if (location.hash !== "#home") close(); });
-  }
+  dialog.addEventListener("cancel", () => { try { sessionStorage.setItem(key, "yes"); } catch {} });
   video.addEventListener("ended", close, {once:true});
   video.addEventListener("error", close, {once:true});
   dialog.querySelector("[data-intro-skip]").onclick = close;
@@ -72,9 +72,10 @@ figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;obj
     video.muted = false;
     video.play().then(() => { play.hidden = true; }).catch(() => {});
   };
+  video.addEventListener("playing", () => { if (!video.muted) play.hidden = true; });
   video.src = "./lulu-book-abc-opening.mp4";
+  video.muted = false;
   dialog.showModal();
-  if (location.pathname.endsWith("/lulu.html") && !location.search && (!location.hash || location.hash === "#home")) { close(); return; }
   video.play().catch(() => { if (dialog.open) { play.hidden = false; play.focus(); } });
 })();
 </script>
