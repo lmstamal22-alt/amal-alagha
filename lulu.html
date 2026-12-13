@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head>
   <meta charset="utf-8">
-  <meta name="lulu-revision" content="lulu-all-book-pages-2026-12-13">
+  <meta name="lulu-revision" content="lulu-auto-wave-2026-12-13">
   <script>if (location.protocol === "https:" && !location.search && (!location.hash || location.hash === "#home")) location.replace("./lulu-entrance.html");</script>
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="An interactive Grade 4 English lesson for Unit 11 of English for Palestine.">
@@ -820,8 +820,9 @@ const cakeTasting = {id:"taste",title:"Let’s Taste the Cake!",intro:"Can you s
 const bookFarewell = {id:"farewell",title:"You’re a Little Chef!",intro:"We made a cake together!",model:"",tasks:[]};
 const editablePages = [kitchenHome, kitchenMap, ...stations, cakeTasting, bookFarewell];
 
+let luluWaveSequence = 0;
 function chef() {
-  return `<div class="chef-stage chef-photo-stage"><span class="chef-photo-reaction" aria-hidden="true"></span><picture style="display:contents"><source media="(prefers-reduced-motion: no-preference)" srcset="./lulu-animated-avatar.webp" type="image/webp"><img class="chef chef-photo" src="${escapeText(images.lulu)}" alt="Chef Lulu"></picture></div>`;
+  return `<div class="chef-stage chef-photo-stage"><span class="chef-photo-reaction" aria-hidden="true"></span><picture style="display:contents"><source media="(prefers-reduced-motion: no-preference)" srcset="./lulu-animated-avatar.webp?wave=${++luluWaveSequence}" type="image/webp"><img class="chef chef-photo" src="${escapeText(images.lulu)}" alt="Chef Lulu"></picture></div>`;
 }
 
 function chefMood(mood, scope = main) {
@@ -891,7 +892,7 @@ function renderHome() {
     <div class="pattern" aria-hidden="true"></div>
     <div class="wrap home-page-navigation">${lessonNavigation(null,"map")}</div>
     <div class="wrap home-guide">
-      <div class="welcome-chef">${chef()}<div><strong>Chef Lulu</strong><div class="actions"><button class="btn alt" type="button" data-replay-lulu>See Lulu wave</button>
+      <div class="welcome-chef">${chef()}<div><strong>Chef Lulu</strong><div class="actions">
         <button id="play-home" class="btn alt">Hear Lulu</button>
       </div><p id="home-audio" class="task-notice" aria-live="polite"></p>
       <p id="home-caption">${escapeText(welcome)}</p></div></div>
@@ -2193,7 +2194,7 @@ function renderRecipeBook(move = 0) {
   const next = recipeBookIndex < recipeBookPages.length - 1;
   let content;
   if (!page) {
-    content = '<div class="recipe-book-cover"><div><p class="kicker">Grade 4 · Unit 11</p><h1 tabindex="-1">Lulu’s Recipe Book</h1><p>Let’s make a cake, step by step!</p><div class="welcome-chef book-cover-coach">' + chef() + '<div><strong>Chef Lulu</strong><div class="actions"><button class="btn alt" type="button" data-replay-lulu>See Lulu wave</button></div></div></div><video controls playsinline preload="none" aria-label="Lulu’s recipe book introduction" style="display:block;width:100%;margin:0 0 12px;border-radius:12px" src="./lulu-media-1bf89665ddac7f.mp4"></video><button type="button" class="btn" data-book-turn="1">Open the book</button>' + videoPracticeMarkup("book-cover") + '</div><img src="' +
+    content = '<div class="recipe-book-cover"><div><p class="kicker">Grade 4 · Unit 11</p><h1 tabindex="-1">Lulu’s Recipe Book</h1><p>Let’s make a cake, step by step!</p><div class="welcome-chef book-cover-coach">' + chef() + '<div><strong>Chef Lulu</strong></div></div><video controls playsinline preload="none" aria-label="Lulu’s recipe book introduction" style="display:block;width:100%;margin:0 0 12px;border-radius:12px" src="./lulu-media-1bf89665ddac7f.mp4"></video><button type="button" class="btn" data-book-turn="1">Open the book</button>' + videoPracticeMarkup("book-cover") + '</div><img src="' +
       escapeText(images.lulu) + '" alt="Lulu mixes cake batter in her kitchen"></div>';
   } else {
     const uploadedImage = mediaSource(page.id,"image");
@@ -2205,7 +2206,7 @@ function renderRecipeBook(move = 0) {
     content = '<div class="recipe-book-paper"><p class="kicker">Page ' + (recipeBookIndex+1) + ' of ' + recipeBookPages.length + '</p><h1 tabindex="-1">' +
       escapeText(page.title) + '</h1>' +
       '<div class="welcome-chef book-cover-coach">' + chef() + '<div><strong>Chef Lulu</strong><p>' +
-      escapeText(page.intro) + listenButton(page.intro,"lulu") + '</p><button type="button" class="btn alt" data-replay-lulu>See Lulu wave</button></div></div>' +
+      escapeText(page.intro) + listenButton(page.intro,"lulu") + '</p></div></div>' +
       (page.id === "home" ? '<section aria-label="Chef Lulu’s welcome"><video controls playsinline preload="none" aria-label="Chef Lulu’s welcome" style="display:block;width:100%;margin:0 0 12px;border-radius:12px" src="./lulu-media-1dfd6e7b6760ae.mp4"></video><p>What ingredients can you see?' + listenButton("What ingredients can you see?","lulu") + '</p><details><summary>العربية</summary><span lang="ar" dir="rtl">شو المكوّنات اللي بتشوفوها؟</span></details>' + videoPracticeMarkup("book-welcome") + '</section>' : '') +
       (eggPage ? eggStepGallery() + resources : '') +
       (recipeBookIllustrations[page.id] ? '<figure class="recipe-book-illustration"><img fetchpriority="high" src="' +
@@ -2367,15 +2368,6 @@ main.addEventListener("click",event => {
   if (role === "lulu") chefMood("welcome");
   speak(control.dataset.say, role, "", status);
 });
-let luluWaveReplay = 0;
-main.addEventListener("click", event => {
-  const button = event.target.closest("[data-replay-lulu]");
-  if (!button) return;
-  const source = button.closest(".welcome-chef").querySelector("picture source");
-  source.srcset = "./lulu-animated-avatar.webp?wave=" + ++luluWaveReplay;
-  source.removeAttribute("media");
-});
-
 main.addEventListener("play",event => {
   if (!(event.target instanceof HTMLVideoElement)) return;
   if (muted) event.target.muted = true;
