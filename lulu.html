@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head>
   <meta charset="utf-8">
-  <meta name="lulu-revision" content="lulu-flour-challenge-2026-12-13">
+  <meta name="lulu-revision" content="lulu-animated-avatar-2026-12-13">
   <script>if (location.protocol === "https:" && !location.search && (!location.hash || location.hash === "#home")) location.replace("./lulu-entrance.html");</script>
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="An interactive Grade 4 English lesson for Unit 11 of English for Palestine.">
@@ -821,7 +821,7 @@ const bookFarewell = {id:"farewell",title:"You’re a Little Chef!",intro:"We ma
 const editablePages = [kitchenHome, kitchenMap, ...stations, cakeTasting, bookFarewell];
 
 function chef() {
-  return `<div class="chef-stage chef-photo-stage"><span class="chef-photo-reaction" aria-hidden="true"></span><img class="chef chef-photo" src="${escapeText(images.lulu)}" alt="Chef Lulu"></div>`;
+  return `<div class="chef-stage chef-photo-stage"><span class="chef-photo-reaction" aria-hidden="true"></span><picture style="display:contents"><source media="(prefers-reduced-motion: no-preference)" srcset="./lulu-animated-avatar.webp" type="image/webp"><img class="chef chef-photo" src="${escapeText(images.lulu)}" alt="Chef Lulu"></picture></div>`;
 }
 
 function chefMood(mood, scope = main) {
