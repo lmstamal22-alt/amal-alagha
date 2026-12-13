@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head>
   <meta charset="utf-8">
-  <meta name="lulu-revision" content="lulu-app-entry-2026-12-11">
+  <meta name="lulu-revision" content="lulu-video-sound-2026-12-13">
   <script>if (location.protocol === "https:" && !location.search && (!location.hash || location.hash === "#home")) location.replace("./lulu-entrance.html");</script>
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="An interactive Grade 4 English lesson for Unit 11 of English for Palestine.">
@@ -699,12 +699,7 @@ function showAnswerVideo(anchor, correct) {
   video.addEventListener("ended", () => {
     if (answerCelebration === figure) clearAnswerCelebration();
   }, {once:true});
-  video.play().catch(error => {
-    if (error.name === "NotAllowedError" && !video.muted && figure.isConnected) {
-      video.muted = true;
-      video.play().catch(() => {});
-    }
-  });
+  video.play().catch(() => {});
 }
 
 function stopSound(exceptVideo) {
@@ -805,6 +800,7 @@ function updateMute() {
 muteButton.onclick = () => {
   muted = !muted;
   if (muted) stopSound();
+  main.querySelectorAll('video').forEach(video => { video.muted = muted; });
   try { write(storageKey + "-mute", muted); } catch {}
   updateMute();
 };
@@ -2266,7 +2262,7 @@ main.addEventListener("pointerover", event => {
   const sound = video.muted;
   hoverVideos.set(video,sound);
   stopSound();
-  video.muted = muted || !lessonAudioReady;
+  video.muted = muted;
   const playPreview = async () => {
     try { await video.play(); }
     catch (error) {
@@ -2288,12 +2284,14 @@ main.addEventListener("pointerout", event => {
   const sound = hoverVideos.get(video);
   hoverVideos.delete(video);
   video.pause();
-  video.muted = sound;
+  video.muted = muted || sound;
 });
 main.addEventListener("pointerdown", event => {
   const video = event.target;
   if (!hoverVideos.has(video)) return;
+  const sound = hoverVideos.get(video);
   hoverVideos.delete(video);
+  video.muted = muted || sound;
 },true);
 
 main.addEventListener("click",event => {
@@ -2318,6 +2316,7 @@ main.addEventListener("click",event => {
 });
 main.addEventListener("play",event => {
   if (!(event.target instanceof HTMLVideoElement)) return;
+  if (muted) event.target.muted = true;
   stopSound(event.target);
   main.querySelectorAll("video").forEach(video => { if (video !== event.target) video.pause(); });
 },true);
