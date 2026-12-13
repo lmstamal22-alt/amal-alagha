@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head>
   <meta charset="utf-8">
-  <meta name="lulu-revision" content="lulu-animated-avatar-2026-12-13">
+  <meta name="lulu-revision" content="lulu-visible-avatar-2026-12-13">
   <script>if (location.protocol === "https:" && !location.search && (!location.hash || location.hash === "#home")) location.replace("./lulu-entrance.html");</script>
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="An interactive Grade 4 English lesson for Unit 11 of English for Palestine.">
@@ -413,7 +413,7 @@ iframe{aspect-ratio:16/9}
 .worksheet-preview img,.worksheet-preview iframe{display:block;width:100%;border:0}
 .worksheet-preview img{height:auto;object-fit:contain;background:white}
 .worksheet-preview iframe{height:min(72vh,850px)}
-.chef-photo-stage{padding:5px}
+.chef-photo-stage{padding:5px}.book-cover-coach{margin:0 0 16px}.book-cover-coach .chef-photo-stage{width:100px;flex:none}
 .chef-stage .chef.chef-photo{display:block;width:100%;max-width:138px;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:89% 40%;border-radius:13px;border:2px solid #d3e4d2;background:#e4efdf;scale:1;animation:none}
 .guide>.chef-photo-stage{height:auto;padding:12px}
 .guide .chef-photo-stage .chef-photo{max-width:148px}
@@ -891,7 +891,7 @@ function renderHome() {
     <div class="pattern" aria-hidden="true"></div>
     <div class="wrap home-page-navigation">${lessonNavigation(null,"map")}</div>
     <div class="wrap home-guide">
-      <div class="welcome-chef">${chef()}<div><strong>Chef Lulu</strong><div class="actions">
+      <div class="welcome-chef">${chef()}<div><strong>Chef Lulu</strong><div class="actions"><button class="btn alt" type="button" data-replay-lulu>See Lulu wave</button>
         <button id="play-home" class="btn alt">Hear Lulu</button>
       </div><p id="home-audio" class="task-notice" aria-live="polite"></p>
       <p id="home-caption">${escapeText(welcome)}</p></div></div>
@@ -2193,7 +2193,7 @@ function renderRecipeBook(move = 0) {
   const next = recipeBookIndex < recipeBookPages.length - 1;
   let content;
   if (!page) {
-    content = '<div class="recipe-book-cover"><div><p class="kicker">Grade 4 · Unit 11</p><h1 tabindex="-1">Lulu’s Recipe Book</h1><p>Let’s make a cake, step by step!</p><video controls playsinline preload="none" aria-label="Lulu’s recipe book introduction" style="display:block;width:100%;margin:0 0 12px;border-radius:12px" src="./lulu-media-1bf89665ddac7f.mp4"></video><button type="button" class="btn" data-book-turn="1">Open the book</button>' + videoPracticeMarkup("book-cover") + '</div><img src="' +
+    content = '<div class="recipe-book-cover"><div><p class="kicker">Grade 4 · Unit 11</p><h1 tabindex="-1">Lulu’s Recipe Book</h1><p>Let’s make a cake, step by step!</p><div class="welcome-chef book-cover-coach">' + chef() + '<div><strong>Chef Lulu</strong><div class="actions"><button class="btn alt" type="button" data-replay-lulu>See Lulu wave</button></div></div></div><video controls playsinline preload="none" aria-label="Lulu’s recipe book introduction" style="display:block;width:100%;margin:0 0 12px;border-radius:12px" src="./lulu-media-1bf89665ddac7f.mp4"></video><button type="button" class="btn" data-book-turn="1">Open the book</button>' + videoPracticeMarkup("book-cover") + '</div><img src="' +
       escapeText(images.lulu) + '" alt="Lulu mixes cake batter in her kitchen"></div>';
   } else {
     const uploadedImage = mediaSource(page.id,"image");
@@ -2365,6 +2365,15 @@ main.addEventListener("click",event => {
   if (role === "lulu") chefMood("welcome");
   speak(control.dataset.say, role, "", status);
 });
+let luluWaveReplay = 0;
+main.addEventListener("click", event => {
+  const button = event.target.closest("[data-replay-lulu]");
+  if (!button) return;
+  const source = button.closest(".welcome-chef").querySelector("picture source");
+  source.srcset = "./lulu-animated-avatar.webp?wave=" + ++luluWaveReplay;
+  source.removeAttribute("media");
+});
+
 main.addEventListener("play",event => {
   if (!(event.target instanceof HTMLVideoElement)) return;
   if (muted) event.target.muted = true;
