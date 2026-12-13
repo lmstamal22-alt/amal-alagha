@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head>
   <meta charset="utf-8">
-  <meta name="lulu-revision" content="lulu-visible-avatar-2026-12-13">
+  <meta name="lulu-revision" content="lulu-all-book-pages-2026-12-13">
   <script>if (location.protocol === "https:" && !location.search && (!location.hash || location.hash === "#home")) location.replace("./lulu-entrance.html");</script>
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="An interactive Grade 4 English lesson for Unit 11 of English for Palestine.">
@@ -2204,11 +2204,13 @@ function renderRecipeBook(move = 0) {
     const cakeCaption = "The cake is ready! Can you put the recipe steps in order?";
     content = '<div class="recipe-book-paper"><p class="kicker">Page ' + (recipeBookIndex+1) + ' of ' + recipeBookPages.length + '</p><h1 tabindex="-1">' +
       escapeText(page.title) + '</h1>' +
+      '<div class="welcome-chef book-cover-coach">' + chef() + '<div><strong>Chef Lulu</strong><p>' +
+      escapeText(page.intro) + listenButton(page.intro,"lulu") + '</p><button type="button" class="btn alt" data-replay-lulu>See Lulu wave</button></div></div>' +
       (page.id === "home" ? '<section aria-label="Chef Lulu’s welcome"><video controls playsinline preload="none" aria-label="Chef Lulu’s welcome" style="display:block;width:100%;margin:0 0 12px;border-radius:12px" src="./lulu-media-1dfd6e7b6760ae.mp4"></video><p>What ingredients can you see?' + listenButton("What ingredients can you see?","lulu") + '</p><details><summary>العربية</summary><span lang="ar" dir="rtl">شو المكوّنات اللي بتشوفوها؟</span></details>' + videoPracticeMarkup("book-welcome") + '</section>' : '') +
-      (eggPage ? '<div class="book-photo-caption">' + chef() + '<p>' + escapeText(page.intro) + listenButton(page.intro,"lulu") + '</p></div>' + eggStepGallery() + resources : '') +
+      (eggPage ? eggStepGallery() + resources : '') +
       (recipeBookIllustrations[page.id] ? '<figure class="recipe-book-illustration"><img fetchpriority="high" src="' +
-        recipeBookIllustrations[page.id] + '" alt="' + escapeText(page.alt) + '"><figcaption class="book-photo-caption">' + chef() + '<div><strong>Chef Lulu</strong><p>' + escapeText(eggPage ? cakeCaption : page.intro) + '</p>' + listenButton(eggPage ? cakeCaption : page.intro,"lulu") + '</div>' +
-        '</figcaption></figure>' : '<p>' + escapeText(page.intro) + listenButton(page.intro,"lulu") + '</p>') +
+        recipeBookIllustrations[page.id] + '" alt="' + escapeText(page.alt) + '">' +
+        (eggPage ? '<figcaption><p>' + escapeText(cakeCaption) + listenButton(cakeCaption,"lulu") + '</p></figcaption>' : '') + '</figure>' : '') +
       (uploadedImage ? '<img class="recipe-book-upload" src="'+escapeText(uploadedImage)+'" alt="Lesson picture">' : '') +
       (eggPage ? '' : resources) +
       (page.id === "taste" ? '<fieldset class="panel"><legend>Which cake would you like to try?</legend><details><summary>العربية</summary><p lang="ar" dir="rtl">أي كيكة بتحبوا تذوقوا؟</p></details><label><input type="radio" name="cake-preference" value="chocolate"> Chocolate</label> <label><input type="radio" name="cake-preference" value="vanilla"> Vanilla</label></fieldset>' : '') +
