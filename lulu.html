@@ -973,6 +973,8 @@ const vocabularyWords = [
   ["bake","Bake","اخبز"], ["cake","Cake","كعكة"]
 ];
 
+let disposeVocabularyPractice;
+
 function renderVocabulary() {
   main.innerHTML = `<section class="wrap sheet">
     <header class="sheet-header">
@@ -985,6 +987,16 @@ function renderVocabulary() {
       <span>${word}</span>
     </button>`).join("")}</div>
     <p class="task-notice" role="status" data-vocab-status></p>
+    <section class="panel vocab-practice" aria-labelledby="vocab-practice-title">
+      <h2 id="vocab-practice-title">Practise saying <span data-practice-word>Flour</span></h2>
+      <div class="actions">
+        <button type="button" class="btn alt" data-practice-model>🔊 Hear Lulu</button>
+        <button type="button" class="btn" data-practice-record>🎙 Record my voice</button>
+        <button type="button" class="btn alt" data-practice-listen disabled>▶ Hear my voice</button>
+      </div>
+      <p class="task-notice" role="status" data-practice-status>Listen, say the word, and compare.</p>
+      <audio preload="none"></audio>
+    </section>
     <dialog class="vocab-dialog" aria-labelledby="vocab-film-word">
       <div class="vocab-film-head">
         <div><h2 id="vocab-film-word"></h2><span lang="ar" dir="rtl" data-vocab-ar></span></div>
@@ -995,6 +1007,7 @@ function renderVocabulary() {
     </dialog>
   </section>`;
 
+  const selectPracticeWord = setupVocabularyPractice(main.querySelector(".vocab-practice"));
   const dialog = main.querySelector(".vocab-dialog");
   const video = dialog.querySelector("video");
   const soundButton = dialog.querySelector("[data-vocab-sound]");
@@ -1004,6 +1017,7 @@ function renderVocabulary() {
   }
   main.querySelectorAll("[data-vocab]").forEach(card => card.addEventListener("click", () => {
     const [id,word,arabic] = vocabularyWords.find(([key]) => key === card.dataset.vocab);
+    selectPracticeWord(id,word);
     status.textContent = "";
     dialog.querySelector("h2").textContent = word;
     dialog.querySelector("[data-vocab-ar]").textContent = arabic;
@@ -1033,6 +1047,124 @@ function renderVocabulary() {
     video.load();
     stopSound();
   });
+}
+
+function setupVocabularyPractice(panel) {
+  const title = panel.querySelector("[data-practice-word]");
+  const model = panel.querySelector("[data-practice-model]");
+  const record = panel.querySelector("[data-practice-record]");
+  const listen = panel.querySelector("[data-practice-listen]");
+  const status = panel.querySelector("[data-practice-status]");
+  const audio = panel.querySelector("audio");
+  let word = "flour";
+  let revision = 0;
+  let recordingUrl;
+  let activeRecorder;
+  let timer;
+
+  function reset() {
+    revision++;
+    clearTimeout(timer);
+    audio.pause();
+    audio.removeAttribute("src");
+    audio.load();
+    if (activeRecorder?.state === "recording") activeRecorder.stop();
+    activeRecorder?.stream.getTracks().forEach(track => track.stop());
+    activeRecorder = undefined;
+    if (recordingUrl) URL.revokeObjectURL(recordingUrl);
+    recordingUrl = undefined;
+    record.disabled = false;
+    model.disabled = false;
+    listen.disabled = true;
+    record.textContent = "🎙 Record my voice";
+  }
+
+  function play(source) {
+    stopSound();
+    audio.src = source;
+    audio.play().catch(() => {
+      if (!audio.paused || audio.getAttribute("src") !== source) return;
+      status.textContent = "Audio could not play. Try again.";
+    });
+  }
+
+  model.onclick = () => play("./lulu-pronounce-" + word + ".mp3");
+  listen.onclick = () => { if (recordingUrl) play(recordingUrl); };
+  record.onclick = async () => {
+    if (activeRecorder?.state === "recording") {
+      clearTimeout(timer);
+      activeRecorder.stop();
+      return;
+    }
+    if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) {
+      status.textContent = "Microphone recording is unavailable in this browser.";
+      return;
+    }
+
+    reset();
+    stopSound();
+    const request = revision;
+    record.disabled = true;
+    model.disabled = true;
+    status.textContent = "Allow microphone access to record.";
+    let stream;
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({audio:true});
+      if (request !== revision) {
+        stream.getTracks().forEach(track => track.stop());
+        return;
+      }
+      const recorder = new MediaRecorder(stream);
+      activeRecorder = recorder;
+      const chunks = [];
+      recorder.ondataavailable = event => {
+        if (event.data.size) chunks.push(event.data);
+      };
+      recorder.onstop = () => {
+        stream.getTracks().forEach(track => track.stop());
+        if (request !== revision) return;
+        clearTimeout(timer);
+        activeRecorder = undefined;
+        recordingUrl = chunks.length ? URL.createObjectURL(new Blob(chunks,{type:chunks[0].type})) : undefined;
+        listen.disabled = !recordingUrl;
+        model.disabled = false;
+        record.textContent = "🎙 Record again";
+        status.textContent = recordingUrl
+          ? "Hear your voice, then hear Lulu to compare."
+          : "Nothing was recorded. Try again.";
+      };
+      recorder.onerror = () => {
+        if (request !== revision) return;
+        reset();
+        status.textContent = "Recording stopped. Try again.";
+      };
+      recorder.start();
+      record.textContent = "■ Stop recording";
+      record.disabled = false;
+      status.textContent = "Recording… Say " + title.textContent + ".";
+      timer = setTimeout(() => {
+        if (recorder.state === "recording") recorder.stop();
+      },12000);
+    } catch {
+      stream?.getTracks().forEach(track => track.stop());
+      if (request !== revision) return;
+      reset();
+      status.textContent = "Microphone unavailable. Check access and try again.";
+    }
+  };
+
+  disposeVocabularyPractice = () => {
+    reset();
+    window.removeEventListener("pagehide",reset);
+  };
+  window.addEventListener("pagehide",reset);
+
+  return (id,label) => {
+    if (id !== word || activeRecorder || record.disabled) reset();
+    word = id;
+    title.textContent = label;
+    if (!recordingUrl) status.textContent = "Listen, say the word, and compare.";
+  };
 }
 
 function renderMap() {
@@ -2346,6 +2478,8 @@ function renderRecipeBook(move = 0) {
 }
 
 function navigate() {
+  disposeVocabularyPractice?.();
+  disposeVocabularyPractice = undefined;
   stopSound();
   pendingLessonGreeting = null;
   lastLessonGreeting = "";
