@@ -883,7 +883,8 @@ function lessonPhoto(id, caption = lessonPhotoCaptions[id]) {
 let homeGreetingPlayed = false;
 
 function renderHome() {
-  const welcome = activeStation(kitchenHome).intro;
+  const savedGreeting = activeStation(kitchenHome).intro;
+  const welcome = savedGreeting === "Hi! I'm Lulu. Welcome to my kitchen. Let's make a cake!" ? homeIntro : savedGreeting;
   const video = getVideoMarkup(mediaSource("home","video"));
   main.innerHTML = `
     <section class="hero lulu-image-hero" aria-labelledby="lulu-home-title">
