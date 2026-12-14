@@ -468,6 +468,20 @@ iframe{aspect-ratio:16/9}
 .answer-celebration{margin:12px 0;max-width:min(100%,220px)}
 .answer-celebration video{display:block;width:100%;max-height:220px;border-radius:14px;background:#221d19}
 </style>
+
+<style>
+.vocab-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));gap:1rem;margin:1rem 0}
+.vocab-card{font:inherit;text-align:left;background:#fffef8;color:#243d30;border:1px solid #c9ddca;border-radius:16px;overflow:hidden;cursor:pointer;padding:0}
+.vocab-card:hover,.vocab-card:focus-visible{border-color:#3f6a4c;outline:2px solid #7bab83;outline-offset:2px}
+.vocab-card img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.vocab-card span{display:block;padding:.65rem .8rem;font-weight:800}
+.vocab-dialog{width:min(92vw,640px);max-height:90vh;margin:auto;padding:1rem;border:1px solid #c9ddca;border-radius:18px;background:#fffef8;color:#243d30}
+.vocab-dialog::backdrop{background:#182820aa}
+.vocab-film-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:.6rem}
+.vocab-film-head h2{margin:0;line-height:1.2;font-size:clamp(1.4rem,5vw,2rem)}
+.vocab-dialog video{display:block;width:100%;max-height:60vh;border-radius:10px;background:#182820}
+.vocab-dialog [hidden]{display:none}
+</style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to lesson</a>
@@ -917,6 +931,7 @@ function renderHome() {
       </ul>
       <a class="btn" href="#ingredients">Let’s Start Our Adventure!</a>
       <a class="btn alt" href="#recipe-book">Open the Recipe Book</a>
+      <a class="btn alt" href="#vocabulary">Vocabulary</a>
     </section>`;
   const playHome = main.querySelector("#play-home");
   const note = main.querySelector("#home-audio");
@@ -950,6 +965,70 @@ function lessonNavigation(previous, next) {
     ${previous ? `<a class="btn alt" href="#${previous}" rel="prev">Previous Page</a>` : '<span class="btn alt" aria-disabled="true">Previous Page</span>'}
     ${next ? `<a class="btn" href="#${next}" rel="next">Next Page</a>` : '<span class="btn alt" aria-disabled="true">Next Page</span>'}
   </nav>`;
+}
+
+
+const vocabularyWords = [
+  ["flour","Flour","طحين"], ["sugar","Sugar","سكر"], ["butter","Butter","زبدة"],
+  ["milk","Milk","حليب"], ["eggs","Eggs","بيض"], ["mix","Mix","اخلط"],
+  ["bake","Bake","اخبز"], ["cake","Cake","كعكة"]
+];
+
+function renderVocabulary() {
+  main.innerHTML = `<section class="wrap sheet">
+    <header class="sheet-header">
+      ${lessonNavigation("ingredients","measure")}
+      <h1>Vocabulary</h1>
+      <p>Tap a word to watch a short video.</p>
+    </header>
+    <div class="welcome-chef">${chef()}<div><strong>Chef Lulu</strong><p>Watch the words in my kitchen!</p></div></div>
+    <div class="vocab-grid">${vocabularyWords.map(([id,word]) => `<button class="vocab-card" type="button" data-vocab="${id}">
+      <img src="./lulu-vocab-${id}.jpg" alt="" width="320" height="180"><span>${word}</span>
+    </button>`).join("")}</div>
+    <p class="task-notice" role="status" data-vocab-status></p>
+    <dialog class="vocab-dialog" aria-labelledby="vocab-film-word">
+      <div class="vocab-film-head">
+        <div><h2 id="vocab-film-word"></h2><span lang="ar" dir="rtl" data-vocab-ar></span></div>
+        <form method="dialog"><button class="btn alt" autofocus>Close</button></form>
+      </div>
+      <video playsinline muted preload="none"></video>
+      <button type="button" class="btn" data-vocab-play hidden>Play video</button>
+    </dialog>
+  </section>`;
+
+  const dialog = main.querySelector(".vocab-dialog");
+  const video = dialog.querySelector("video");
+  const play = dialog.querySelector("[data-vocab-play]");
+  const status = main.querySelector("[data-vocab-status]");
+  function startClip() {
+    video.play().then(() => { play.hidden = true; }).catch(() => {
+      if (dialog.open && !video.error) play.hidden = false;
+    });
+  }
+  main.querySelectorAll("[data-vocab]").forEach(card => card.addEventListener("click", () => {
+    const [id,word,arabic] = vocabularyWords.find(([key]) => key === card.dataset.vocab);
+    status.textContent = "";
+    dialog.querySelector("h2").textContent = word;
+    dialog.querySelector("[data-vocab-ar]").textContent = arabic;
+    play.hidden = true;
+    dialog.showModal();
+    speak(word,"teacher");
+    video.src = "./lulu-vocab-" + id + ".mp4";
+    startClip();
+  }));
+  play.addEventListener("click",startClip);
+  video.addEventListener("ended",() => dialog.close());
+  video.addEventListener("error",() => {
+    if (!dialog.open) return;
+    dialog.close();
+    status.textContent = "This video could not load. Tap the word to try again.";
+  });
+  dialog.addEventListener("close",() => {
+    video.pause();
+    video.removeAttribute("src");
+    video.load();
+    stopSound();
+  });
 }
 
 function renderMap() {
@@ -1950,7 +2029,7 @@ function updateLessonSidebar(currentPage) {
   const pages = [
     {id:"home",title:"Home"}, {id:"map",title:"Lesson map"},
     ...stations.flatMap(({id,title}) => [
-      {id,title}, ...(id === "ingredients" ? [{id:"recipe-book",title:"Recipe book"}] : [])
+      {id,title}, ...(id === "ingredients" ? [{id:"vocabulary",title:"Vocabulary"}, {id:"recipe-book",title:"Recipe book"}] : [])
     ]), {id:"taste",title:cakeTasting.title}, {id:"farewell",title:bookFarewell.title}
   ];
   sidebarDetails.querySelector("nav").innerHTML = pages.map(({id,title}) =>
@@ -2280,10 +2359,11 @@ function navigate() {
   }
   else if (page === "taste" || page === "farewell") { recipeBookIndex = recipeBookPages.findIndex(item => item.id === page); renderRecipeBook(); }
   else if (page === "recipe-book") renderRecipeBook();
+  else if (page === "vocabulary") renderVocabulary();
   else if (page === "main") return;
   else renderHome();
   lessonSidebar.hidden = false;
-  if (!lessonSidebar.hidden) updateLessonSidebar(station?.id || (["map","recipe-book","taste","farewell"].includes(page) ? page : "home"));
+  if (!lessonSidebar.hidden) updateLessonSidebar(station?.id || (["map","recipe-book","vocabulary","taste","farewell"].includes(page) ? page : "home"));
   window.scrollTo(0,0);
   main.focus({preventScroll:true});
 }
