@@ -988,35 +988,39 @@ function renderVocabulary() {
     <dialog class="vocab-dialog" aria-labelledby="vocab-film-word">
       <div class="vocab-film-head">
         <div><h2 id="vocab-film-word"></h2><span lang="ar" dir="rtl" data-vocab-ar></span></div>
-        <form method="dialog"><button class="btn alt" autofocus>Close</button></form>
+        <form method="dialog"><button class="btn alt">Close</button></form>
       </div>
       <video playsinline preload="none"></video>
-      <button type="button" class="btn" data-vocab-play hidden>Play video</button>
+      <button type="button" class="btn" data-vocab-sound autofocus>🔊 Replay with sound</button>
     </dialog>
   </section>`;
 
   const dialog = main.querySelector(".vocab-dialog");
   const video = dialog.querySelector("video");
-  const play = dialog.querySelector("[data-vocab-play]");
+  const soundButton = dialog.querySelector("[data-vocab-sound]");
   const status = main.querySelector("[data-vocab-status]");
   function startClip() {
-    video.play().then(() => { play.hidden = true; }).catch(() => {
-      if (dialog.open && !video.error) play.hidden = false;
-    });
+    video.play().catch(() => {});
   }
   main.querySelectorAll("[data-vocab]").forEach(card => card.addEventListener("click", () => {
     const [id,word,arabic] = vocabularyWords.find(([key]) => key === card.dataset.vocab);
     status.textContent = "";
     dialog.querySelector("h2").textContent = word;
     dialog.querySelector("[data-vocab-ar]").textContent = arabic;
-    play.hidden = true;
     dialog.showModal();
     stopSound();
-    video.muted = muted;
+    video.defaultMuted = false;
+    video.muted = false;
+    video.volume = 1;
     video.src = "./lulu-vocab-clear-" + id + ".mp4";
     startClip();
   }));
-  play.addEventListener("click",startClip);
+  soundButton.addEventListener("click", () => {
+    video.muted = false;
+    video.volume = 1;
+    video.currentTime = 0;
+    startClip();
+  });
   video.addEventListener("ended",() => dialog.close());
   video.addEventListener("error",() => {
     if (!dialog.open) return;
