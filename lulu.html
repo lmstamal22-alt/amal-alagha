@@ -471,15 +471,14 @@ iframe{aspect-ratio:16/9}
 
 <style>
 .vocab-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));gap:1rem;margin:1rem 0}
-.vocab-card{font:inherit;text-align:left;background:#fffef8;color:#243d30;border:1px solid #c9ddca;border-radius:16px;overflow:hidden;cursor:pointer;padding:0}
+.vocab-card{font:inherit;text-align:center;background:#fffef8;color:#243d30;border:1px solid #c9ddca;border-radius:16px;overflow:hidden;cursor:pointer;padding:0}
 .vocab-card:hover,.vocab-card:focus-visible{border-color:#3f6a4c;outline:2px solid #7bab83;outline-offset:2px}
-.vocab-card img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
 .vocab-card span{display:block;padding:.65rem .8rem;font-weight:800}
-.vocab-dialog{width:min(92vw,640px);max-height:90vh;margin:auto;padding:1rem;border:1px solid #c9ddca;border-radius:18px;background:#fffef8;color:#243d30}
+.vocab-dialog{width:min(94vw,960px);max-height:90vh;margin:auto;padding:1rem;border:1px solid #c9ddca;border-radius:18px;background:#fffef8;color:#243d30}
 .vocab-dialog::backdrop{background:#182820aa}
 .vocab-film-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:.6rem}
 .vocab-film-head h2{margin:0;line-height:1.2;font-size:clamp(1.4rem,5vw,2rem)}
-.vocab-dialog video{display:block;width:100%;max-height:60vh;border-radius:10px;background:#182820}
+.vocab-dialog video{display:block;width:100%;max-height:65vh;object-fit:contain;border-radius:10px;background:#182820}
 .vocab-dialog [hidden]{display:none}
 </style>
 </head>
@@ -983,7 +982,7 @@ function renderVocabulary() {
     </header>
     <div class="welcome-chef">${chef()}<div><strong>Chef Lulu</strong><p>Watch the words in my kitchen!</p></div></div>
     <div class="vocab-grid">${vocabularyWords.map(([id,word]) => `<button class="vocab-card" type="button" data-vocab="${id}">
-      <img src="./lulu-vocab-${id}.jpg" alt="" width="320" height="180"><span>${word}</span>
+      <span>${word}</span>
     </button>`).join("")}</div>
     <p class="task-notice" role="status" data-vocab-status></p>
     <dialog class="vocab-dialog" aria-labelledby="vocab-film-word">
@@ -991,7 +990,7 @@ function renderVocabulary() {
         <div><h2 id="vocab-film-word"></h2><span lang="ar" dir="rtl" data-vocab-ar></span></div>
         <form method="dialog"><button class="btn alt" autofocus>Close</button></form>
       </div>
-      <video playsinline muted preload="none"></video>
+      <video playsinline preload="none"></video>
       <button type="button" class="btn" data-vocab-play hidden>Play video</button>
     </dialog>
   </section>`;
@@ -1012,8 +1011,9 @@ function renderVocabulary() {
     dialog.querySelector("[data-vocab-ar]").textContent = arabic;
     play.hidden = true;
     dialog.showModal();
-    speak(word,"teacher");
-    video.src = "./lulu-vocab-" + id + ".mp4";
+    stopSound();
+    video.muted = muted;
+    video.src = "./lulu-vocab-clear-" + id + ".mp4";
     startClip();
   }));
   play.addEventListener("click",startClip);
