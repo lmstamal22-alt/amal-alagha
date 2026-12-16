@@ -481,6 +481,23 @@ iframe{aspect-ratio:16/9}
 .vocab-dialog video{display:block;width:100%;max-height:65vh;object-fit:contain;border-radius:10px;background:#182820}
 .vocab-dialog [hidden]{display:none}
 </style>
+<style id="laptop-layout">
+@media (min-width: 901px) {
+  body:has(> .lesson-sidebar:not([hidden])) { grid-template-columns: minmax(0,1fr) clamp(190px,18vw,222px); }
+  body:has(> .lesson-sidebar:not([hidden])) > main .wrap { width: min(1100px,94%); }
+  .top { padding: 8px 24px; }
+  .hero.lulu-image-hero > img { max-height: clamp(250px,48vh,540px); }
+  .sidebar-lulu { margin: 6px 8px 9px; }
+  .sidebar-lulu img { max-height: 115px; object-fit: contain; }
+  .lesson-sidebar { padding-block: 8px; }
+  .lesson-sidebar nav a { padding-block: 6px; }
+  .sheet { padding-block: 18px 32px; }
+  .sheet-header { padding-bottom: 10px; margin-bottom: 14px; }
+  .recipe-book-cover, .recipe-book-paper { padding-block: 24px; }
+  .recipe-book-cover { min-height: 290px; }
+  .recipe-book-illustration img { max-height: clamp(230px,43vh,470px); }
+}
+</style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to lesson</a>
