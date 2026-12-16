@@ -509,6 +509,125 @@ main .vocab-practice h2{color:var(--heading-blue)}
 main .home-mission h2{color:var(--heading-gold)}
 main .map-card-link{color:var(--heading-blue)}
 </style>
+<style id="design-v4">
+/* ===== Design system v4 (visual layout preview) ===== */
+:root{--w:1120px;--gut:clamp(16px,4vw,32px);--r:18px;--shadow:0 6px 20px #2d4a3a14;--forest:#234b36;--forest2:#2f6347;--leaf:#e3f2e2;--line:#d9e6da;--paper:#fbfaf5}
+main:focus,main:focus-visible{outline:none}
+body{background:var(--paper);line-height:1.6;padding-bottom:env(safe-area-inset-bottom)}
+.top{padding:12px var(--gut)!important;position:sticky;top:0;z-index:20;border-bottom:1px solid var(--line);box-shadow:0 2px 10px #2d4a3a0d}
+.footer{padding:18px var(--gut);flex-wrap:wrap}
+.wrap,body:has(>.lesson-sidebar:not([hidden]))>main .wrap{width:min(var(--w),calc(100% - 2*var(--gut)))!important;margin-inline:auto}
+.sheet{padding:28px 0 52px!important;min-height:60vh}
+.sheet-header{margin-bottom:24px!important;padding-bottom:18px!important}
+.sheet-header h1{font-size:clamp(2rem,4.6vw,3.2rem)!important;line-height:1.1;margin:10px 0 .35em}
+.sheet-header>p:not(.kicker){font-size:1.1rem;max-width:62ch}
+.sheet-header .actions{gap:14px;font-size:.95rem}
+.panel,.map-card,.lesson-photo,.cake-game{border-radius:var(--r);box-shadow:var(--shadow)}
+.panel,.map-card,.lesson-photo{border:1px solid var(--line);background:#fff}
+.activity{padding:clamp(18px,3vw,32px)}
+.btn{min-height:46px}
+/* hero image: centred, uncropped, same width as content */
+.hero.lulu-image-hero{width:min(var(--w),calc(100% - 2*var(--gut)));margin:24px auto 0;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:#f3e9d9;box-shadow:var(--shadow)}
+.hero.lulu-image-hero>img,.hero.lulu-image-hero>img:is(*){display:block;width:100%;height:auto!important;max-height:none!important;object-fit:contain}
+.pattern{width:min(var(--w),calc(100% - 2*var(--gut)));margin:18px auto 0;border-radius:6px;height:6px}
+.home-guide{margin:22px auto}
+.home-mission,.welcome-note,.home-welcome-video{margin-top:22px}
+.welcome-note{padding:22px 28px;border:1px solid var(--line);border-radius:var(--r);background:#fff;box-shadow:var(--shadow)}
+.home-mission{border-top:0!important;border-inline-start:6px solid var(--forest);padding:clamp(20px,3vw,32px)}
+.home-mission ul{font-size:1.08rem}
+.home-mission .btn{margin:4px 8px 4px 0}
+/* Chef Lulu card (photo) */
+.welcome-chef,.guide{background:linear-gradient(135deg,#fff8ec,#eef6e8)!important;border:1px solid #d9c9ae!important;border-radius:22px!important;box-shadow:var(--shadow)!important}
+.welcome-chef{display:flex;align-items:center;gap:clamp(14px,3vw,28px);width:100%!important;max-width:none!important;padding:18px clamp(16px,3vw,30px)!important;margin-bottom:22px}
+.home-guide .welcome-chef{max-width:none;margin:0 0 0!important}
+.welcome-chef>div:not(.chef-stage){flex:1;min-width:0;display:grid;gap:8px;justify-items:start}
+.welcome-chef strong{font-size:1.25rem;color:var(--forest)}
+.welcome-chef .actions{margin:0!important}
+.welcome-chef p{margin:0!important;padding:11px 15px;background:#fff;border:1px solid #e6d9c2;border-radius:14px;font-weight:600;max-width:100%}
+.welcome-chef p.task-notice{padding:0;background:none;border:0;font-weight:400}
+.welcome-chef p.task-notice:empty{display:none}
+.welcome-chef .chef-photo-stage{width:150px!important;height:auto!important;flex:none}
+.welcome-chef .chef-stage .chef.chef-photo{max-width:100%;border-radius:18px;box-shadow:0 4px 12px #4c332522}
+.book-cover-coach .chef-photo-stage{width:100px!important}
+.guide{padding:0!important;overflow:hidden;text-align:center;display:block}
+.guide>.chef-photo-stage{width:100%;padding:18px 18px 4px;display:grid;place-items:center;background:linear-gradient(145deg,#ecf4de,#f6e4ea)}
+.guide>.chef-photo-stage .chef-photo{max-width:200px!important}
+.guide-copy{padding:16px 18px 22px;display:grid;gap:10px}
+.guide-copy h3{font-size:1.25rem;margin:0;color:var(--forest)}
+.guide-copy .actions{justify-content:center;margin:0}
+.guide-copy p{text-align:start;margin:0}
+.guide-copy>p:not(.task-notice){padding:11px 14px;background:#fff;border:1px solid #e6d9c2;border-radius:14px;font-weight:600}
+.guide-copy .task-notice:empty{display:none}
+/* Hear Lulu: prominent */
+#play-home,#play-map,#intro{background:var(--forest)!important;border:1px solid var(--forest)!important;color:#fff!important;font-weight:800;font-size:1rem;min-height:50px;padding:12px 26px;box-shadow:0 4px 0 #14301f,0 8px 16px #234b3633;transition:transform .12s,box-shadow .12s}
+#play-home::before,#play-map::before,#intro::before{content:"🔊 ";font-size:1.1em}
+#play-home:hover,#play-map:hover,#intro:hover{filter:none;background:var(--forest2)!important}
+#play-home:active,#play-map:active,#intro:active{transform:translateY(3px);box-shadow:0 1px 0 #14301f}
+#intro{width:100%}
+/* lesson grid */
+.lesson-grid{grid-template-columns:minmax(250px,300px) minmax(0,1fr);gap:clamp(18px,3vw,32px)}
+@media(min-width:861px){.guide{position:sticky;top:78px}}
+/* bottom navigation */
+.page-nav-bottom{margin-top:34px;padding-top:22px;border-top:1px solid var(--line)}
+.page-nav-bottom .lesson-navigation{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:0}
+.page-nav-bottom .lesson-navigation>*{min-height:52px;font-size:1rem;border-radius:12px;text-align:center}
+.page-nav-bottom .lesson-navigation .btn:not(.alt){background:var(--forest);color:#fff;border-color:var(--forest);box-shadow:0 3px 0 #14301f}
+.page-nav-bottom .lesson-navigation .btn:not(.alt)::after{content:" →"}
+.page-nav-bottom .lesson-navigation a[rel=prev]::before{content:"← "}
+.home-page-navigation{display:none}
+/* map */
+.map-grid{gap:clamp(14px,2.4vw,24px)}
+.map-card{padding:16px}
+.map-card:hover{transform:translateY(-2px);transition:transform .15s}
+.lesson-map-coach{margin:0 0 22px}
+/* media: keep natural proportions, no dead space */
+.gallery-grid>div:only-child,.home-gallery-grid>li:only-child{grid-column:1/-1;max-width:680px;width:100%}
+.gallery-grid video{width:100%!important;max-width:100%;height:auto!important;aspect-ratio:16/9;max-height:min(68vh,600px)!important;margin-inline:auto;object-fit:contain;background:#14221b}
+.gallery-grid img{max-height:none}
+.recipe-book{max-width:var(--w)}
+/* sidebar */
+.lesson-sidebar{background:#f1f7ef}
+.lesson-sidebar details{padding:0}
+.lesson-sidebar summary{font-size:.78rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#4d6d58;padding:6px 10px}
+.sidebar-lulu{margin:10px 6px 14px!important;padding:8px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+.sidebar-lulu img{aspect-ratio:16/9;max-height:none!important;object-fit:cover;object-position:80% 35%;border-radius:10px}
+.sidebar-lulu figcaption{text-align:center}
+.lesson-sidebar nav{gap:3px}
+.lesson-sidebar nav a{padding:7px 12px!important;font-size:.95rem;font-weight:600;border-radius:10px;border-inline-start:0!important;color:#2f4a3a}
+.lesson-sidebar nav a:hover{background:#dfeeda}
+.lesson-sidebar nav a[aria-current=page]{background:var(--forest);color:#fff;font-weight:800;box-shadow:0 3px 8px #234b3633}
+.lesson-sidebar nav a[aria-current=page]::before{content:"▸ "}
+@media(min-width:901px){
+  body:has(>.lesson-sidebar:not([hidden])){grid-template-columns:minmax(0,1fr) 260px!important}
+  .lesson-sidebar{top:58px!important;max-height:calc(100vh - 58px);min-height:calc(100vh - 58px);padding:18px 12px!important}
+}
+@media(max-width:900px){.sidebar-lulu{max-width:220px}.lesson-sidebar{padding:8px var(--gut);border-bottom:1px solid var(--line)}}
+@media(max-width:860px){
+  .lesson-grid{grid-template-columns:1fr}
+  .guide{position:static;display:grid;grid-template-columns:210px 1fr;align-items:center;text-align:start}
+  .guide>.chef-photo-stage{height:100%;align-self:stretch}
+  .guide-copy .actions{justify-content:flex-start}
+}
+@media(max-width:700px){
+  .welcome-chef{flex-direction:column;text-align:center;padding:16px!important}
+  .welcome-chef>div:not(.chef-stage){justify-items:center;width:100%}
+  .welcome-chef .chef-photo-stage{width:160px!important}
+  .welcome-chef .actions{justify-content:center}
+  #play-home,#play-map{width:100%}
+  .welcome-chef p{text-align:start}
+}
+@media(max-width:560px){
+  .top{position:static;flex-direction:row;flex-wrap:wrap;align-items:center}
+  .guide{display:block;text-align:center}
+  .guide-copy .actions{justify-content:center}
+  .page-nav-bottom .lesson-navigation{gap:8px}
+  .page-nav-bottom .lesson-navigation>*{font-size:.85rem;padding-inline:8px}
+  .page-nav-bottom .lesson-navigation .btn:not(.alt)::after,.page-nav-bottom .lesson-navigation a[rel=prev]::before{content:none}
+  .welcome-note{padding:18px}
+  .hero.lulu-image-hero{border-radius:16px}
+}
+</style>
+<script id="video-ratio">document.addEventListener("loadedmetadata",e=>{const v=e.target;if(v.tagName==="VIDEO"&&v.videoWidth&&v.closest(".gallery-grid"))v.style.aspectRatio=v.videoWidth+" / "+v.videoHeight},true)</script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to lesson</a>
@@ -933,7 +1052,6 @@ function renderHome() {
       <img src="lulu-picture-e38f013d349b.jpg" alt="Lulu makes a cake in her kitchen" fetchpriority="high">
     </section>
     <div class="pattern" aria-hidden="true"></div>
-    <div class="wrap home-page-navigation">${lessonNavigation(null,"map")}</div>
     <div class="wrap home-guide">
       <div class="welcome-chef">${chef()}<div><strong>Chef Lulu</strong><div class="actions">
         <button id="play-home" class="btn alt">Hear Lulu</button>
@@ -959,7 +1077,8 @@ function renderHome() {
       <a class="btn" href="#ingredients">Let’s Start Our Adventure!</a>
       <a class="btn alt" href="#recipe-book">Open the Recipe Book</a>
       <a class="btn alt" href="#vocabulary">Vocabulary</a>
-    </section>`;
+    </section>
+    <div class="wrap page-nav-bottom">${lessonNavigation(null,"map")}</div>`;
   const playHome = main.querySelector("#play-home");
   const note = main.querySelector("#home-audio");
   const greet = preferences => {
@@ -1006,7 +1125,6 @@ let disposeVocabularyPractice;
 function renderVocabulary() {
   main.innerHTML = `<section class="wrap sheet">
     <header class="sheet-header">
-      ${lessonNavigation("ingredients","measure")}
       <h1>Vocabulary</h1>
       <p>Tap a word to watch a short video.</p>
     </header>
@@ -1033,6 +1151,7 @@ function renderVocabulary() {
       <video playsinline preload="none"></video>
       <button type="button" class="btn" data-vocab-sound autofocus>🔊 Replay with sound</button>
     </dialog>
+    <div class="page-nav-bottom">${lessonNavigation("ingredients","measure")}</div>
   </section>`;
 
   const selectPracticeWord = setupVocabularyPractice(main.querySelector(".vocab-practice"));
@@ -1198,15 +1317,14 @@ function setupVocabularyPractice(panel) {
 function renderMap() {
   const intro = activeStation(kitchenMap).intro;
   main.innerHTML = `<section class="wrap sheet"><header class="sheet-header">
-    ${lessonNavigation("home", stations[0].id)}
-    <h1 style="font-size:clamp(2.6rem,6vw,4.5rem)">Your recipe book</h1>
+    <h1>Your recipe book</h1>
     <p>Choose a station or continue where you left off.</p></header>
     <div class="welcome-chef lesson-map-coach">${chef()}<div><strong>Chef Lulu</strong><p>${escapeText(intro)}</p><button class="btn alt" id="play-map">Hear Lulu</button><p class="task-notice" id="map-audio" role="status"></p></div></div>
     <div class="progress"><label for="progress">Stations mastered: ${mastered.size} of 6</label><progress id="progress" value="${mastered.size}" max="6"></progress></div>
     <div class="map-grid">${[...stations,cakeTasting,bookFarewell].map(raw => {
       const item = activeStation(raw);
       return `<div class="map-card"><img class="map-card-image" src="${escapeText(lessonPhotoSource(item.id))}" alt="" loading="lazy" decoding="async"><h3><a href="#${item.id}" class="map-card-link">${escapeText(item.title)}</a></h3><p>${escapeText(item.goal || item.intro)}${completed.has(item.id) ? " · Completed" : ""}</p></div>`;
-    }).join("")}</div>${gallerySection("map")}</section>`;
+    }).join("")}</div>${gallerySection("map")}<div class="page-nav-bottom">${lessonNavigation("home", stations[0].id)}</div></section>`;
   main.querySelector("#play-map").onclick = () => speak(intro, "lulu", mediaSource("map","audio"), main.querySelector("#map-audio"));
 }
 
@@ -1394,13 +1512,12 @@ function renderStation(raw) {
   const videoPanel = video ? `<div class="panel" style="margin-top:16px"><h3>Watch the recipe</h3>${video}${edits.videoQuestion ? `<form class="media-question"><label>${escapeText(edits.videoQuestion)}<input name="answer" required></label><button class="btn alt">Check answer</button><p role="status"></p></form>` : ""}</div>` : "";
   main.innerHTML = `<section class="wrap sheet">
     <header class="sheet-header">
-    ${lessonNavigation(stations[index-1]?.id || "map", stations[index+1]?.id || "taste")}
     <div class="actions"><a href="#map">Lesson map</a></div><p class="kicker" style="margin-top:14px">${station.period} · ${index+1} of 6</p>
-    <h1 style="font-size:clamp(2.6rem,6vw,4.5rem)">${escapeText(station.title)}</h1><p>${escapeText(station.goal)}${listenButton(station.goal,"teacher")}</p></header>
+    <h1>${escapeText(station.title)}</h1><p>${escapeText(station.goal)}${listenButton(station.goal,"teacher")}</p></header>
     <div class="lesson-grid">
       <aside class="panel guide">
         ${chef()}
-        <div class="guide-copy"><h3>Chef Lulu</h3><div class="actions"><button class="btn alt" id="intro">Listen to Lulu</button></div>
+        <div class="guide-copy"><h3>Chef Lulu</h3><div class="actions"><button class="btn alt" id="intro">Hear Lulu</button></div>
           <p>${escapeText(station.intro)}</p>
           <p class="task-notice" id="audio-note" role="status"></p></div>
       </aside>
@@ -1423,6 +1540,7 @@ function renderStation(raw) {
         ${gallerySection(station.id,"",["video","file"])}
         ${station.id === "measure" ? '<details class="panel"><summary>Ask a partner about the recipe</summary><p>Write two questions using <strong>How much</strong> and <strong>How many</strong>. Use the words <em>flour</em> and <em>eggs</em>. Ask a partner. Then switch roles and answer in English.</p><label>Your two questions<textarea rows="3" placeholder="How …?"></textarea></label><p>Check with your teacher: Did you use <strong>much</strong> for flour and <strong>many</strong> for eggs?</p></details>' : ""}
         ${station.id === "ingredients" ? '<div class="recipe-book-entry"><a class="btn" href="#recipe-book"><span aria-hidden="true">📖</span> Open the Recipe Book</a></div>' : ""}
+        <div class="page-nav-bottom">${lessonNavigation(stations[index-1]?.id || "map", stations[index+1]?.id || "taste")}</div>
       </div>
     </div></section>`;
   const note = main.querySelector("#audio-note");
