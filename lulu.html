@@ -509,6 +509,15 @@ main .vocab-practice h2{color:var(--heading-blue)}
 main .home-mission h2{color:var(--heading-gold)}
 main .map-card-link{color:var(--heading-blue)}
 </style>
+<style>
+.lesson-farewell{width:min(92vw,880px);max-height:90vh;padding:16px;border:1px solid #c9ddca;border-radius:18px;background:#fffdf5;color:#234b36}
+.lesson-farewell::backdrop{background:#182820b8}
+.lesson-farewell header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.lesson-farewell h2{margin:0}
+.lesson-farewell video{display:block;width:100%;max-height:64vh;object-fit:contain;background:#172821;border-radius:10px}
+.lesson-farewell [hidden]{display:none}
+.lesson-farewell .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+</style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to lesson</a>
@@ -2415,6 +2424,49 @@ function playBookTurn() {
   bookTurnAudio.play().catch(() => {});
 }
 
+const farewellDialogMarkup = `<dialog class="lesson-farewell" aria-labelledby="farewell-video-heading">
+  <header><h2 id="farewell-video-heading">See you next time!</h2>
+  <form method="dialog"><button type="submit" class="btn alt">Close</button></form></header>
+  <video playsinline controls preload="none"></video>
+  <div class="actions"><a class="btn" href="#home" data-farewell-home hidden>Back to Home</a></div>
+  <p role="status" data-farewell-message></p>
+</dialog>`;
+
+function mountLessonFarewell() {
+  const button = main.querySelector("[data-finish-lesson]");
+  if (!button) return;
+  const dialog = main.querySelector(".lesson-farewell");
+  const video = dialog.querySelector("video");
+  const home = dialog.querySelector("[data-farewell-home]");
+  const message = dialog.querySelector("[data-farewell-message]");
+  button.onclick = () => {
+    stopSound();
+    pendingLessonGreeting = null;
+    main.querySelectorAll("video").forEach(clip => clip.pause());
+    home.hidden = true;
+    message.textContent = "";
+    dialog.showModal();
+    video.src = "./lulu-lesson-farewell.mp4";
+    video.muted = muted;
+    video.play().catch(() => {
+      if (dialog.open && !video.error) message.textContent = "Press Play to watch Lulu’s goodbye.";
+    });
+  };
+  video.addEventListener("playing",() => { message.textContent = ""; });
+  video.addEventListener("ended",() => { home.hidden = false; });
+  video.addEventListener("error",() => {
+    if (!dialog.open) return;
+    message.textContent = "The video could not load. See you next time!";
+    home.hidden = false;
+  });
+  home.onclick = () => dialog.close();
+  dialog.addEventListener("close",() => {
+    video.pause();
+    video.removeAttribute("src");
+    video.load();
+  });
+}
+
 function renderRecipeBook(move = 0) {
   const currentLeaf = move ? main.querySelector(".recipe-book-leaf") : null;
   const oldLeaf = currentLeaf?.cloneNode(true);
@@ -2466,7 +2518,7 @@ function renderRecipeBook(move = 0) {
       (eggPage ? '' : resources) +
       (page.id === "taste" ? '<fieldset class="panel"><legend>Which cake would you like to try?</legend><details><summary>العربية</summary><p lang="ar" dir="rtl">أي كيكة بتحبوا تذوقوا؟</p></details><label><input type="radio" name="cake-preference" value="chocolate"> Chocolate</label> <label><input type="radio" name="cake-preference" value="vanilla"> Vanilla</label></fieldset>' : '') +
       (page.id === "measure" ? flourChallengeMarkup() : "") +
-      (page.id === "farewell" ? '<p><a href="lulu-cake-game.html?v=lulu-elevenlabs-1" class="btn recipe-game-btn">Play Lulu’s Little Bakery</a></p><p><a class="btn" href="#home">Back to Home</a></p>' : '') + '</div>';
+      (page.id === "farewell" ? '<p><a href="lulu-cake-game.html?v=lulu-elevenlabs-1" class="btn recipe-game-btn">Play Lulu’s Little Bakery</a></p><p><button type="button" class="btn" data-finish-lesson>Finish the Lesson</button></p><p><a class="btn alt" href="#home">Back to Home</a></p>' + farewellDialogMarkup : '') + '</div>';
   }
   const corner = next ? '<button type="button" class="book-fold" data-book-turn="1" aria-label="Turn to the next page" title="Next Page"></button>' :
     '<span class="book-fold book-fold-end" aria-hidden="true"></span>';
@@ -2480,6 +2532,7 @@ function renderRecipeBook(move = 0) {
     '<button type="button" class="btn alt" data-book-turn="-1"' + (previous ? '' : ' disabled') + '>Previous Page</button>' +
     '<button type="button" class="btn" data-book-turn="1"' + (next ? '' : ' disabled') + '>Next Page</button></nav></section>';
 
+  mountLessonFarewell();
   mountTasteFeedback();
   mountFlourChallenge();
   greetLessonPage("book:" + (page?.id || "cover"), page?.intro || "Let’s make a cake, step by step!");
