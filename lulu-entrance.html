@@ -90,7 +90,7 @@ figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;obj
     event.preventDefault();
     if (dialog.open) return;
     dialog.showModal();
-    video.src = "./lulu-book-abc-intro-v2.mp4";
+    video.src = "./lulu-kids-site-opening.mp4";
     video.play().catch(() => { if (dialog.open) { play.hidden = false; play.focus(); } });
   });
   play.addEventListener("click", () => {
