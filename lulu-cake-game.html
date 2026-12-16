@@ -188,6 +188,15 @@
     #lulu-photo { position: absolute; width: 284%; height: auto; max-width: none; top: 0; left: -144%; }
     #lulu-avatar-container.lulu-talking { box-shadow: 0 0 0 5px rgba(244, 185, 66, .28); }
   </style>
+<style>
+.lesson-farewell{width:min(92vw,880px);max-height:90vh;padding:16px;border:1px solid #c9ddca;border-radius:18px;background:#fffdf5;color:#234b36}
+.lesson-farewell::backdrop{background:#182820b8}
+.lesson-farewell header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.lesson-farewell h2{margin:0}
+.lesson-farewell video{display:block;width:100%;max-height:64vh;object-fit:contain;background:#172821;border-radius:10px}
+.lesson-farewell [hidden]{display:none}
+.lesson-farewell .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+</style>
 </head>
 <body class="flex flex-col min-h-screen">
 
@@ -1817,6 +1826,14 @@
               ${SVGS.finalCake}
             </div>
 
+            <button type="button" onclick="showGameFarewell()" class="btn-bakery btn-coral w-full max-w-lg font-display text-xl font-bold px-6 py-4 rounded-2xl">Finish the Lesson / إنهاء الدرس</button>
+            <dialog class="lesson-farewell" aria-labelledby="farewell-video-heading">
+  <header><h2 id="farewell-video-heading">See you next time!</h2>
+  <form method="dialog"><button type="submit" class="btn-bakery btn-gold px-4 py-2 rounded-xl">Close</button></form></header>
+  <video playsinline controls preload="none"></video>
+  <div class="actions"><a class="btn-bakery btn-coral px-5 py-3 rounded-xl" href="./lulu.html?v=game-farewell-1#home" data-farewell-home hidden>Back to Home</a></div>
+  <p role="status" data-farewell-message></p>
+</dialog>
             <!-- Action Buttons: Play Again & Return to Lesson Site -->
             <div class="flex flex-col sm:flex-row items-center justify-center gap-3 w-full max-w-lg mt-2">
               <button
@@ -1838,6 +1855,34 @@
           </div>
         `;
       }
+    }
+
+    function showGameFarewell() {
+      const dialog = document.querySelector(".lesson-farewell");
+      const video = dialog.querySelector("video");
+      const home = dialog.querySelector("[data-farewell-home]");
+      const message = dialog.querySelector("[data-farewell-message]");
+      stopAllSpeech();
+      home.hidden = true;
+      message.textContent = "";
+      video.onplaying = () => { message.textContent = ""; };
+      video.onended = () => { home.hidden = false; };
+      video.onerror = () => {
+        if (!dialog.open) return;
+        message.textContent = "The video could not load. See you next time!";
+        home.hidden = false;
+      };
+      dialog.onclose = () => {
+        video.pause();
+        video.removeAttribute("src");
+        video.load();
+      };
+      dialog.showModal();
+      video.src = "./lulu-lesson-farewell.mp4";
+      video.muted = audioState.isMuted;
+      video.play().catch(() => {
+        if (dialog.open && !video.error) message.textContent = "Press Play to watch Lulu’s goodbye.";
+      });
     }
 
     function handleDeliverQuiz(isCorrect) {
