@@ -754,8 +754,8 @@ html.ci-lock{overflow:hidden}
 (() => {
   // Opening video. The real home page is already rendered behind it; while the doors open
   // in the video, the video fades away so the page appears through the doorway.
-  const KEY = "lulu-doors-intro-seen-1";
-  const FADE_START = 16.15, FADE_END = 17.25; // seconds into the video (doors are opening)
+  const KEY = "lulu-doors-intro-seen-2";
+  const FADE_START = 15.65, FADE_END = 16.75; // seconds into the video (doors are opening)
   let seen = false;
   try { seen = sessionStorage.getItem(KEY) === "yes"; } catch {}
   if (seen || /[?&]nointro\b/.test(location.search) || (location.hash && location.hash !== "#home")) return;
@@ -769,7 +769,7 @@ html.ci-lock{overflow:hidden}
   el.setAttribute("aria-modal", "true");
   el.setAttribute("aria-label", "Welcome to Lulu’s Kitchen");
   el.innerHTML = `<div class="ci-stage">
-    <video class="ci-video" playsinline webkit-playsinline preload="auto" src="./lulu-intro-doors.mp4" aria-label="Lulu’s Kitchen opening video"></video>
+    <video class="ci-video" playsinline webkit-playsinline preload="auto" src="./lulu-intro-cut-11.mp4" aria-label="Lulu’s Kitchen opening video"></video>
     <button type="button" class="ci-play" hidden>▶ Tap to play with sound</button>
   </div>
   <button type="button" class="ci-skip">Skip Intro »</button>`;
