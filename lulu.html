@@ -899,7 +899,7 @@ html.ci-lock{overflow:hidden}
         <button type="button" class="fin-tap" hidden>▶ Tap to play with sound</button>
       </div>
       <div class="fin-end"><h2>Well done, little chefs!<span>See you next time!</span></h2>
-        <div class="fin-actions"><button type="button" class="primary" data-act="again">Start Again</button></div></div>`;
+        <div class="fin-actions"><button type="button" class="primary" data-act="home">Back to Home</button><button type="button" class="secondary" data-act="again">Start Again</button></div></div>`;
     el.querySelector(".fin-slot").replaceWith(v);
     document.body.append(el);
     root.classList.add("ci-lock");
@@ -928,6 +928,7 @@ html.ci-lock{overflow:hidden}
     v.addEventListener("error", () => finish(false));
     el.addEventListener("click", e => {
       const act = e.target.closest("[data-act]")?.dataset.act;
+      if (act === "home") finish(true);
       if (act === "again") {
         try { sessionStorage.removeItem("lulu-doors-intro-seen-1"); } catch {}
         v.pause();
@@ -953,6 +954,7 @@ html.ci-lock{overflow:hidden}
     }, 650);
     preload();
   }
+  document.addEventListener("click", e => { if (e.target.closest("[data-close-adventure]")) start(); });
   window.luluFinale = {preload, start};
 })();
 </script>
@@ -2792,7 +2794,7 @@ function renderRecipeBook(move = 0) {
       (eggPage ? '' : resources) +
       (page.id === "taste" ? '<fieldset class="panel"><legend>Which cake would you like to try?</legend><details><summary>العربية</summary><p lang="ar" dir="rtl">أي كيكة بتحبوا تذوقوا؟</p></details><label><input type="radio" name="cake-preference" value="chocolate"> Chocolate</label> <label><input type="radio" name="cake-preference" value="vanilla"> Vanilla</label></fieldset>' : '') +
       (page.id === "measure" ? flourChallengeMarkup() : "") +
-      (page.id === "farewell" ? '<p><a href="lulu-cake-game.html?v=game-farewell-1" class="btn recipe-game-btn">Play Lulu’s Little Bakery</a></p><p><a class="btn alt" href="#home">Back to Home</a></p>' : '') + '</div>';
+      (page.id === "farewell" ? (window.luluFinale?.preload(), '<p class="celebrate-row"><button class="btn celebrate-btn" data-close-adventure type="button"><svg class="door-ico" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M5 21V4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17h2v1.5H3V21zm2-1.5h10V4.5H7zm7.6-8.4a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2z" fill="currentColor"/></svg><span>Close the Adventure</span></button></p>') + '<p><a href="lulu-cake-game.html?v=game-farewell-1" class="btn recipe-game-btn">Play Lulu’s Little Bakery</a></p><p><a class="btn alt" href="#home">Back to Home</a></p>' : '') + '</div>';
   }
   const corner = next ? '<button type="button" class="book-fold" data-book-turn="1" aria-label="Turn to the next page" title="Next Page"></button>' :
     '<span class="book-fold book-fold-end" aria-hidden="true"></span>';
