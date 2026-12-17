@@ -740,26 +740,21 @@ const voices = {
 </script>
 <style id="curtain-intro-style">
 html.ci-lock{overflow:hidden}
-#curtain-intro{position:fixed;inset:0;z-index:2000;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 40%,#2a5640 0,#14301f 70%,#0c1f14 100%);color:#fff;transform:translateX(0);transition:opacity .3s ease;will-change:transform;touch-action:manipulation;box-shadow:-24px 0 60px #00000055}
-#curtain-intro.ci-open{opacity:0;pointer-events:none}
-.ci-stage{position:relative;width:min(96vw,calc(88vh*16/9),1180px);width:min(96vw,calc(88dvh*16/9),1180px);aspect-ratio:16/9;border-radius:clamp(10px,2vw,22px);overflow:hidden;background:#000;box-shadow:0 18px 60px #0009}
+#curtain-intro{position:fixed;inset:0;z-index:2000;display:grid;place-items:center;background:#1b2a1f;color:#fff;opacity:1;will-change:opacity;touch-action:manipulation}
+.ci-stage{position:relative;width:min(100vw,calc(100vh*16/9));width:min(100vw,calc(100dvh*16/9));aspect-ratio:16/9;overflow:hidden;background:#000}
 .ci-video{display:block;width:100%;height:100%;object-fit:contain;background:#000}
-.ci-count{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
-.ci-count span{display:grid;place-items:center;width:clamp(96px,26%,240px);aspect-ratio:1;border-radius:50%;background:#fffdf5;color:#234b36;font:800 clamp(4rem,14vw,9rem)/1 "Trebuchet MS","Segoe UI",Arial,sans-serif;border:clamp(6px,1.2vw,12px) solid #f3cc7c;box-shadow:0 10px 40px #0008;opacity:0;transform:scale(.4)}
-.ci-count span.ci-pop{animation:ci-pop .9s cubic-bezier(.2,1.2,.3,1) both}
-@keyframes ci-pop{0%{opacity:0;transform:scale(.4)}25%{opacity:1;transform:scale(1.12)}45%{transform:scale(1)}85%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.85)}}
+@media (min-aspect-ratio:31/20) and (max-aspect-ratio:39/20){.ci-stage{width:100vw;height:100vh;height:100dvh;aspect-ratio:auto}.ci-video{object-fit:cover}}
 .ci-play{position:absolute;inset:auto 0 clamp(14px,6%,48px);margin-inline:auto;width:max-content;max-width:90%;min-height:54px;padding:12px 28px;border:0;border-radius:999px;background:#fffdf5;color:#234b36;font:800 clamp(1rem,2.4vw,1.35rem) "Trebuchet MS","Segoe UI",Arial,sans-serif;box-shadow:0 6px 0 #14301f,0 12px 30px #0008;cursor:pointer}
 .ci-play[hidden]{display:none}
-.ci-skip{position:absolute;inset-block-start:max(12px,env(safe-area-inset-top));inset-inline-end:max(12px,env(safe-area-inset-right));min-height:46px;padding:10px 20px;border:2px solid #fffdf5;border-radius:999px;background:#0c1f14cc;color:#fff;font:700 1rem "Trebuchet MS","Segoe UI",Arial,sans-serif;cursor:pointer}
-.ci-skip:hover,.ci-play:hover{filter:brightness(1.08)}
+.ci-skip{position:absolute;z-index:2;inset-block-start:max(12px,env(safe-area-inset-top));inset-inline-end:max(12px,env(safe-area-inset-right));min-height:44px;padding:9px 18px;border:2px solid #fffdf5cc;border-radius:999px;background:#0c1f1499;color:#fff;font:700 .95rem "Trebuchet MS","Segoe UI",Arial,sans-serif;cursor:pointer}
 .ci-skip:focus-visible,.ci-play:focus-visible{outline:3px solid #f3cc7c;outline-offset:3px}
-html.ci-on body>*:not(#curtain-intro){opacity:1;transform:none}
-html.ci-reveal body>*:not(#curtain-intro){opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){#curtain-intro{transition:opacity .5s}#curtain-intro.ci-open{transform:none;opacity:0}.ci-count span.ci-pop{animation:none;opacity:1;transform:none}html.ci-on body>*:not(#curtain-intro){transform:none}}
 </style>
 <script id="curtain-intro-js">
 (() => {
-  const KEY = "lulu-curtain-intro-seen-1";
+  // Opening video. The real home page is already rendered behind it; while the doors open
+  // in the video, the video fades away so the page appears through the doorway.
+  const KEY = "lulu-doors-intro-seen-1";
+  const FADE_START = 16.15, FADE_END = 17.25; // seconds into the video (doors are opening)
   let seen = false;
   try { seen = sessionStorage.getItem(KEY) === "yes"; } catch {}
   if (seen || /[?&]nointro\b/.test(location.search) || (location.hash && location.hash !== "#home")) return;
@@ -773,15 +768,13 @@ html.ci-reveal body>*:not(#curtain-intro){opacity:1;transform:none}
   el.setAttribute("aria-modal", "true");
   el.setAttribute("aria-label", "Welcome to Lulu’s Kitchen");
   el.innerHTML = `<div class="ci-stage">
-    <video class="ci-video" playsinline preload="auto" src="./lulu-intro-curtain.mp4" aria-label="Lulu’s Kitchen opening video"></video>
-    <div class="ci-count" aria-hidden="true"><span></span></div>
+    <video class="ci-video" playsinline webkit-playsinline preload="auto" src="./lulu-intro-doors.mp4" aria-label="Lulu’s Kitchen opening video"></video>
     <button type="button" class="ci-play" hidden>▶ Tap to play with sound</button>
   </div>
   <button type="button" class="ci-skip">Skip Intro »</button>`;
   document.body.append(el);
-  root.classList.add("ci-lock", "ci-on");
+  root.classList.add("ci-lock");
   const video = el.querySelector("video");
-  const badge = el.querySelector(".ci-count span");
   const play = el.querySelector(".ci-play");
   const skip = el.querySelector(".ci-skip");
   video.muted = siteMuted;
@@ -789,54 +782,42 @@ html.ci-reveal body>*:not(#curtain-intro){opacity:1;transform:none}
   lockPage();
   const observer = new MutationObserver(lockPage);
   observer.observe(document.body, {childList:true});
-  const sounds = [];
-  const playSound = (src, volume = 1) => {
-    if (siteMuted) return;
-    const a = new Audio(src); a.volume = volume; sounds.push(a); a.play().catch(() => {});
-  };
-  const wait = ms => new Promise(r => setTimeout(r, ms));
-  let opened = false, skipped = false;
+  let done = false, raf = 0;
   function cleanup() {
-    if (!el.isConnected) return;
+    if (done) return;
+    done = true;
+    cancelAnimationFrame(raf);
     observer.disconnect();
+    video.pause();
     el.remove();
     [...document.body.children].forEach(n => n.removeAttribute("inert"));
-    root.classList.remove("ci-lock", "ci-on", "ci-reveal");
+    root.classList.remove("ci-lock");
     window.__luluIntroActive = false;
     try { sessionStorage.setItem(KEY, "yes"); } catch {}
     document.querySelector("#main")?.focus({preventScroll:true});
   }
-  function open() {
-    if (opened) return;
-    opened = true;
+  function tick() {
+    if (done) return;
+    const t = video.currentTime;
+    const p = Math.min(1, Math.max(0, (t - FADE_START) / (FADE_END - FADE_START)));
+    el.style.opacity = String(1 - p * p * (3 - 2 * p));
+    if (video.ended || p >= 1 && t >= (video.duration || FADE_END) - 0.05) { cleanup(); return; }
+    raf = requestAnimationFrame(tick);
+  }
+  function skipNow() {
+    if (done) return;
     video.pause();
-    
-    requestAnimationFrame(() => {
-      root.classList.add("ci-reveal");
-      el.classList.add("ci-open");
-    });
-    el.addEventListener("transitionend", e => { if (e.target === el) cleanup(); });
-    setTimeout(cleanup, 350);
+    el.style.transition = "opacity .45s ease";
+    el.style.opacity = "0";
+    setTimeout(cleanup, 480);
   }
-  async function countThenOpen() {
-    for (const n of [1, 2, 3]) {
-      if (skipped || opened) return;
-      badge.textContent = n;
-      badge.classList.remove("ci-pop"); void badge.offsetWidth; badge.classList.add("ci-pop");
-      playSound(`./lulu-game-voice-count_${n}.mp3`);
-      await wait(1000);
-    }
-    if (skipped || opened) return;
-    await wait(200);
-    open();
-  }
-  video.addEventListener("ended", open);
-  video.addEventListener("error", open);
-  video.addEventListener("playing", () => { play.hidden = true; });
-  const start = () => video.play().catch(() => { if (!opened) { play.hidden = false; play.focus({preventScroll:true}); } });
+  const start = () => video.play().then(() => { play.hidden = true; cancelAnimationFrame(raf); raf = requestAnimationFrame(tick); })
+    .catch(() => { if (!done) { play.hidden = false; play.focus({preventScroll:true}); } });
+  video.addEventListener("ended", cleanup);
+  video.addEventListener("error", cleanup);
   play.addEventListener("click", () => { video.muted = siteMuted; start(); });
-  skip.addEventListener("click", () => { skipped = true; sounds.forEach(a => a.pause()); open(); });
-  document.addEventListener("keydown", e => { if (e.key === "Escape" && el.isConnected && !opened) { skipped = true; open(); } });
+  skip.addEventListener("click", skipNow);
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !done) skipNow(); });
   start();
 })();
 </script>
