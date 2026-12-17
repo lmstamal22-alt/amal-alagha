@@ -1527,6 +1527,7 @@ function renderMap() {
   main.innerHTML = `<section class="wrap sheet"><header class="sheet-header">
     <h1>Your recipe book</h1>
     <p>Choose a station or continue where you left off.</p></header>
+    <video controls playsinline preload="none" aria-label="Recipe book video" style="display:block;width:100%;max-width:800px;margin:16px auto;border-radius:12px" src="./gemini_generated_video_721e603d.mp4"></video>
     <div class="welcome-chef lesson-map-coach">${chef()}<div><strong>Chef Lulu</strong><p>${escapeText(intro)}</p><button class="btn alt" id="play-map">Hear Lulu</button><p class="task-notice" id="map-audio" role="status"></p></div></div>
     <div class="progress"><label for="progress">Stations mastered: ${mastered.size} of 6</label><progress id="progress" value="${mastered.size}" max="6"></progress></div>
     <div class="map-grid">${[...stations,cakeTasting,bookFarewell].map(raw => {
