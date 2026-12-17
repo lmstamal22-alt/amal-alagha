@@ -740,8 +740,8 @@ const voices = {
 </script>
 <style id="curtain-intro-style">
 html.ci-lock{overflow:hidden}
-#curtain-intro{position:fixed;inset:0;z-index:2000;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 40%,#2a5640 0,#14301f 70%,#0c1f14 100%);color:#fff;transform:translateX(0);transition:transform 1.15s cubic-bezier(.65,0,.35,1);will-change:transform;touch-action:manipulation;box-shadow:-24px 0 60px #00000055}
-#curtain-intro.ci-open{transform:translateX(104%)}
+#curtain-intro{position:fixed;inset:0;z-index:2000;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 40%,#2a5640 0,#14301f 70%,#0c1f14 100%);color:#fff;transform:translateX(0);transition:opacity .3s ease;will-change:transform;touch-action:manipulation;box-shadow:-24px 0 60px #00000055}
+#curtain-intro.ci-open{opacity:0;pointer-events:none}
 .ci-stage{position:relative;width:min(96vw,calc(88vh*16/9),1180px);width:min(96vw,calc(88dvh*16/9),1180px);aspect-ratio:16/9;border-radius:clamp(10px,2vw,22px);overflow:hidden;background:#000;box-shadow:0 18px 60px #0009}
 .ci-video{display:block;width:100%;height:100%;object-fit:contain;background:#000}
 .ci-count{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
@@ -753,7 +753,7 @@ html.ci-lock{overflow:hidden}
 .ci-skip{position:absolute;inset-block-start:max(12px,env(safe-area-inset-top));inset-inline-end:max(12px,env(safe-area-inset-right));min-height:46px;padding:10px 20px;border:2px solid #fffdf5;border-radius:999px;background:#0c1f14cc;color:#fff;font:700 1rem "Trebuchet MS","Segoe UI",Arial,sans-serif;cursor:pointer}
 .ci-skip:hover,.ci-play:hover{filter:brightness(1.08)}
 .ci-skip:focus-visible,.ci-play:focus-visible{outline:3px solid #f3cc7c;outline-offset:3px}
-html.ci-on body>*:not(#curtain-intro){opacity:.35;transform:scale(.985);transition:opacity 1.15s ease,transform 1.15s ease}
+html.ci-on body>*:not(#curtain-intro){opacity:1;transform:none}
 html.ci-reveal body>*:not(#curtain-intro){opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){#curtain-intro{transition:opacity .5s}#curtain-intro.ci-open{transform:none;opacity:0}.ci-count span.ci-pop{animation:none;opacity:1;transform:none}html.ci-on body>*:not(#curtain-intro){transform:none}}
 </style>
@@ -810,13 +810,13 @@ html.ci-reveal body>*:not(#curtain-intro){opacity:1;transform:none}
     if (opened) return;
     opened = true;
     video.pause();
-    playSound("./lulu-intro-whoosh.mp3", .8);
+    
     requestAnimationFrame(() => {
       root.classList.add("ci-reveal");
       el.classList.add("ci-open");
     });
     el.addEventListener("transitionend", e => { if (e.target === el) cleanup(); });
-    setTimeout(cleanup, 1900);
+    setTimeout(cleanup, 350);
   }
   async function countThenOpen() {
     for (const n of [1, 2, 3]) {
@@ -830,7 +830,7 @@ html.ci-reveal body>*:not(#curtain-intro){opacity:1;transform:none}
     await wait(200);
     open();
   }
-  video.addEventListener("ended", countThenOpen);
+  video.addEventListener("ended", open);
   video.addEventListener("error", open);
   video.addEventListener("playing", () => { play.hidden = true; });
   const start = () => video.play().catch(() => { if (!opened) { play.hidden = false; play.focus({preventScroll:true}); } });
