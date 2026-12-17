@@ -849,6 +849,7 @@ html.ci-lock{overflow:hidden}
 #finale.fin-playing video{visibility:visible}
 #finale .fin-end{position:absolute;inset:auto 0 0;display:grid;justify-items:center;gap:14px;padding:70px 16px max(24px,calc(env(safe-area-inset-bottom) + 14px));background:linear-gradient(transparent,#0b1a1099 55%,#0b1a10cc);opacity:0;pointer-events:none;transition:opacity .7s ease}
 #finale.fin-done .fin-end{opacity:1;pointer-events:auto}
+#finale .fin-end h2 span{display:block;margin-top:.35em;font-size:.55em;font-weight:700;color:#f3cc7c}
 #finale .fin-end h2{margin:0;color:#fffdf5;font:800 clamp(1.6rem,5vw,3rem)/1.1 "Trebuchet MS","Segoe UI",Arial,sans-serif;text-align:center;text-shadow:0 2px 14px #000a}
 #finale .fin-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
 #finale .fin-actions button,#finale .fin-tap{min-height:50px;padding:12px 28px;border-radius:999px;font:800 clamp(1rem,2.4vw,1.2rem) "Trebuchet MS","Segoe UI",Arial,sans-serif;cursor:pointer;border:2px solid #f3cc7c}
@@ -857,6 +858,8 @@ html.ci-lock{overflow:hidden}
 #finale button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 #finale .fin-tap{position:absolute;z-index:3;inset:auto 0 12%;margin-inline:auto;width:max-content;max-width:90%}
 #finale .fin-tap[hidden]{display:none}
+.celebrate-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px}
+.celebrate-btn .door-ico{flex:none}
 .celebrate-row{margin:18px 0 6px;text-align:center}
 .celebrate-btn{min-height:58px;padding:14px 34px!important;font-size:clamp(1.15rem,3vw,1.5rem)!important;font-weight:800;color:#2b2210!important;border:2px solid #fff3c4!important;border-radius:999px!important;background:linear-gradient(135deg,#f6d77f,#e9b84b 55%,#f6d77f)!important;box-shadow:0 6px 0 #a9822f,0 10px 26px #e9b84b66;position:relative;overflow:hidden}
 .celebrate-btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,#fff9 50%,transparent 65%);transform:translateX(-120%);animation:celebrate-shine 3.2s ease-in-out infinite}
@@ -882,6 +885,10 @@ html.ci-lock{overflow:hidden}
   function start() {
     if (state) return;
     preload();
+    // Closing the adventure silences everything else first.
+    try { stopSound(); } catch {}
+    window.__afterIntro = null;
+    document.querySelectorAll("video, audio").forEach(m => { try { m.pause(); } catch {} });
     const v = video; video = null; // a fresh preloaded element is made for the next run
     const root = document.documentElement;
     const el = document.createElement("div");
@@ -891,8 +898,8 @@ html.ci-lock{overflow:hidden}
         <div class="fin-door l"></div><div class="fin-door r"></div>
         <button type="button" class="fin-tap" hidden>▶ Tap to play with sound</button>
       </div>
-      <div class="fin-end"><h2>Well done, little chef!</h2>
-        <div class="fin-actions"><button type="button" class="primary" data-act="again">Play Again</button><button type="button" class="secondary" data-act="home">Back to Home</button></div></div>`;
+      <div class="fin-end"><h2>Well done, little chefs!<span>See you next time!</span></h2>
+        <div class="fin-actions"><button type="button" class="primary" data-act="again">Start Again</button></div></div>`;
     el.querySelector(".fin-slot").replaceWith(v);
     document.body.append(el);
     root.classList.add("ci-lock");
@@ -921,8 +928,13 @@ html.ci-lock{overflow:hidden}
     v.addEventListener("error", () => finish(false));
     el.addEventListener("click", e => {
       const act = e.target.closest("[data-act]")?.dataset.act;
-      if (act === "again") { el.classList.remove("fin-done"); v.currentTime = 0; v.muted = siteMuted(); v.volume = 1; v.play().catch(() => {}); }
-      if (act === "home") finish(true);
+      if (act === "again") {
+        try { sessionStorage.removeItem("lulu-doors-intro-seen-1"); } catch {}
+        v.pause();
+        const url = new URL("lulu.html?restart#home", location.href).href;
+        location.replace(url);
+        if (location.href === url) location.reload();
+      }
     });
     document.addEventListener("keydown", state.key = e => { if (e.key === "Escape") finish(false); });
     state.timer = closeTimer;
@@ -1777,7 +1789,7 @@ function renderActivity(station, stationIndex, listen) {
         <p>Mastery goal: at least ${minimum} of ${station.tasks.length} on the first try.</p>
         ${station.id === "challenge" ? '<p><a href="#recipe-book">Review the recipe book</a> · <a href="lulu-cake-game.html?v=game-farewell-1">Practise in the cake game</a></p>' : ''}
         ${reviewed.length ? `<p>Try these instructions again:</p><ul>${reviewed.map(text => `<li>${escapeText(text)}</li>`).join("")}</ul>` : ""}
-        ${station.id === "challenge" ? '<p class="celebrate-row"><button class="btn celebrate-btn" id="celebrate" type="button">Let’s Celebrate!</button></p>' : ""}
+        ${station.id === "challenge" ? '<p class="celebrate-row"><button class="btn celebrate-btn" id="celebrate" type="button"><svg class="door-ico" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M5 21V4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17h2v1.5H3V21zm2-1.5h10V4.5H7zm7.6-8.4a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2z" fill="currentColor"/></svg><span>Close the Adventure</span></button></p>' : ""}
         <div class="actions">${next ? `<a class="btn" href="#${next.id}">Next: ${escapeText(activeStation(next).title)}</a><a class="btn alt" href="#map">Lesson map</a>` : '<a class="btn" href="#map">Back to the recipe book</a>'}
         <button class="btn alt" id="restart">Try again</button></div>`;
       target.querySelector("#celebrate")?.addEventListener("click", () => window.luluFinale?.start());
