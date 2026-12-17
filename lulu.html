@@ -821,6 +821,117 @@ html.ci-lock{overflow:hidden}
   start();
 })();
 </script>
+<style id="finale-style">
+#finale{position:fixed;inset:0;z-index:2100;display:grid;place-items:center;overflow:hidden;touch-action:manipulation}
+#finale .fin-bg{display:none;position:absolute;inset:0;background:#1b2a1f;opacity:0;transition:opacity 1.3s ease}
+@media (max-aspect-ratio:31/20),(min-aspect-ratio:39/20){#finale .fin-bg{display:block}}
+#finale.fin-closing .fin-bg,#finale.fin-playing .fin-bg{opacity:1}
+#finale .fin-stage{position:relative;width:min(100vw,calc(100vh*16/9));width:min(100vw,calc(100dvh*16/9));aspect-ratio:16/9}
+#finale video{display:block;width:100%;height:100%;object-fit:contain;background:#000}
+@media (min-aspect-ratio:31/20) and (max-aspect-ratio:39/20){#finale .fin-stage{width:100vw;height:100vh;height:100dvh;aspect-ratio:auto}#finale video{object-fit:cover}}
+#finale .fin-door{position:absolute;top:0;bottom:0;width:50%;background-size:100% 100%;background-repeat:no-repeat;transition:transform 1.45s cubic-bezier(.3,.7,.2,1);will-change:transform}
+#finale .fin-door.l{left:0;transform:translateX(-102%);background-image:url(./lulu-finale-door-left.jpg);box-shadow:8px 0 28px #0006}
+#finale .fin-door.r{right:0;transform:translateX(102%);background-image:url(./lulu-finale-door-right.jpg);box-shadow:-8px 0 28px #0006}
+#finale.fin-closing .fin-door{transform:none}
+#finale video{visibility:hidden}
+#finale.fin-playing video{visibility:visible}
+#finale .fin-end{position:absolute;inset:auto 0 0;display:grid;justify-items:center;gap:14px;padding:70px 16px max(24px,calc(env(safe-area-inset-bottom) + 14px));background:linear-gradient(transparent,#0b1a1099 55%,#0b1a10cc);opacity:0;pointer-events:none;transition:opacity .7s ease}
+#finale.fin-done .fin-end{opacity:1;pointer-events:auto}
+#finale .fin-end h2{margin:0;color:#fffdf5;font:800 clamp(1.6rem,5vw,3rem)/1.1 "Trebuchet MS","Segoe UI",Arial,sans-serif;text-align:center;text-shadow:0 2px 14px #000a}
+#finale .fin-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+#finale .fin-actions button,#finale .fin-tap{min-height:50px;padding:12px 28px;border-radius:999px;font:800 clamp(1rem,2.4vw,1.2rem) "Trebuchet MS","Segoe UI",Arial,sans-serif;cursor:pointer;border:2px solid #f3cc7c}
+#finale .fin-actions .primary,#finale .fin-tap{background:#f3cc7c;color:#2b2210;box-shadow:0 5px 0 #a9822f}
+#finale .fin-actions .secondary{background:#fffdf5e6;color:#234b36;box-shadow:0 5px 0 #14301f66}
+#finale button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#finale .fin-tap{position:absolute;z-index:3;inset:auto 0 12%;margin-inline:auto;width:max-content;max-width:90%}
+#finale .fin-tap[hidden]{display:none}
+.celebrate-row{margin:18px 0 6px;text-align:center}
+.celebrate-btn{min-height:58px;padding:14px 34px!important;font-size:clamp(1.15rem,3vw,1.5rem)!important;font-weight:800;color:#2b2210!important;border:2px solid #fff3c4!important;border-radius:999px!important;background:linear-gradient(135deg,#f6d77f,#e9b84b 55%,#f6d77f)!important;box-shadow:0 6px 0 #a9822f,0 10px 26px #e9b84b66;position:relative;overflow:hidden}
+.celebrate-btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,#fff9 50%,transparent 65%);transform:translateX(-120%);animation:celebrate-shine 3.2s ease-in-out infinite}
+@keyframes celebrate-shine{0%,55%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+@media(prefers-reduced-motion:reduce){.celebrate-btn::after{animation:none}#finale .fin-door{transition:opacity .3s}#finale.fin-closing .fin-door{opacity:1}}
+</style>
+<script id="finale-js">
+(() => {
+  // Interactive closing: doors (the first frame of the finale video) slide shut over the page,
+  // then the finale video continues from exactly that frame. No sounds are added.
+  const SRC = "./lulu-finale.mp4";
+  let video = null, state = null;
+  const siteMuted = () => { try { return Object.keys(localStorage).some(k => k.endsWith("-mute") && localStorage.getItem(k) === "true"); } catch { return false; } };
+  function preload() {
+    if (!video) {
+      video = document.createElement("video");
+      video.playsInline = true; video.setAttribute("playsinline", ""); video.setAttribute("webkit-playsinline", "");
+      video.preload = "auto"; video.src = SRC; video.setAttribute("aria-label", "Lulu’s Kitchen closing video");
+      video.load();
+    }
+    ["./lulu-finale-door-left.jpg", "./lulu-finale-door-right.jpg"].forEach(src => { const i = new Image(); i.src = src; });
+  }
+  function start() {
+    if (state) return;
+    preload();
+    const v = video; video = null; // a fresh preloaded element is made for the next run
+    const root = document.documentElement;
+    const el = document.createElement("div");
+    el.id = "finale"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", "Celebration");
+    el.innerHTML = `<div class="fin-bg"></div>
+      <div class="fin-stage"><div class="fin-slot"></div>
+        <div class="fin-door l"></div><div class="fin-door r"></div>
+        <button type="button" class="fin-tap" hidden>▶ Tap to play with sound</button>
+      </div>
+      <div class="fin-end"><h2>Well done, little chef!</h2>
+        <div class="fin-actions"><button type="button" class="primary" data-act="again">Play Again</button><button type="button" class="secondary" data-act="home">Back to Home</button></div></div>`;
+    el.querySelector(".fin-slot").replaceWith(v);
+    document.body.append(el);
+    root.classList.add("ci-lock");
+    [...document.body.children].forEach(n => { if (n !== el && n.tagName !== "SCRIPT") n.setAttribute("inert", ""); });
+    state = {el, v};
+    v.muted = siteMuted();
+    // Unlock sound for iOS/Safari inside the tap, silently and without showing any frame change.
+    v.volume = 0;
+    const unlock = v.play();
+    if (unlock && unlock.then) unlock.then(() => { v.pause(); v.currentTime = 0; }).catch(() => {});
+    const tap = el.querySelector(".fin-tap");
+    let started = false;
+    const begin = () => {
+      if (started || !state) return; started = true;
+      v.pause(); v.currentTime = 0; v.volume = 1; v.muted = siteMuted();
+      const p = v.play();
+      const shown = () => { if (!state) return; el.classList.add("fin-playing"); requestAnimationFrame(() => requestAnimationFrame(() => el.querySelectorAll(".fin-door").forEach(d => d.remove()))); };
+      v.addEventListener("playing", shown, {once:true});
+      if (p && p.catch) p.catch(() => { started = false; tap.hidden = false; });
+    };
+    tap.addEventListener("click", () => { tap.hidden = true; begin(); });
+    // Doors slide shut over the real page.
+    requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add("fin-closing")));
+    const closeTimer = setTimeout(begin, 1500);
+    v.addEventListener("ended", () => el.classList.add("fin-done"));
+    v.addEventListener("error", () => finish(false));
+    el.addEventListener("click", e => {
+      const act = e.target.closest("[data-act]")?.dataset.act;
+      if (act === "again") { el.classList.remove("fin-done"); v.currentTime = 0; v.muted = siteMuted(); v.volume = 1; v.play().catch(() => {}); }
+      if (act === "home") finish(true);
+    });
+    document.addEventListener("keydown", state.key = e => { if (e.key === "Escape") finish(false); });
+    state.timer = closeTimer;
+  }
+  function finish(goHome) {
+    if (!state) return;
+    const {el, v, key, timer} = state; state = null;
+    clearTimeout(timer); document.removeEventListener("keydown", key);
+    if (goHome && location.hash !== "#home") location.hash = "#home";
+    el.style.transition = "opacity .6s ease"; el.style.opacity = "0";
+    setTimeout(() => {
+      v.pause(); el.remove();
+      [...document.body.children].forEach(n => n.removeAttribute("inert"));
+      document.documentElement.classList.remove("ci-lock");
+      document.querySelector("#main")?.focus({preventScroll:true});
+    }, 650);
+    preload();
+  }
+  window.luluFinale = {preload, start};
+})();
+</script>
   <script>const main = document.querySelector("#main");
 const configuration = document.querySelector("#lesson-config");
 const defaultSpeech = JSON.parse(document.querySelector("#default-speech").textContent);
@@ -1627,6 +1738,7 @@ function renderStation(raw) {
 }
 
 function renderActivity(station, stationIndex, listen) {
+  if (station.id === "challenge") window.luluFinale?.preload();
   const target = main.querySelector("#task");
   let position = 0;
   let retryCount = 0;
@@ -1649,8 +1761,10 @@ function renderActivity(station, stationIndex, listen) {
         <p>Mastery goal: at least ${minimum} of ${station.tasks.length} on the first try.</p>
         ${station.id === "challenge" ? '<p><a href="#recipe-book">Review the recipe book</a> · <a href="lulu-cake-game.html?v=game-farewell-1">Practise in the cake game</a></p>' : ''}
         ${reviewed.length ? `<p>Try these instructions again:</p><ul>${reviewed.map(text => `<li>${escapeText(text)}</li>`).join("")}</ul>` : ""}
+        ${station.id === "challenge" ? '<p class="celebrate-row"><button class="btn celebrate-btn" id="celebrate" type="button">Let’s Celebrate!</button></p>' : ""}
         <div class="actions">${next ? `<a class="btn" href="#${next.id}">Next: ${escapeText(activeStation(next).title)}</a><a class="btn alt" href="#map">Lesson map</a>` : '<a class="btn" href="#map">Back to the recipe book</a>'}
         <button class="btn alt" id="restart">Try again</button></div>`;
+      target.querySelector("#celebrate")?.addEventListener("click", () => window.luluFinale?.start());
       target.querySelector("#restart").onclick = () => {
         position = 0;
         retryCount = 0;
