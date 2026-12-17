@@ -628,11 +628,12 @@ body{background:var(--paper);line-height:1.6;padding-bottom:env(safe-area-inset-
 }
 </style>
 <script id="video-ratio">document.addEventListener("loadedmetadata",e=>{const v=e.target;if(v.tagName==="VIDEO"&&v.videoWidth&&v.closest(".gallery-grid"))v.style.aspectRatio=v.videoWidth+" / "+v.videoHeight},true)</script>
+<style id="brand-logo-style">.brand-logo{display:block;height:56px;width:auto;aspect-ratio:1672/941;flex:none}@media(max-width:660px){.brand-logo{height:44px}}</style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to lesson</a>
   <header class="top">
-    <a href="#home" class="brand"><span class="mark" aria-hidden="true">✦</span> Let’s Make a Cake!</a>
+    <a href="#home" class="brand"><img class="brand-logo" src="lulu-logo.png" width="1672" height="941" alt="Let’s Make a Cake! logo"> <span>Let’s Make a Cake!</span></a>
     <nav aria-label="Main navigation">
       <a href="#map">Lesson map</a>
       <button id="mute" class="quiet" type="button" aria-pressed="false">🔊 Sound: On</button>
