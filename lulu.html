@@ -970,7 +970,6 @@ function stopSound(exceptVideo) {
   if (celebrationVideo !== exceptVideo) celebrationVideo?.pause();
   voiceRun += 1;
   talking(false);
-  window.speechSynthesis?.cancel();
   playing?.pause();
   playing = undefined;
 }
@@ -1031,28 +1030,12 @@ function speak(words, role = "lulu", source, message, {onBlocked,onPlaying} = {}
   } else playNext(0);
 }
 
+// Lulu speaks only with her recorded voice. The browser's built-in synthetic voice is never used.
+// A line with no recording stays silent, shows the text, and is listed in window.__missingVoice.
 function speakWithBrowser(words,role,showSpeaking,finishSpeaking,message) {
-  if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) {
-    if (message) message.textContent = "Audio is unavailable. Read the text below.";
-    return;
-  }
-  const line = new SpeechSynthesisUtterance(words);
-  const available = speechSynthesis.getVoices();
-  line.lang = voices[role];
-  const preferredVoice = role === "teacher" ? /david|mark|guy|ryan|daniel/i : /zira|aria|jenny|samantha/i;
-  line.voice = available.find(voice => voice.lang.startsWith("en") && preferredVoice.test(voice.name))
-    || available.find(voice => voice.lang === line.lang) || available.find(voice => voice.lang.startsWith("en")) || null;
-  line.rate = role === "teacher" ? .84 : .92;
-  line.pitch = role === "teacher" ? .88 : 1.2;
-  line.onstart = showSpeaking;
-  line.onend = finishSpeaking;
-  line.onerror = event => {
-    finishSpeaking();
-    if (message && event.error !== "interrupted" && event.error !== "canceled") {
-      message.textContent = "Audio is unavailable. Read the text below.";
-    }
-  };
-  speechSynthesis.speak(line);
+  (window.__missingVoice = window.__missingVoice || []).push(role + "|" + words);
+  finishSpeaking();
+  if (message) message.textContent = "Lulu's recording for this line is not ready yet. Read the text below.";
 }
 
 const muteButton = document.querySelector("#mute");

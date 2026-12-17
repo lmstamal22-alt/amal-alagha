@@ -436,40 +436,6 @@
       audioCtx: null
     };
 
-    // Select the warmest, clearest English female voice available on the device
-    function loadPreferredVoice() {
-      if (!("speechSynthesis" in window)) return;
-      const voices = window.speechSynthesis.getVoices();
-      if (!voices || voices.length === 0) return;
-
-      const preferredNames = [
-        "Google US English",
-        "Samantha",
-        "Victoria",
-        "Microsoft Zira",
-        "Microsoft Aria",
-        "Karen",
-        "Moira",
-        "Tessa",
-        "English United States"
-      ];
-
-      for (const name of preferredNames) {
-        const match = voices.find(v => v.name.includes(name) && v.lang.startsWith("en"));
-        if (match) {
-          audioState.selectedVoice = match;
-          return;
-        }
-      }
-      // Fallback to any English voice
-      audioState.selectedVoice = voices.find(v => v.lang.startsWith("en")) || voices[0];
-    }
-
-    if ("speechSynthesis" in window) {
-      loadPreferredVoice();
-      window.speechSynthesis.onvoiceschanged = loadPreferredVoice;
-    }
-
     function setLuluTalking(isTalking) {
       const container = document.getElementById("lulu-avatar-container");
       if (!container) return;
@@ -485,9 +451,6 @@
         audioState.activeAudioEl.pause();
         audioState.activeAudioEl.currentTime = 0;
         audioState.activeAudioEl = null;
-      }
-      if ("speechSynthesis" in window) {
-        window.speechSynthesis.cancel();
       }
       setLuluTalking(false);
     }
@@ -593,27 +556,11 @@
       }
     }
 
+    // Lulu speaks only with her recorded voice. No browser synthetic voice is used;
+    // a line without a recording stays silent and is listed in window.__missingVoice.
     function speakWithSynthesis(text) {
-      if (!("speechSynthesis" in window) || audioState.isMuted) return;
-      try {
-        window.speechSynthesis.cancel();
-        // Add slight natural breathing pauses after punctuation for 4th-grade clarity
-        const formattedText = text.replace(/([.!?])\s+/g, "$1  ");
-        const utterance = new SpeechSynthesisUtterance(formattedText);
-        if (!audioState.selectedVoice) loadPreferredVoice();
-        if (audioState.selectedVoice) {
-          utterance.voice = audioState.selectedVoice;
-        }
-        utterance.lang = "en-US";
-        utterance.pitch = 1.24; // Cheerful young girl baker tone
-        utterance.rate = 0.88;  // Clear, relaxed pace for 4th-grade learners
-        utterance.onstart = () => setLuluTalking(true);
-        utterance.onend = () => setLuluTalking(false);
-        utterance.onerror = () => setLuluTalking(false);
-        window.speechSynthesis.speak(utterance);
-      } catch (err) {
-        setLuluTalking(false);
-      }
+      (window.__missingVoice = window.__missingVoice || []).push(text);
+      setLuluTalking(false);
     }
 
     function replayCurrentAudio() {
