@@ -630,6 +630,67 @@ body{background:var(--paper);line-height:1.6;padding-bottom:env(safe-area-inset-
 <script id="video-ratio">document.addEventListener("loadedmetadata",e=>{const v=e.target;if(v.tagName==="VIDEO"&&v.videoWidth&&v.closest(".gallery-grid"))v.style.aspectRatio=v.videoWidth+" / "+v.videoHeight},true)</script>
 <style id="brand-logo-style">.brand-logo{display:block;height:56px;width:auto;aspect-ratio:1672/941;flex:none}@media(max-width:660px){.brand-logo{height:44px}}</style>
 </head>
+<style id="progressive-journey-style">
+/* Scroll reveal. The .reveal class is added only by JavaScript, so nothing is hidden when scripts or IntersectionObserver are unavailable. */
+html.reveal-on .reveal{opacity:0;transform:translateY(22px);transition:opacity .5s ease,transform .5s ease}
+html.reveal-on .reveal.is-visible{opacity:1;transform:none}
+.step-in{animation:stepIn .5s ease both}
+@keyframes stepIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.journey-step{margin:0 0 8px}
+.journey-step+.gallery-panel,.journey-step+.panel{margin-top:0!important}
+.lesson-grid>div>.gallery-panel+.journey-step,.lesson-grid>div>.panel+.journey-step{margin-top:22px}
+/* Lesson identity card */
+.lesson-id dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0 16px}
+.lesson-id dl div{background:#f6f1e3;border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.lesson-id dt{font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.lesson-id dd{margin:2px 0 0;font-weight:800;color:var(--forest);font-size:1.05rem}
+.lesson-id h3{margin:18px 0 8px}
+.lesson-id ul{display:grid;gap:8px;margin:0 0 20px;padding-inline-start:1.4em;font-size:1.05rem}
+@media(max-width:760px){.lesson-id dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Bowl drag, tap and drop */
+.bowl.bowl-target{outline:3px dashed var(--forest);outline-offset:3px;background:#f8e9c4}
+.bowl-foods{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.bowl-foods:empty{display:none}
+.bowl-foods img{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid #fff;box-shadow:0 2px 6px #0003;animation:arrive .45s ease both}
+.bowl.bowl-nope{animation:nope .4s ease}
+@keyframes nope{25%{transform:translateX(-7px)}50%{transform:translateX(7px)}75%{transform:translateX(-4px)}}
+.choice[draggable=true]{cursor:grab}
+.fly-ghost{box-shadow:0 10px 24px #0004}
+#advance:disabled{opacity:.6;cursor:wait}
+/* Sequencing cards */
+.sequence-bank .choice{min-height:56px;text-align:start;border-style:dashed}
+.sequence-bank .choice:disabled{opacity:.35}
+.sequence{list-style:none;padding:0;margin:14px 0;display:grid;gap:8px;counter-reset:step}
+.sequence li{counter-increment:step;display:flex;align-items:center;gap:10px;min-height:56px;margin:0;padding:8px 12px;border-radius:14px}
+.sequence li::before{content:counter(step);flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--forest);color:#fff;font-weight:800}
+.sequence .sequence-slot{border:2px dashed var(--line);color:var(--muted);font-size:.95rem}
+.sequence .sequence-slot::before{background:#cfc8b8}
+.sequence .sequence-card{background:#fff2dc;border:1px solid #e3c98f;font-weight:700;animation:arrive .35s ease both}
+.sequence .sequence-card[draggable=true]{cursor:grab}
+.sequence .sequence-card.drag-over{outline:3px dashed var(--forest)}
+.sequence .sequence-card>span{flex:1}
+.sequence .sequence-card button{margin:0;min-width:44px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:#fff;font-weight:800}
+.sequence .sequence-card button:disabled{opacity:.35}
+/* Matching activity */
+.match-activity{margin-top:22px}
+.match-board{display:grid;gap:14px;margin:14px 0}
+.match-words,.match-pictures{display:flex;flex-wrap:wrap;gap:10px}
+.match-word{min-height:52px;min-width:92px;padding:8px 16px;border:2px solid var(--forest);border-radius:99px;background:#fff;color:var(--forest);font-weight:800;font-size:1.05rem;cursor:grab}
+.match-word[aria-pressed=true]{background:var(--forest);color:#fff}
+.match-picture{width:118px;padding:6px;border:2px solid var(--line);border-radius:16px;background:#fff2dc;font-weight:800;color:var(--forest)}
+.match-picture img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;pointer-events:none}
+.match-picture span{display:block;min-height:1.5em}
+.match-picture.drag-over{outline:3px dashed var(--forest);outline-offset:2px}
+.match-picture.nope{animation:nope .4s ease}
+.match-word.matched,.match-picture.matched{background:#dcead6;border-color:#397451;color:#23512f;cursor:default;opacity:1}
+.match-word.matched{text-decoration:none}
+@media(max-width:480px){.match-picture{width:calc(33.3% - 7px)}}
+@media (prefers-reduced-motion:reduce){
+  html.reveal-on .reveal{opacity:1;transform:none;transition:none}
+  .step-in,.bowl-foods img,.bowl.bowl-nope,.match-picture.nope,.sequence .sequence-card{animation:none}
+}
+@media print{html.reveal-on .reveal{opacity:1;transform:none}}
+</style>
 <body>
   <a class="skip" href="#main">Skip to lesson</a>
   <header class="top">
@@ -639,7 +700,7 @@ body{background:var(--paper);line-height:1.6;padding-bottom:env(safe-area-inset-
       <button id="mute" class="quiet" type="button" aria-pressed="false">🔊 Sound: On</button>
     </nav>
   </header>
-  <main id="main" tabindex="-1"></main>
+  <main id="main" tabindex="-1"><noscript><p style="max-width:60ch;margin:40px auto;padding:0 20px">Let’s Make a Cake! · Grade 4 · English for Palestine 4B · Unit 11. This interactive lesson needs JavaScript. Please turn it on and reload the page.</p></noscript></main>
   <footer class="footer">
     <span>English for Palestine · Grade 4 · Unit 11</span>
     <span>Created by Amal Mohammad Jamil Al-Agha · Supervised by Dr. Majdi Saeed Aql</span>
@@ -1264,7 +1325,17 @@ function renderHome() {
       <p id="home-caption">${escapeText(welcome)}</p></div></div>
     </div>
     ${video ? `<section class="wrap panel home-welcome-video"><h2>Lulu’s Welcome Video</h2>${video}</section>` : ""}
-    <section class="wrap panel" aria-labelledby="about-lulu"><h2 id="about-lulu">About this lesson</h2><p><strong>Let’s Make a Cake! · Grade 4 · English for Palestine 4B · Unit 11</strong></p><p>Learn English with Lulu. Listen, name ingredients, measure quantities and follow recipe instructions.</p><a class="btn" href="#map">Explore the lesson map</a></section>
+    <section class="wrap panel lesson-id" aria-labelledby="about-lulu"><h2 id="about-lulu">About this lesson</h2>
+      <dl><div><dt>Project</dt><dd>Let’s Make a Cake!</dd></div><div><dt>Target Group</dt><dd>Grade 4</dd></div><div><dt>Curriculum</dt><dd>English for Palestine 4B</dd></div><div><dt>Unit</dt><dd>11</dd></div></dl>
+      <p>Learn English with Lulu. Listen, name ingredients, measure quantities and follow recipe instructions.</p>
+      <h3>Learning Objectives</h3>
+      <ul>
+        <li>I can name the five cake ingredients and identify the measuring cup.</li>
+        <li>I can ask and answer questions with How much and How many.</li>
+        <li>I can say the cake words and compare my pronunciation with Lulu’s.</li>
+        <li>I can put the seven recipe steps in order and follow them in the cake game.</li>
+      </ul>
+      <a class="btn" href="#map">Explore the lesson map</a></section>
     <section class="wrap welcome-note">
       <div>
         <h2>Can you help Lulu?</h2>
@@ -1273,13 +1344,7 @@ function renderHome() {
     </section>
     ${gallerySection("home","wrap")}
     <section class="wrap panel home-mission">
-      <h2>What Will I Learn?</h2>
-      <ul>
-        <li>I can name the five cake ingredients and identify the measuring cup.</li>
-        <li>I can ask and answer questions with How much and How many.</li>
-        <li>I can say the cake words and compare my pronunciation with Lulu’s.</li>
-        <li>I can put the seven recipe steps in order and follow them in the cake game.</li>
-      </ul>
+      <h2>Ready to start?</h2>
       <a class="btn" href="#ingredients">Let’s Start Our Adventure!</a>
       <a class="btn alt" href="#recipe-book">Open the Recipe Book</a>
       <a class="btn alt" href="#vocabulary">Vocabulary</a>
@@ -1719,6 +1784,7 @@ function renderStation(raw) {
   const guideImage = mediaSource(station.id,"image");
   const video = getVideoMarkup(mediaSource(station.id,"video"));
   const videoPanel = video ? `<div class="panel" style="margin-top:16px"><h3>Watch the recipe</h3>${video}${edits.videoQuestion ? `<form class="media-question"><label>${escapeText(edits.videoQuestion)}<input name="answer" required></label><button class="btn alt">Check answer</button><p role="status"></p></form>` : ""}</div>` : "";
+  const stationHasVideos = (overrides[station.id]?.gallery || []).some(item => item.type === "video" && galleryItemSource(station.id,item));
   main.innerHTML = `<section class="wrap sheet">
     <header class="sheet-header">
     <div class="actions"><a href="#map">Lesson map</a></div><p class="kicker" style="margin-top:14px">${station.period} · ${index+1} of 6</p>
@@ -1731,6 +1797,8 @@ function renderStation(raw) {
           <p class="task-notice" id="audio-note" role="status"></p></div>
       </aside>
       <div>
+        ${videoPanel}
+        ${stationHasVideos ? `<p class="kicker journey-step">Step 1 · Watch</p>${gallerySection(station.id,"station-videos",["video"])}<p class="kicker journey-step">Step 2 · Practise</p>` : ""}
         <section class="panel activity">
           <p class="kw-legend" aria-label="Colour key for key words"><span>Key words:</span><mark class="kw kw-food">ingredients</mark><mark class="kw kw-num">numbers</mark><mark class="kw kw-act">actions</mark>${station.id === "measure" ? '<mark class="kw kw-much">How much</mark><mark class="kw kw-many">How many</mark>' : ""}</p>
           <div id="task"></div>
@@ -1744,9 +1812,9 @@ function renderStation(raw) {
         </section>
           ${guideImage ? `<img class="dates" src="${escapeText(guideImage)}" alt="Lesson image" loading="lazy">` : ""}
           ${station.id === "palestine" ? `<img class="dates" src="${images.dates}" alt="Dates and date-filled cookies on ceramic plates" loading="lazy"><details><summary>Look at the embroidery</summary><p>The red patterns beside the dates are inspired by Palestinian embroidery. This art is passed from one generation to the next.${listenButton("The red patterns beside the dates are inspired by Palestinian embroidery. This art is passed from one generation to the next.","teacher")} <a href="https://www.unesco.org/en/fieldoffice/ramallah/palestinian-embroidery" target="_blank" rel="noopener">Learn more at UNESCO</a>.</p></details>` : ""}
+        ${station.id === "ingredients" ? matchingMarkup() : ""}
         ${gallerySection(station.id,"station-pictures",["image"])}
-        ${videoPanel}
-        ${gallerySection(station.id,"",["video","file"])}
+        ${gallerySection(station.id,"",stationHasVideos ? ["file"] : ["video","file"])}
         ${station.id === "measure" ? '<details class="panel"><summary>Ask a partner about the recipe</summary><p>Write two questions using <strong>How much</strong> and <strong>How many</strong>. Use the words <em>flour</em> and <em>eggs</em>. Ask a partner. Then switch roles and answer in English.</p><label>Your two questions<textarea rows="3" placeholder="How …?"></textarea></label><p>Check with your teacher: Did you use <strong>much</strong> for flour and <strong>many</strong> for eggs?</p></details>' : ""}
         ${station.id === "ingredients" ? '<div class="recipe-book-entry"><a class="btn" href="#recipe-book"><span aria-hidden="true">📖</span> Open the Recipe Book</a></div>' : ""}
         <div class="page-nav-bottom">${lessonNavigation(stations[index-1]?.id || "map", stations[index+1]?.id || "taste")}</div>
@@ -1767,6 +1835,7 @@ function renderStation(raw) {
     showAnswerVideo(feedback,correct);
   };
   renderActivity(station, index, listen);
+  mountMatching(listen);
 }
 
 function renderActivity(station, stationIndex, listen) {
@@ -1777,6 +1846,16 @@ function renderActivity(station, stationIndex, listen) {
   let firstTry = 0;
   const reviewed = [];
   const bowlItems = [];
+  const bowlPhotos = [];
+  let shown = false;
+  function stepIn() {
+    if (!shown) { shown = true; return; }
+    target.classList.remove("step-in");
+    void target.offsetWidth;
+    target.classList.add("step-in");
+    const box = target.getBoundingClientRect();
+    if (box.top < 70 || box.top > innerHeight * .6) target.scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
+  }
   function show() {
     if (position === station.tasks.length) {
       chefMood("celebrate");
@@ -1803,12 +1882,14 @@ function renderActivity(station, stationIndex, listen) {
         firstTry = 0;
         reviewed.length = 0;
         bowlItems.length = 0;
+        bowlPhotos.length = 0;
         main.querySelector("#order-tray").replaceChildren();
         show();
         target.querySelector("#question-audio").focus();
       };
       target.querySelector("h2").setAttribute("tabindex","-1");
-      target.querySelector("h2").focus();
+      stepIn();
+      target.querySelector("h2").focus({preventScroll:true});
       return;
     }
     chefMood("ready");
@@ -1820,14 +1901,14 @@ function renderActivity(station, stationIndex, listen) {
     const usesBowl = Boolean(station.id === "ingredients" || task.count || task.bowl || bowlItems.length);
     const directAnswer = !sequence && !task.count && !writing && task.correct.length === 1;
     target.innerHTML = `<hr style="border:0;border-top:1px solid var(--line);margin:20px 0">
-      <p class="kicker">Question ${position+1} of ${station.tasks.length}</p><progress aria-label="Question progress" value="${position+1}" max="${station.tasks.length}" style="width:100%;accent-color:#397451"></progress>${station.id === "ingredients" ? '<p>Drag a picture into the bowl, or tap it.</p>' : ""}
+      <p class="kicker">Question ${position+1} of ${station.tasks.length}</p><progress aria-label="Question progress" value="${position+1}" max="${station.tasks.length}" style="width:100%;accent-color:#397451"></progress>${usesBowl && !sequence && !writing ? '<p>Drag a picture into the bowl, or tap it.</p>' : ""}${sequence ? '<p>Tap the cards in the right order. Use ▲ and ▼ to move a step.</p>' : ""}
       <h2>${sequence ? "Build the recipe" : writing ? "Write what you hear" : task.count ? "Add to the bowl" : "Listen and choose"}</h2>
       <button id="question-audio" class="btn alt">Play instruction</button>
       <details id="transcript"${sequence ? " open" : ""}><summary>Read the instruction</summary><p class="task-text">${escapeText(task.say)}</p></details>
-      ${usesBowl ? '<div class="bowl" id="bowl" aria-label="Your mixing bowl"><span class="bowl-shape" aria-hidden="true"></span><span></span></div>' : ""}
+      ${usesBowl ? '<div class="bowl" id="bowl" aria-label="Your mixing bowl"><span class="bowl-shape" aria-hidden="true"></span><span class="bowl-foods" aria-hidden="true"></span><span></span></div>' : ""}
       ${sequence ? '<ol class="sequence" aria-label="Your recipe steps"></ol>' : ""}
       ${writing ? '<label for="written">Write the number</label><input id="written" type="text" autocomplete="off">' :
-      `<div class="choices">${task.choices.map((choice,i) => `<span class="answer-option"><button class="choice answer" data-index="${i}" aria-pressed="false"${usesBowl && !sequence ? ' draggable="true"' : ""}>${choiceDisplay(task,choice,station.id === "ingredients")}</button></span>`).join("")}</div>`}
+      `<div class="choices${sequence ? " sequence-bank" : ""}">${task.choices.map((choice,i) => `<span class="answer-option"><button class="choice answer" data-index="${i}" aria-pressed="false"${usesBowl && !sequence ? ' draggable="true"' : ""}>${choiceDisplay(task,choice,station.id === "ingredients")}</button></span>`).join("")}</div>`}
       <div class="actions"><button id="check" class="btn"${directAnswer ? " hidden" : ""}>Check</button><button id="advance" class="btn" hidden>Continue</button></div>
       <p class="feedback" id="feedback" role="status"></p>`;
     const feedback = target.querySelector("#feedback");
@@ -1837,6 +1918,8 @@ function renderActivity(station, stationIndex, listen) {
     const bowl = target.querySelector("#bowl");
     const written = target.querySelector("#written");
     target.querySelector("#question-audio").onclick = () => {chefMood("ready"); listen(task.say, "lulu");};
+    stepIn();
+    let solved = false;
 
     function drawSelection() {
       choices.forEach((choice,i) => {
@@ -1846,23 +1929,63 @@ function renderActivity(station, stationIndex, listen) {
       if (bowl) {
         const message = [...bowlItems];
         bowl.lastElementChild.textContent = message.join(" · ") || (task.count && selection.length ? selection.length + " selected" : "Your mixing bowl");
+        const foodsInBowl = bowl.querySelector(".bowl-foods");
+        if (foodsInBowl.childElementCount !== bowlPhotos.length) foodsInBowl.innerHTML = bowlPhotos.map(source => `<img src="${escapeText(source)}" alt="">`).join("");
       }
       if (!sequence) return;
       const list = target.querySelector(".sequence");
       list.replaceChildren();
-      selection.forEach((item,i) => {
+      const move = (from,to,control) => {
+        if (solved || to < 0 || to >= selection.length || from === to) return;
+        selection.splice(to,0,selection.splice(from,1)[0]);
+        drawSelection();
+        const moved = list.children[to]?.querySelector(`[data-step-control="${control}"]:enabled`) || list.children[to]?.querySelector("button:enabled");
+        moved?.focus();
+      };
+      task.choices.forEach((_,i) => {
         const entry = document.createElement("li");
-        entry.textContent = task.choices[item];
-        const undo = document.createElement("button");
-        undo.className = "quiet";
-        undo.textContent = "Remove";
-        undo.setAttribute("aria-label", "Remove " + task.choices[item]);
-        undo.onclick = () => {
-          selection.splice(i,1);
-          drawSelection();
-          choices[item].focus();
+        const item = selection[i];
+        if (item === undefined) {
+          entry.className = "sequence-slot";
+          entry.textContent = "Tap a card for step " + (i+1);
+          list.append(entry);
+          return;
+        }
+        entry.className = "sequence-card";
+        const label = document.createElement("span");
+        label.textContent = task.choices[item];
+        entry.append(label);
+        for (const [control,text,name,action] of [
+          ["up","▲","Move up: ",() => move(i,i-1,"up")],
+          ["down","▼","Move down: ",() => move(i,i+1,"down")],
+          ["remove","✕","Remove ",() => { selection.splice(i,1); drawSelection(); choices[item].focus(); }]
+        ]) {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.textContent = text;
+          button.dataset.stepControl = control;
+          button.setAttribute("aria-label", name + task.choices[item]);
+          button.disabled = solved || (control === "up" && i === 0) || (control === "down" && i === selection.length-1);
+          button.onclick = action;
+          entry.append(button);
+        }
+        entry.draggable = !solved;
+        entry.ondragstart = event => {
+          event.dataTransfer.setData("application/x-lulu-step", String(i));
+          event.dataTransfer.effectAllowed = "move";
         };
-        entry.append(undo);
+        entry.ondragover = event => {
+          if (!event.dataTransfer.types.includes("application/x-lulu-step")) return;
+          event.preventDefault();
+          entry.classList.add("drag-over");
+        };
+        entry.ondragleave = () => entry.classList.remove("drag-over");
+        entry.ondrop = event => {
+          event.preventDefault();
+          entry.classList.remove("drag-over");
+          const from = Number(event.dataTransfer.getData("application/x-lulu-step"));
+          if (Number.isInteger(from)) move(from,i,"up");
+        };
         list.append(entry);
       });
     }
@@ -1871,6 +1994,7 @@ function renderActivity(station, stationIndex, listen) {
       const prior = selection.indexOf(i);
       if (prior >= 0) selection.splice(prior,1);
       else selection.push(i);
+      if (bowl && !sequence && prior < 0) flyToBowl(choice,bowl);
       drawSelection();
       if (directAnswer) answer();
       else if (sequence) (choices.find(button => !button.disabled) || check).focus();
@@ -1881,9 +2005,11 @@ function renderActivity(station, stationIndex, listen) {
         event.dataTransfer.setData("text/plain", String(i));
         event.dataTransfer.effectAllowed = "copy";
       });
-      bowl.ondragover = event => { if (choices.some(button => !button.disabled)) event.preventDefault(); };
+      bowl.ondragover = event => { if (choices.some(button => !button.disabled)) { event.preventDefault(); bowl.classList.add("bowl-target"); } };
+      bowl.ondragleave = () => bowl.classList.remove("bowl-target");
       bowl.ondrop = event => {
         event.preventDefault();
+        bowl.classList.remove("bowl-target");
         const value = event.dataTransfer.getData("text/plain");
         if (!/^\d+$/.test(value) || !choices.some(button => !button.disabled)) return;
         const index = Number(value);
@@ -1911,6 +2037,11 @@ function renderActivity(station, stationIndex, listen) {
         if (retryCount >= 2) target.dataset.translationReady = "true";
         feedback.textContent = message + (retryCount > 1 ? " You can replay the instruction and read the teacher’s example." : "");
         showAnswerVideo(feedback,false);
+        if (bowl) {
+          bowl.classList.remove("bowl-nope");
+          void bowl.offsetWidth;
+          bowl.classList.add("bowl-nope");
+        }
         if (retryCount > 1) { const model = main.querySelector("#model-text"); model.closest(".station-reference").open = true; model.open = true; }
         return;
       }
@@ -1925,24 +2056,38 @@ function renderActivity(station, stationIndex, listen) {
       feedback.classList.add("good");
       feedback.textContent = task.success || (task.count ? `Great! You added ${task.count} eggs.` : "Well done!");
       showAnswerVideo(feedback,true);
+      solved = true;
       check.hidden = true;
       advance.hidden = false;
+      advance.disabled = true;
+      advance.textContent = "Lulu is talking…";
       choices.forEach(button => button.disabled = true);
-      target.querySelectorAll(".sequence button").forEach(button => button.disabled = true);
       if (written) written.disabled = true;
       if (bowl) {
         if (task.count) bowlItems.push("🥚 ".repeat(task.count).trim());
         if (task.bowl) bowlItems.push(task.bowl);
+        const picked = !task.count && !sequence && !writing && task.choices?.[selection[0]];
+        const photo = picked === "dates" ? images.dates : picked && lessonPhotoSources["ingredient-" + picked];
+        if (photo) bowlPhotos.push(photo);
         bowl.classList.add("cooked");
         bowl.lastElementChild.classList.add("drop-in");
         drawSelection();
       }
-      advance.focus();
-      if (position < station.tasks.length-1) { const current = position; setTimeout(() => { if (advance.isConnected && position === current && !advance.hidden) advance.click(); }, 4500); }
+      if (sequence) drawSelection();
+      // The next question waits until Lulu's feedback has finished.
+      const current = position;
+      whenFeedbackEnds(() => {
+        if (!advance.isConnected || position !== current) return;
+        advance.disabled = false;
+        advance.textContent = "Continue";
+        if (!document.activeElement || document.activeElement === document.body || target.contains(document.activeElement) || document.activeElement === main) advance.focus({preventScroll:true});
+        if (position < station.tasks.length-1) setTimeout(() => { if (advance.isConnected && position === current && !advance.hidden) advance.click(); }, 1500);
+      });
     }
     check.onclick = answer;
     if (written) written.onkeydown = event => { if (event.key === "Enter") answer(); };
     advance.onclick = () => {
+      if (advance.disabled) return;
       clearAnswerCelebration();
       position += 1;
       retryCount = 0;
@@ -1953,6 +2098,177 @@ function renderActivity(station, stationIndex, listen) {
   }
   show();
 }
+
+// Runs the callback once Lulu's feedback video has finished (or cannot play), so questions never change while she is talking.
+function whenFeedbackEnds(done) {
+  const video = answerCelebration?.querySelector("video");
+  let finished = false;
+  let limit;
+  const finish = () => {
+    if (finished) return;
+    finished = true;
+    clearTimeout(limit);
+    done();
+  };
+  if (!video) return finish();
+  limit = setTimeout(finish,9000);
+  for (const name of ["ended","error","pause"]) video.addEventListener(name,finish,{once:true});
+  setTimeout(() => { if (video.paused && !video.ended && video.currentTime === 0) finish(); },1800);
+}
+
+// A copy of the chosen picture travels into the mixing bowl.
+function flyToBowl(source, bowl) {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const from = source.getBoundingClientRect();
+  const to = bowl.getBoundingClientRect();
+  const ghost = source.cloneNode(true);
+  ghost.className = "choice fly-ghost";
+  ghost.setAttribute("aria-hidden","true");
+  ghost.inert = true;
+  Object.assign(ghost.style,{position:"fixed",left:from.left+"px",top:from.top+"px",width:from.width+"px",height:from.height+"px",margin:"0",zIndex:"60",pointerEvents:"none",transition:"transform .45s cubic-bezier(.3,.7,.4,1),opacity .45s ease"});
+  document.body.append(ghost);
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    ghost.style.transform = `translate(${to.left+to.width/2-from.left-from.width/2}px,${to.top+to.height/2-from.top-from.height/2}px) scale(.35)`;
+    ghost.style.opacity = ".25";
+  }));
+  setTimeout(() => ghost.remove(),520);
+}
+
+// Matching activity: English words and the original ingredient pictures.
+const matchingWords = ["flour","sugar","butter","milk","eggs"];
+function matchingMarkup() {
+  return `<section class="panel match-activity" aria-labelledby="match-title" data-match>
+    <p class="kicker">Extra practice</p>
+    <h2 id="match-title">Match the words</h2>
+    <p>Tap a word, then tap its picture. You can also drag the word to the picture.</p>
+    <p class="kicker" data-match-progress>Matched 0 of ${matchingWords.length}</p>
+    <progress aria-label="Matching progress" value="0" max="${matchingWords.length}" style="width:100%;accent-color:#397451"></progress>
+    <div class="match-board">
+      <div class="match-words" role="group" aria-label="Words"></div>
+      <div class="match-pictures" role="group" aria-label="Pictures"></div>
+    </div>
+    <p class="feedback" role="status" data-match-feedback></p>
+    <button type="button" class="btn alt" data-match-reset hidden>Play again</button>
+  </section>`;
+}
+function mountMatching(listen) {
+  const panel = main.querySelector("[data-match]");
+  if (!panel) return;
+  const wordBox = panel.querySelector(".match-words");
+  const pictureBox = panel.querySelector(".match-pictures");
+  const feedback = panel.querySelector("[data-match-feedback]");
+  const progress = panel.querySelector("progress");
+  const progressText = panel.querySelector("[data-match-progress]");
+  const reset = panel.querySelector("[data-match-reset]");
+  let chosen = "";
+  let matched = 0;
+  function start() {
+    chosen = "";
+    matched = 0;
+    let order = [...matchingWords];
+    do { order.sort(() => Math.random() - .5); } while (order.every((word,i) => word === matchingWords[i]));
+    wordBox.innerHTML = matchingWords.map(word => `<button type="button" class="match-word" data-match-word="${word}" aria-pressed="false" draggable="true">${foods[word][0]}</button>`).join("");
+    pictureBox.innerHTML = order.map((word,i) => `<button type="button" class="match-picture" data-match-picture="${word}" aria-label="Picture ${i+1}"><img src="${escapeText(lessonPhotoSources["ingredient-" + word])}" alt="" loading="lazy" decoding="async"><span></span></button>`).join("");
+    feedback.textContent = "";
+    feedback.classList.remove("good");
+    reset.hidden = true;
+    update();
+  }
+  function update() {
+    progress.value = matched;
+    progressText.textContent = `Matched ${matched} of ${matchingWords.length}`;
+    wordBox.querySelectorAll("[data-match-word]").forEach(button => button.setAttribute("aria-pressed",String(button.dataset.matchWord === chosen)));
+  }
+  function attempt(word, picture) {
+    if (!word) {
+      feedback.classList.remove("good");
+      feedback.textContent = "Tap a word first.";
+      return;
+    }
+    const name = foods[word][0];
+    if (picture.dataset.matchPicture !== word) {
+      chefMood("hint");
+      feedback.classList.remove("good");
+      feedback.textContent = `Try again. Listen to “${name}” and look at the pictures.`;
+      picture.classList.remove("nope");
+      void picture.offsetWidth;
+      picture.classList.add("nope");
+      return;
+    }
+    const wordButton = wordBox.querySelector(`[data-match-word="${word}"]`);
+    for (const item of [wordButton,picture]) { item.classList.add("matched"); item.disabled = true; item.draggable = false; }
+    picture.querySelector("span").textContent = "✓ " + name;
+    picture.setAttribute("aria-label",name + ", matched");
+    chosen = "";
+    matched += 1;
+    chefMood("celebrate");
+    feedback.classList.add("good");
+    const finished = matched === matchingWords.length;
+    feedback.textContent = finished ? "Well done! You matched all the words." : `Yes! This is ${name.toLowerCase()}.`;
+    reset.hidden = !finished;
+    update();
+    (finished ? reset : wordBox.querySelector("[data-match-word]:enabled"))?.focus({preventScroll:true});
+  }
+  wordBox.addEventListener("click",event => {
+    const button = event.target.closest("[data-match-word]");
+    if (!button || button.disabled) return;
+    chosen = chosen === button.dataset.matchWord ? "" : button.dataset.matchWord;
+    update();
+    if (chosen) listen(foods[chosen][0],"teacher");
+  });
+  wordBox.addEventListener("dragstart",event => {
+    const button = event.target.closest("[data-match-word]");
+    if (!button || button.disabled) return event.preventDefault();
+    event.dataTransfer.setData("application/x-lulu-word",button.dataset.matchWord);
+    event.dataTransfer.effectAllowed = "move";
+  });
+  pictureBox.addEventListener("click",event => {
+    const picture = event.target.closest("[data-match-picture]");
+    if (picture && !picture.disabled) attempt(chosen,picture);
+  });
+  pictureBox.addEventListener("dragover",event => {
+    const picture = event.target.closest("[data-match-picture]");
+    if (!picture || picture.disabled || !event.dataTransfer.types.includes("application/x-lulu-word")) return;
+    event.preventDefault();
+    picture.classList.add("drag-over");
+  });
+  pictureBox.addEventListener("dragleave",event => event.target.closest("[data-match-picture]")?.classList.remove("drag-over"));
+  pictureBox.addEventListener("drop",event => {
+    const picture = event.target.closest("[data-match-picture]");
+    if (!picture) return;
+    event.preventDefault();
+    picture.classList.remove("drag-over");
+    const word = event.dataTransfer.getData("application/x-lulu-word");
+    if (matchingWords.includes(word) && !picture.disabled) attempt(word,picture);
+  });
+  reset.onclick = () => { start(); wordBox.querySelector("button").focus({preventScroll:true}); };
+  start();
+}
+
+// Scroll reveal with IntersectionObserver: blocks fade and slide in once, and never hide again.
+const revealTargets = ".hero, .sheet-header, .welcome-chef, .welcome-note, .panel, .map-card, .vocab-card, .journey-step, img.dates, .recipe-book-entry, .page-nav-bottom";
+let revealObserver;
+function setupReveal(root = main) {
+  try {
+    if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    revealObserver ||= new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add("is-visible");
+        revealObserver.unobserve(entry.target);
+      }
+    },{rootMargin:"0px 0px -6% 0px",threshold:0.04});
+    document.documentElement.classList.add("reveal-on");
+    root.querySelectorAll(revealTargets).forEach(element => {
+      if (element.classList.contains("reveal") || element.closest(".recipe-book, dialog, .answer-celebration") || element.parentElement.closest(".reveal")) return;
+      element.classList.add("reveal");
+      revealObserver.observe(element);
+    });
+  } catch {
+    document.documentElement.classList.remove("reveal-on");
+  }
+}
+main.addEventListener("focusin",event => event.target.closest?.(".reveal")?.classList.add("is-visible"));
 
 function openMediaDatabase() {
   return new Promise((resolve,reject) => {
@@ -2505,6 +2821,7 @@ const translationObserver = new MutationObserver(() => {
   translationObserver.disconnect();
   addTranslations();
   highlightKeywords();
+  setupReveal();
   translationObserver.observe(main,{childList:true,subtree:true,characterData:true});
 });
 translationObserver.observe(main,{childList:true,subtree:true,characterData:true});
@@ -2869,6 +3186,7 @@ function navigate() {
   if (!lessonSidebar.hidden) updateLessonSidebar(station?.id || (["map","recipe-book","vocabulary","taste","farewell"].includes(page) ? page : "home"));
   window.scrollTo(0,0);
   main.focus({preventScroll:true});
+  setupReveal();
 }
 
 window.addEventListener("hashchange",navigate);
@@ -2902,7 +3220,7 @@ main.addEventListener("pointerover", event => {
   const sound = video.muted;
   hoverVideos.set(video,sound);
   stopSound();
-  video.muted = muted;
+  video.muted = true;
   const playPreview = async () => {
     try { await video.play(); }
     catch (error) {
