@@ -867,95 +867,6 @@ html.ci-lock{overflow:hidden}
 @keyframes celebrate-shine{0%,55%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
 @media(prefers-reduced-motion:reduce){.celebrate-btn::after{animation:none}#finale .fin-door{transition:opacity .3s}#finale.fin-closing .fin-door{opacity:1}}
 </style>
-<style id="story-time-style">
-.story-book .recipe-book-paper{padding:clamp(14px,3vw,30px);padding-right:clamp(30px,5vw,56px)}
-.story-photo{display:block;width:min(100%,calc(60vh*1.7778));margin-inline:auto;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:12px;background:#efe6d2;box-shadow:0 6px 18px #2d4a3a26}
-.story-kicker{margin:14px 0 4px;font:700 .85rem Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--forest,#2d5a3d)}
-.story-book h1{margin:0 0 8px;font-size:clamp(1.5rem,3.6vw,2.6rem)}
-.story-text{font:600 clamp(1.3rem,2.9vw,2rem)/1.45 Arial,sans-serif;margin:8px 0 12px;color:#27312a}
-.story-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0}
-.story-tools .btn{min-height:44px}
-.story-note{font-size:.95rem;color:#5b6b60;margin:4px 0}
-.story-arabic summary{cursor:pointer;font-weight:700;color:var(--forest,#2d5a3d);min-height:32px}
-.story-arabic p{font-size:1.25rem;line-height:1.7;margin:6px 0}
-.story-q{margin:14px 0 4px;padding:12px 14px;border-radius:12px;background:#f1f6ee;border:1px solid #cfe0c9}
-.story-q strong{display:block;font-size:1.2rem;margin-bottom:8px}
-.story-q .opts{display:flex;flex-wrap:wrap;gap:10px}
-.story-q button{font:700 1.1rem Arial,sans-serif;padding:10px 16px;min-height:46px;border-radius:999px;border:2px solid #2d5a3d;background:#fff;color:#27312a;cursor:pointer}
-.story-q button[data-state=ok]{background:#2d5a3d;color:#fff}
-.story-q button[data-state=no]{background:#fbe9e7;border-color:#b3412f}
-.story-feedback{min-height:1.4em;margin:8px 0 0;font-weight:700}
-.story-end{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
-@media(max-width:560px){.story-text{font-size:1.25rem}.story-q button{flex:1 1 100%}}
-</style>
-<script id="story-time-js">
-(function(){
-  const P = (n)=>"story/p"+String(n).padStart(2,"0")+".jpg";
-  const A = (n)=>"story/audio/p"+String(n).padStart(2,"0")+".mp3";
-  const pages = [
-    {t:"Lulu’s Cake Adventure", s:"Today is a special day in Lulu’s kitchen. Lulu and her friends are going to make a cake!", ar:"اليوم يوم مميز في مطبخ لولو. لولو وصديقاتها سيصنعن كعكة!", alt:"Lulu and five girls in chef hats stand around a kitchen counter with cake ingredients"},
-    {t:"A Special Day", s:"“Hello, friends! Today we are going to make a cake!” says Lulu. “Hooray!” say the girls.", ar:"«مرحباً يا صديقاتي! اليوم سنصنع كعكة!» تقول لولو. «هيه!» تقول البنات.", alt:"Lulu holds an open recipe book and the girls wave", q:{ask:"What are they going to make?", ar:"ماذا سيصنعن؟", opts:["A cake","A chicken","A salad"], ok:0}},
-    {t:"What Do We Need?", s:"“What do we need?” asks Lulu. “We need flour, butter, sugar, milk and eggs!” say the girls.", ar:"«ماذا نحتاج؟» تسأل لولو. «نحتاج طحيناً وزبدة وسكراً وحليباً وبيضاً!» تقول البنات.", alt:"The girls point at flour, butter, sugar, milk and eggs on the counter"},
-    {t:"How Much? How Many?", s:"“How much flour?” asks Lulu. “Three cups of flour!” say the girls. “How many eggs?” “Six eggs!”", ar:"«كم من الطحين؟» تسأل لولو. «ثلاثة أكواب من الطحين!» «كم بيضة؟» «ست بيضات!»", alt:"Three cups of flour and six eggs on the counter while the girls count", q:{ask:"How many eggs do we need?", ar:"كم بيضة نحتاج؟", opts:["4 eggs","6 eggs","8 eggs"], ok:1}},
-    {t:"The Butter", s:"“Put the butter in the bowl,” says Lulu. Plop! The yellow butter goes into the bowl.", ar:"«ضعوا الزبدة في الوعاء» تقول لولو. بلوب! تدخل الزبدة الصفراء إلى الوعاء.", alt:"Lulu puts butter into a glass mixing bowl"},
-    {t:"The Sugar", s:"“Add the sugar,” says Lulu. A girl pours the sugar into the bowl. It looks so sweet!", ar:"«أضيفوا السكر» تقول لولو. تسكب إحدى البنات السكر في الوعاء. يبدو حلواً جداً!", alt:"A girl pours sugar into the mixing bowl", q:{ask:"What will we add next?", ar:"ماذا سنضيف بعد ذلك؟", opts:["Eggs","A shoe","A book"], ok:0}},
-    {t:"The Eggs", s:"“Add one egg,” says Lulu. Crack! One by one, the girls add six eggs.", ar:"«أضيفوا بيضة واحدة» تقول لولو. طَقّ! تضيف البنات ست بيضات واحدة تلو الأخرى.", alt:"A girl cracks an egg into the bowl"},
-    {t:"Milk and Flour", s:"“Now add the milk and the flour,” says Lulu. “One cup, two cups, three cups!” count the girls.", ar:"«الآن أضيفوا الحليب والطحين» تقول لولو. «كوب، كوبان، ثلاثة أكواب!» تعدّ البنات.", alt:"Lulu pours milk and a girl adds a cup of flour"},
-    {t:"Mix, Mix, Mix!", s:"“Now mix, mix, mix!” says Lulu. Everyone takes a turn with the spoon. The batter is smooth and yellow.", ar:"«الآن اخلطوا، اخلطوا، اخلطوا!» تقول لولو. تأخذ كل واحدة دورها بالملعقة. المزيج ناعم وأصفر.", alt:"Lulu mixes the batter with a wooden spoon and the girls laugh", q:{ask:"What do we do now?", ar:"ماذا نفعل الآن؟", opts:["Mix it all up","Go to bed","Eat the flour"], ok:0}},
-    {t:"Into the Oven", s:"“Now put it in the oven,” says Lulu. “Ask an adult to help us. The oven is hot!”", ar:"«الآن ضعوها في الفرن» تقول لولو. «اطلبوا مساعدة شخص بالغ. الفرن ساخن!»", alt:"An adult in oven gloves puts the cake tray into the oven while the girls stand back", q:{ask:"Who puts the cake in the hot oven?", ar:"من يضع الكعكة في الفرن الساخن؟", opts:["An adult","A girl by herself"], ok:0}},
-    {t:"Wait and Wait", s:"“Now wait and wait… Is it ready?” ask the girls. “Let’s look!” says Lulu.", ar:"«الآن ننتظر وننتظر... هل أصبحت جاهزة؟» تسأل البنات. «لنرَ!» تقول لولو.", alt:"The girls wait around the table and look at the glowing oven"},
-    {t:"What a Lovely Cake!", s:"“Yes, it is! What a lovely cake!” says Lulu. “Well done, little chefs!” The girls cheer.", ar:"«نعم، إنها جاهزة! يا لها من كعكة جميلة!» تقول لولو. «أحسنتنّ أيتها الطاهيات الصغيرات!» تهتف البنات.", alt:"Lulu holds a finished strawberry cake and the girls cheer", last:true}
-  ];
-  let index = 0;
-  function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
-  function render(move){
-    const p = pages[index], n = index+1, total = pages.length;
-    const old = move ? main.querySelector(".recipe-book-leaf") : null;
-    const q = p.q ? '<div class="story-q"><strong>'+esc(p.q.ask)+'</strong><details class="story-arabic"><summary>العربية</summary><p lang="ar" dir="rtl">'+esc(p.q.ar)+'</p></details><div class="opts">'+p.q.opts.map((o,i)=>'<button type="button" data-opt="'+i+'">'+esc(o)+'</button>').join("")+'</div><p class="story-feedback" role="status"></p></div>' : '';
-    const end = p.last ? '<div class="story-end"><button type="button" class="btn alt" data-story-page="0">Read again</button><a class="btn" href="#home">Back to Home</a></div>' : '';
-    const leaf = '<div class="recipe-book-leaf"><div class="recipe-book-paper">'+
-      '<img class="story-photo" src="'+P(n)+'" alt="'+esc(p.alt)+'" '+(n===1?'fetchpriority="high"':'')+'>'+
-      '<p class="story-kicker">Page '+n+' of '+total+'</p><h1 tabindex="-1">'+esc(p.t)+'</h1>'+
-      '<p class="story-text">'+esc(p.s)+'</p>'+
-      '<div class="story-tools"><button type="button" class="btn alt" data-story-listen aria-label="Listen to this page">🔊 Listen</button></div><p class="story-note" role="status" data-story-note></p>'+
-      '<details class="story-arabic"><summary>العربية</summary><p lang="ar" dir="rtl">'+esc(p.ar)+'</p></details>'+q+end+
-      '</div>'+(index<total-1?'<button type="button" class="book-fold" data-story-turn="1" aria-label="Turn to the next page" title="Next Page"></button>':'<span class="book-fold book-fold-end" aria-hidden="true"></span>')+'</div>';
-    const dots = pages.map((_,i)=>'<button type="button" class="book-page-number" data-story-page="'+i+'" aria-label="Page '+(i+1)+'"'+(i===index?' aria-current="page"':'')+'>'+(i+1)+'</button>').join("");
-    main.innerHTML = '<section class="wrap sheet recipe-book story-book"><div class="recipe-book-volume">'+leaf+'</div><nav class="book-page-numbers" aria-label="Go to a story page">'+dots+'</nav><nav class="recipe-book-actions" aria-label="Story navigation"><a class="btn alt" href="#home">Home</a><button type="button" class="btn alt" data-story-turn="-1"'+(index?'':' disabled')+'>Previous Page</button><button type="button" class="btn" data-story-turn="1"'+(index<total-1?'':' disabled')+'>Next Page</button></nav></section>';
-    if (old) {
-      const volume = main.querySelector(".recipe-book-volume"), fresh = volume.querySelector(".recipe-book-leaf");
-      volume.append(old);
-      const moving = move>0 ? old : fresh;
-      moving.classList.add(move>0?"book-turn-forward":"book-turn-back");
-      moving.addEventListener("animationend",e=>{ if (e.target===moving) old.remove(); });
-      setTimeout(()=>old.remove(),1000);
-    }
-    const next = pages[index+1]; if (next) new Image().src = P(n+1);
-    const note = main.querySelector("[data-story-note]");
-    const listen = ()=>speak(p.s,"lulu",A(n),note);
-    main.querySelector("[data-story-listen]").onclick = listen;
-    main.querySelectorAll("[data-story-turn],[data-story-page]").forEach(b=>b.onclick=()=>{
-      const to = b.dataset.storyPage!==undefined ? Number(b.dataset.storyPage) : index+Number(b.dataset.storyTurn);
-      if (to===index||to<0||to>=total) return;
-      const mv = to>index?1:-1;
-      stopSound(); main.querySelectorAll("video").forEach(v=>v.pause());
-      index = to; render(mv);
-      if (typeof playBookTurn==="function") playBookTurn();
-      main.querySelector("h1").focus(); window.scrollTo(0,0);
-    });
-    main.querySelectorAll(".story-q button[data-opt]").forEach(b=>b.onclick=()=>{
-      const good = Number(b.dataset.opt)===p.q.ok, fb = main.querySelector(".story-feedback");
-      b.dataset.state = good?"ok":"no";
-      fb.textContent = good ? "Well done!" : "Try again!";
-    });
-  }
-  window.luluStory = {
-    open(){ index = 0; render(0); },
-    render(){ render(0); },
-    pages: pages
-  };
-})();
-</script>
 <script id="finale-js">
 (() => {
   // Interactive closing: doors (the first frame of the finale video) slide shut over the page,
@@ -1621,7 +1532,7 @@ function renderMap() {
     <div class="map-grid">${[...stations,cakeTasting,bookFarewell].map(raw => {
       const item = activeStation(raw);
       return `<div class="map-card"><img class="map-card-image" src="${escapeText(lessonPhotoSource(item.id))}" alt="" loading="lazy" decoding="async"><h3><a href="#${item.id}" class="map-card-link">${escapeText(item.title)}</a></h3><p>${escapeText(item.goal || item.intro)}${completed.has(item.id) ? " · Completed" : ""}</p></div>`;
-    }).join("")}<div class="map-card"><img class="map-card-image" src="story/p01.jpg" alt="" loading="lazy" decoding="async"><h3><a href="#story" class="map-card-link">Story Time!</a></h3><p>Read and listen to Lulu’s Cake Adventure.</p></div></div>${gallerySection("map")}<div class="page-nav-bottom">${lessonNavigation("home", stations[0].id)}</div></section>`;
+    }).join("")}</div>${gallerySection("map")}<div class="page-nav-bottom">${lessonNavigation("home", stations[0].id)}</div></section>`;
   main.querySelector("#play-map").onclick = () => speak(intro, "lulu", mediaSource("map","audio"), main.querySelector("#map-audio"));
 }
 
@@ -2519,7 +2430,7 @@ function addTranslations(root = main) {
   if (root === main && main.querySelector(".teacher")) return;
   const walker = document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{
     acceptNode(node) {
-      return node.data.trim() && !node.parentElement.closest(".translation, .story-book, .lesson-navigation, #lulu-home-title, nav, .progress, .kicker, [hidden], [lang=ar], script, style, textarea, summary, h1, h2, h3, h4, a, button")
+      return node.data.trim() && !node.parentElement.closest(".translation, .lesson-navigation, #lulu-home-title, nav, .progress, .kicker, [hidden], [lang=ar], script, style, textarea, summary, h1, h2, h3, h4, a, button")
         ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
     }
   });
@@ -2616,7 +2527,7 @@ function updateLessonSidebar(currentPage) {
     {id:"home",title:"Home"}, {id:"map",title:"Lesson map"},
     ...stations.flatMap(({id,title}) => [
       {id,title}, ...(id === "ingredients" ? [{id:"vocabulary",title:"Vocabulary"}, {id:"recipe-book",title:"Recipe book"}] : [])
-    ]), {id:"taste",title:cakeTasting.title}, {id:"farewell",title:bookFarewell.title}, {id:"story",title:"Story Time!"}
+    ]), {id:"taste",title:cakeTasting.title}, {id:"farewell",title:bookFarewell.title}
   ];
   sidebarDetails.querySelector("nav").innerHTML = pages.map(({id,title}) =>
     `<div class="lesson-page-link"><a href="#${id}"${id === currentPage ? ' aria-current="page"' : ""}>${id === "recipe-book" ? '<span aria-hidden="true">📖</span> ' : ""}${escapeText(title)}</a></div>`
@@ -2947,12 +2858,11 @@ function navigate() {
   }
   else if (page === "taste" || page === "farewell") { recipeBookIndex = recipeBookPages.findIndex(item => item.id === page); renderRecipeBook(); }
   else if (page === "recipe-book") renderRecipeBook();
-  else if (page === "story") window.luluStory.open();
   else if (page === "vocabulary") renderVocabulary();
   else if (page === "main") return;
   else renderHome();
   lessonSidebar.hidden = false;
-  if (!lessonSidebar.hidden) updateLessonSidebar(station?.id || (["map","recipe-book","vocabulary","taste","farewell","story"].includes(page) ? page : "home"));
+  if (!lessonSidebar.hidden) updateLessonSidebar(station?.id || (["map","recipe-book","vocabulary","taste","farewell"].includes(page) ? page : "home"));
   window.scrollTo(0,0);
   main.focus({preventScroll:true});
 }

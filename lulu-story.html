@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lulu’s Cake Adventure</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3efe4;color:#27312a;font-family:Arial,Helvetica,sans-serif}
+header{display:flex;align-items:center;gap:12px;padding:10px 18px;background:#fff;border-bottom:1px solid #d9d2bd}
+header img{height:48px;width:auto}header b{font-size:1.15rem}
+main{max-width:980px;margin:0 auto;padding:18px 14px 40px}
+.vol{position:relative;border:6px solid #2d5a3d;border-radius:6px 16px 16px 6px;background:#fffdf5;box-shadow:0 10px 30px #2d4a3a30;perspective:1600px;overflow:hidden}
+.leaf{position:relative;transform-origin:left center;backface-visibility:hidden;background:linear-gradient(90deg,#e6dcc8 0,#fffdf5 20px,#fffdf5 100%);padding:clamp(14px,3vw,30px);padding-right:clamp(26px,5vw,52px)}
+.leaf.old{position:absolute;inset:0;z-index:3}
+.fwd{animation:fwd .9s ease-in forwards}.back{animation:back .9s ease-out}
+@keyframes fwd{to{transform:rotateY(-100deg);opacity:.2}}
+@keyframes back{from{transform:rotateY(-100deg);opacity:.2}to{transform:none;opacity:1}}
+.fold{position:absolute;right:0;top:0;width:48px;height:48px;border:0;background:linear-gradient(225deg,#2d5a3d 50%,#d9cfb4 50%);cursor:pointer}
+.photo{display:block;width:min(100%,calc(60vh*1.7778));margin:0 auto;aspect-ratio:16/9;object-fit:cover;border-radius:12px;box-shadow:0 6px 18px #2d4a3a26;background:#efe6d2}
+.k{margin:14px 0 4px;font:700 .85rem Arial;letter-spacing:.08em;text-transform:uppercase;color:#2d5a3d}
+h1{margin:0 0 8px;font-size:clamp(1.5rem,3.6vw,2.6rem);color:#7a2e57;outline:0}
+.t{font:600 clamp(1.3rem,2.9vw,2rem)/1.45 Arial;margin:8px 0 12px}
+.btn{font:700 1rem Arial;min-height:44px;padding:10px 18px;border-radius:999px;border:2px solid #2d5a3d;background:#2d5a3d;color:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.btn.alt{background:#fff;color:#27312a}.btn:disabled{opacity:.45;cursor:default}
+.note{font-size:.95rem;color:#5b6b60;margin:4px 0;min-height:1.2em}
+details summary{cursor:pointer;font-weight:700;color:#2d5a3d;min-height:32px}
+details p{font-size:1.25rem;line-height:1.7;margin:6px 0}
+.q{margin:14px 0 4px;padding:12px 14px;border-radius:12px;background:#f1f6ee;border:1px solid #cfe0c9}
+.q strong{display:block;font-size:1.2rem;margin-bottom:8px}.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opts button{font:700 1.1rem Arial;padding:10px 16px;min-height:46px;border-radius:999px;border:2px solid #2d5a3d;background:#fff;cursor:pointer}
+.opts button[data-s=ok]{background:#2d5a3d;color:#fff}.opts button[data-s=no]{background:#fbe9e7;border-color:#b3412f}
+.fb{min-height:1.4em;margin:8px 0 0;font-weight:700}
+.end{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0}
+.num{width:40px;height:40px;border-radius:50%;border:2px solid #2d5a3d;background:#fff;font:700 1rem Arial;cursor:pointer}
+.num[aria-current=page]{background:#2d5a3d;color:#fff}
+@media(max-width:560px){.t{font-size:1.25rem}.opts button{flex:1 1 100%}}
+</style></head>
+<body>
+<header><img src="lulu-logo.png" alt="Let’s Make a Cake! logo"><b>Lulu’s Cake Adventure</b></header>
+<main id="main"></main>
+<script>
+const pages = [
+    {t:"Lulu’s Cake Adventure", s:"Today is a special day in Lulu’s kitchen. Lulu and her friends are going to make a cake!", ar:"اليوم يوم مميز في مطبخ لولو. لولو وصديقاتها سيصنعن كعكة!", alt:"Lulu and five girls in chef hats stand around a kitchen counter with cake ingredients"},
+    {t:"A Special Day", s:"“Hello, friends! Today we are going to make a cake!” says Lulu. “Hooray!” say the girls.", ar:"«مرحباً يا صديقاتي! اليوم سنصنع كعكة!» تقول لولو. «هيه!» تقول البنات.", alt:"Lulu holds an open recipe book and the girls wave", q:{ask:"What are they going to make?", ar:"ماذا سيصنعن؟", opts:["A cake","A chicken","A salad"], ok:0}},
+    {t:"What Do We Need?", s:"“What do we need?” asks Lulu. “We need flour, butter, sugar, milk and eggs!” say the girls.", ar:"«ماذا نحتاج؟» تسأل لولو. «نحتاج طحيناً وزبدة وسكراً وحليباً وبيضاً!» تقول البنات.", alt:"The girls point at flour, butter, sugar, milk and eggs on the counter"},
+    {t:"How Much? How Many?", s:"“How much flour?” asks Lulu. “Three cups of flour!” say the girls. “How many eggs?” “Six eggs!”", ar:"«كم من الطحين؟» تسأل لولو. «ثلاثة أكواب من الطحين!» «كم بيضة؟» «ست بيضات!»", alt:"Three cups of flour and six eggs on the counter while the girls count", q:{ask:"How many eggs do we need?", ar:"كم بيضة نحتاج؟", opts:["4 eggs","6 eggs","8 eggs"], ok:1}},
+    {t:"The Butter", s:"“Put the butter in the bowl,” says Lulu. Plop! The yellow butter goes into the bowl.", ar:"«ضعوا الزبدة في الوعاء» تقول لولو. بلوب! تدخل الزبدة الصفراء إلى الوعاء.", alt:"Lulu puts butter into a glass mixing bowl"},
+    {t:"The Sugar", s:"“Add the sugar,” says Lulu. A girl pours the sugar into the bowl. It looks so sweet!", ar:"«أضيفوا السكر» تقول لولو. تسكب إحدى البنات السكر في الوعاء. يبدو حلواً جداً!", alt:"A girl pours sugar into the mixing bowl", q:{ask:"What will we add next?", ar:"ماذا سنضيف بعد ذلك؟", opts:["Eggs","A shoe","A book"], ok:0}},
+    {t:"The Eggs", s:"“Add one egg,” says Lulu. Crack! One by one, the girls add six eggs.", ar:"«أضيفوا بيضة واحدة» تقول لولو. طَقّ! تضيف البنات ست بيضات واحدة تلو الأخرى.", alt:"A girl cracks an egg into the bowl"},
+    {t:"Milk and Flour", s:"“Now add the milk and the flour,” says Lulu. “One cup, two cups, three cups!” count the girls.", ar:"«الآن أضيفوا الحليب والطحين» تقول لولو. «كوب، كوبان، ثلاثة أكواب!» تعدّ البنات.", alt:"Lulu pours milk and a girl adds a cup of flour"},
+    {t:"Mix, Mix, Mix!", s:"“Now mix, mix, mix!” says Lulu. Everyone takes a turn with the spoon. The batter is smooth and yellow.", ar:"«الآن اخلطوا، اخلطوا، اخلطوا!» تقول لولو. تأخذ كل واحدة دورها بالملعقة. المزيج ناعم وأصفر.", alt:"Lulu mixes the batter with a wooden spoon and the girls laugh", q:{ask:"What do we do now?", ar:"ماذا نفعل الآن؟", opts:["Mix it all up","Go to bed","Eat the flour"], ok:0}},
+    {t:"Into the Oven", s:"“Now put it in the oven,” says Lulu. “Ask an adult to help us. The oven is hot!”", ar:"«الآن ضعوها في الفرن» تقول لولو. «اطلبوا مساعدة شخص بالغ. الفرن ساخن!»", alt:"An adult in oven gloves puts the cake tray into the oven while the girls stand back", q:{ask:"Who puts the cake in the hot oven?", ar:"من يضع الكعكة في الفرن الساخن؟", opts:["An adult","A girl by herself"], ok:0}},
+    {t:"Wait and Wait", s:"“Now wait and wait… Is it ready?” ask the girls. “Let’s look!” says Lulu.", ar:"«الآن ننتظر وننتظر... هل أصبحت جاهزة؟» تسأل البنات. «لنرَ!» تقول لولو.", alt:"The girls wait around the table and look at the glowing oven"},
+    {t:"What a Lovely Cake!", s:"“Yes, it is! What a lovely cake!” says Lulu. “Well done, little chefs!” The girls cheer.", ar:"«نعم، إنها جاهزة! يا لها من كعكة جميلة!» تقول لولو. «أحسنتنّ أيتها الطاهيات الصغيرات!» تهتف البنات.", alt:"Lulu holds a finished strawberry cake and the girls cheer", last:true}
+  ];
+
+const A=n=>"story/audio/p"+String(n).padStart(2,"0")+".mp3", P=n=>"story/p"+String(n).padStart(2,"0")+".jpg";
+const main=document.getElementById("main"), turnSnd=new Audio("lulu-book-paper.wav");
+let index=0, clip=null;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function stopAudio(){ if(clip){clip.pause();clip=null;} }
+function listen(n,note){
+  stopAudio(); note.textContent="";
+  const a=new Audio(A(n)); clip=a;
+  a.addEventListener("error",()=>{ note.textContent="Lulu’s recording for this page is not ready yet. Read the text above."; },{once:true});
+  a.play().catch(()=>{});
+}
+function render(move){
+  const p=pages[index], n=index+1, total=pages.length;
+  const old=move?main.querySelector(".leaf"):null;
+  const q=p.q?'<div class="q"><strong>'+esc(p.q.ask)+'</strong><details><summary>العربية</summary><p lang="ar" dir="rtl">'+esc(p.q.ar)+'</p></details><div class="opts">'+p.q.opts.map((o,i)=>'<button type="button" data-o="'+i+'">'+esc(o)+'</button>').join("")+'</div><p class="fb" role="status"></p></div>':"";
+  const end=p.last?'<div class="end"><button type="button" class="btn alt" data-go="0">Read again</button></div>':"";
+  const leaf='<div class="leaf"><img class="photo" src="'+P(n)+'" alt="'+esc(p.alt)+'"><p class="k">Page '+n+' of '+total+'</p><h1 tabindex="-1">'+esc(p.t)+'</h1><p class="t">'+esc(p.s)+'</p><p><button type="button" class="btn alt" data-listen>🔊 Listen</button></p><p class="note" role="status"></p><details><summary>العربية</summary><p lang="ar" dir="rtl">'+esc(p.ar)+'</p></details>'+q+end+(index<total-1?'<button type="button" class="fold" data-turn="1" aria-label="Next page"></button>':"")+'</div>';
+  const dots=pages.map((_,i)=>'<button type="button" class="num" data-go="'+i+'" aria-label="Page '+(i+1)+'"'+(i===index?' aria-current="page"':"")+'>'+(i+1)+'</button>').join("");
+  main.innerHTML='<div class="vol">'+leaf+'</div><nav aria-label="Pages">'+dots+'</nav><nav><button type="button" class="btn alt" data-turn="-1"'+(index?"":" disabled")+'>Previous Page</button><button type="button" class="btn" data-turn="1"'+(index<total-1?"":" disabled")+'>Next Page</button></nav>';
+  const vol=main.querySelector(".vol"), fresh=vol.querySelector(".leaf");
+  if(old){ vol.append(old); old.classList.add("old"); const mv=move>0?old:fresh; mv.classList.add(move>0?"fwd":"back"); setTimeout(()=>old.remove(),950); }
+  if(pages[index+1]) new Image().src=P(n+1);
+  fresh.querySelector("[data-listen]").onclick=()=>listen(n,fresh.querySelector(".note"));
+  main.querySelectorAll("[data-turn],[data-go]").forEach(b=>b.onclick=()=>{
+    const to=b.dataset.go!==undefined?Number(b.dataset.go):index+Number(b.dataset.turn);
+    if(to===index||to<0||to>=total)return;
+    const mv=to>index?1:-1; stopAudio(); index=to; render(mv);
+    try{turnSnd.currentTime=0;turnSnd.play().catch(()=>{});}catch(e){}
+    main.querySelector("h1").focus(); window.scrollTo(0,0);
+  });
+  fresh.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{
+    const ok=Number(b.dataset.o)===p.q.ok; b.dataset.s=ok?"ok":"no";
+    fresh.querySelector(".fb").textContent=ok?"Well done!":"Try again!";
+  });
+}
+addEventListener("keydown",e=>{ if(e.key==="ArrowRight"&&index<pages.length-1){index++;stopAudio();render(1);} if(e.key==="ArrowLeft"&&index>0){index--;stopAudio();render(-1);} });
+render(0);
+</script>
+</body></html>
