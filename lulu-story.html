@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lulu’s Cake Adventure</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3efe4;color:#27312a;font-family:Arial,Helvetica,sans-serif}
+header{display:flex;align-items:center;gap:12px;padding:8px 16px;background:#fff;border-bottom:1px solid #d9d2bd;flex-wrap:wrap}
+header img{height:46px;width:auto}header b{font-size:1.1rem}header .sp{flex:1}
+main{max-width:980px;margin:0 auto;padding:14px 14px 40px}
+.prog{display:flex;align-items:center;gap:10px;margin:0 0 12px;font:700 .9rem Arial;color:#2d5a3d}
+.bar{flex:1;height:12px;border-radius:99px;background:#e1dac6;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#4f8f5f,#e0b63a);border-radius:99px;transition:width .4s}
+.vol{position:relative;border:6px solid #2d5a3d;border-radius:6px 16px 16px 6px;background:#fffdf5;box-shadow:0 10px 30px #2d4a3a30;perspective:1600px;overflow:hidden}
+.leaf{position:relative;transform-origin:left center;backface-visibility:hidden;background:linear-gradient(90deg,#e6dcc8 0,#fffdf5 20px,#fffdf5 100%);padding:clamp(14px,3vw,30px);padding-right:clamp(26px,5vw,52px)}
+.leaf.old{position:absolute;inset:0;z-index:3}
+.fwd{animation:fwd .9s ease-in forwards}.back{animation:back .9s ease-out}
+@keyframes fwd{to{transform:rotateY(-100deg);opacity:.2}}
+@keyframes back{from{transform:rotateY(-100deg);opacity:.2}to{transform:none;opacity:1}}
+.fold{position:absolute;right:0;top:0;width:48px;height:48px;border:0;background:linear-gradient(225deg,#2d5a3d 50%,#d9cfb4 50%);cursor:pointer}
+.photo{display:block;width:min(100%,calc(58vh*1.7778));margin:0 auto;aspect-ratio:16/9;object-fit:cover;border-radius:12px;box-shadow:0 6px 18px #2d4a3a26;background:#efe6d2}
+.k{margin:14px 0 4px;font:700 .85rem Arial;letter-spacing:.08em;text-transform:uppercase;color:#2d5a3d}
+h1{margin:0 0 8px;font-size:clamp(1.5rem,3.6vw,2.6rem);color:#7a2e57;outline:0}
+.t{font:600 clamp(1.3rem,2.9vw,2rem)/1.45 Arial;margin:8px 0 12px}
+.btn{font:700 1rem Arial;min-height:44px;padding:10px 18px;border-radius:999px;border:2px solid #2d5a3d;background:#2d5a3d;color:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn.alt{background:#fff;color:#27312a}.btn:disabled{opacity:.45;cursor:default}
+.note{font-size:.95rem;color:#5b6b60;margin:4px 0;min-height:1.2em}
+details summary{cursor:pointer;font-weight:700;color:#2d5a3d;min-height:32px}
+details p{font-size:1.25rem;line-height:1.7;margin:6px 0}
+.q{margin:14px 0 4px;padding:12px 14px;border-radius:12px;background:#f1f6ee;border:1px solid #cfe0c9}
+.q strong{display:block;font-size:1.2rem;margin-bottom:8px}.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opts button,.tile,.step{font:700 1.1rem Arial;padding:10px 16px;min-height:46px;border-radius:999px;border:2px solid #2d5a3d;background:#fff;cursor:pointer;color:#27312a}
+.opts button[data-s=ok],.tile[data-s=ok],.step[data-s=ok]{background:#2d5a3d;color:#fff}
+.opts button[data-s=no],.tile[data-s=no],.step[data-s=no]{background:#fbe9e7;border-color:#b3412f;animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.fb{min-height:1.4em;margin:8px 0 0;font-weight:700}
+.counter{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.counter .n{font:700 1.6rem Arial;min-width:2ch;text-align:center}
+.counter .row{font-size:1.7rem;letter-spacing:2px;min-height:2.2rem}
+.round{width:52px;height:52px;border-radius:50%;border:2px solid #2d5a3d;background:#fff;font:700 1.6rem Arial;cursor:pointer}
+.slots{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;min-height:44px}.slots span{background:#e6f0e2;border-radius:10px;padding:6px 10px;font-weight:700}
+.end{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+nav{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:14px 0}
+.num{width:38px;height:38px;border-radius:50%;border:2px solid #2d5a3d;background:#fff;font:700 .95rem Arial;cursor:pointer}
+.num[aria-current=page]{background:#2d5a3d;color:#fff}
+.cover{position:relative;padding:0;background:#2d5a3d}
+.cover .photo{width:100%;border-radius:0;box-shadow:none;aspect-ratio:16/10;max-height:none}
+.cover .ov{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;padding:20px 16px 26px;background:linear-gradient(180deg,#0000 35%,#1c3a2a 100%)}
+.cover h1{color:#fff;font:700 clamp(2rem,7vw,4.4rem)/1.05 Georgia,serif;text-shadow:0 3px 14px #000a;margin:0}
+.cover .sub{color:#ffe9a6;font:700 clamp(1rem,2.4vw,1.4rem) Arial;margin:8px 0 14px;text-shadow:0 2px 8px #000a}
+.cover .btn{font-size:1.2rem;padding:12px 26px;background:#e0b63a;border-color:#e0b63a;color:#27312a}
+.conf{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:4}
+.conf i{position:absolute;top:-12px;width:10px;height:16px;animation:fall 3.2s linear infinite}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+@media(max-width:560px){.t{font-size:1.25rem}.opts button{flex:1 1 100%}.cover .photo{aspect-ratio:4/5;object-fit:cover}}
+@media(prefers-reduced-motion:reduce){.fwd,.back,.conf i{animation:none}}
+</style></head>
+<body>
+<header><img src="lulu-logo.png" alt="Let’s Make a Cake! logo"><b>Lulu’s Cake Adventure</b><span class="sp"></span><a class="btn alt" href="lulu.html?nointro#home">Back to Lulu’s Kitchen</a></header>
+<main id="main"></main>
+<script>
+const pages=[
+ {cover:true,t:"Lulu’s Cake Adventure",s:"A story for Grade 4 · Unit 11",ar:"مغامرة لولو مع الكعكة",alt:"Lulu and five girls in chef hats at the kitchen counter with cake ingredients"},
+ {t:"A Party Day",s:"It is party day! Lulu’s friends are coming to the kitchen. “I want to make a cake for my friends,” says Lulu.",ar:"إنه يوم الحفلة! صديقات لولو قادمات إلى المطبخ. «أريد أن أصنع كعكة لصديقاتي» تقول لولو.",alt:"Lulu holds an open recipe book and the girls wave",
+  q:[{ask:"What does Lulu want to make?",ar:"ماذا تريد لولو أن تصنع؟",opts:["A pizza","A cake","A salad"],ok:1}]},
+ {t:"Oh No!",s:"Lulu cannot find her recipe card. “Please help us!” says Lulu. “What do we need?”",ar:"لولو لا تجد بطاقة الوصفة. «ساعدونا من فضلكم!» تقول لولو. «ماذا نحتاج؟»",alt:"Lulu looks puzzled holding a blank recipe card while the girls think",
+  q:[{ask:"What should Lulu do first?",ar:"ماذا يجب أن تفعل لولو أولاً؟",opts:["Go to sleep","Bake the cake","Find the ingredients"],ok:2}]},
+ {t:"Find the Ingredients",s:"“We need flour, butter, sugar, milk and eggs,” says Lulu. Can you help the girls find them?",ar:"«نحتاج طحيناً وزبدة وسكراً وحليباً وبيضاً» تقول لولو. هل تساعد البنات في إيجادها؟",alt:"The girls point at flour, butter, sugar, milk and eggs on the counter",
+  multi:{ask:"Tap the five things we need for the cake.",ar:"اضغط على الأشياء الخمسة التي نحتاجها للكعكة.",items:["Chicken","Eggs","Dates","Flour","Cheese","Sugar","Milk","Butter"],ok:["Flour","Butter","Sugar","Milk","Eggs"]}},
+ {t:"How Much? How Many?",s:"“How much flour?” asks Lulu. “Three cups of flour!” say the girls. “How many eggs?” “Six eggs!”",ar:"«كم من الطحين؟» تسأل لولو. «ثلاثة أكواب من الطحين!» «كم بيضة؟» «ست بيضات!»",alt:"Three cups of flour and six eggs on the counter while the girls count",
+  q:[{ask:"How many cups of flour do we need?",ar:"كم كوباً من الطحين نحتاج؟",opts:["2 cups","3 cups","4 cups"],ok:1},{ask:"How many eggs do we need?",ar:"كم بيضة نحتاج؟",opts:["6 eggs","4 eggs","8 eggs"],ok:0}]},
+ {t:"The Butter",s:"“Put the butter in the bowl,” says Lulu. Plop! The yellow butter goes into the bowl.",ar:"«ضعوا الزبدة في الوعاء» تقول لولو. بلوب! تدخل الزبدة الصفراء إلى الوعاء.",alt:"Lulu puts butter into a glass mixing bowl",
+  q:[{ask:"What should Lulu do next?",ar:"ماذا يجب أن تفعل لولو بعد ذلك؟",opts:["Add the sugar","Put it in the oven","Wash the bowl"],ok:0}]},
+ {t:"The Sugar",s:"“Add the sugar,” says Lulu. A girl pours the sugar into the bowl. It looks so sweet!",ar:"«أضيفوا السكر» تقول لولو. تسكب إحدى البنات السكر في الوعاء. يبدو حلواً جداً!",alt:"A girl pours sugar into the mixing bowl",
+  q:[{ask:"What do they add after the sugar?",ar:"ماذا يضيفون بعد السكر؟",opts:["Shoes","Books","Eggs"],ok:2}]},
+ {t:"The Eggs",s:"“Add one egg,” says Lulu. Crack! The girls add the eggs, one at a time.",ar:"«أضيفوا بيضة واحدة» تقول لولو. طَقّ! تضيف البنات البيض واحدة تلو الأخرى.",alt:"A girl cracks an egg into the bowl",
+  counter:{ask:"Tap + to add the eggs, one at a time. We need six eggs.",ar:"اضغط + لإضافة البيض واحدة تلو الأخرى. نحتاج ست بيضات.",icon:"🥚",unit:"eggs",target:6}},
+ {t:"Milk and Flour",s:"“Now add the milk and the flour,” says Lulu. “Count the cups with me!”",ar:"«الآن أضيفوا الحليب والطحين» تقول لولو. «عدّوا الأكواب معي!»",alt:"Lulu pours milk and a girl adds a cup of flour",
+  counter:{ask:"Tap + to add the cups of flour. We need three cups.",ar:"اضغط + لإضافة أكواب الطحين. نحتاج ثلاثة أكواب.",icon:"🥣",unit:"cups of flour",target:3}},
+ {t:"Mix, Mix, Mix!",s:"“Now mix, mix, mix!” says Lulu. Everyone takes a turn with the spoon.",ar:"«الآن اخلطوا، اخلطوا، اخلطوا!» تقول لولو. تأخذ كل واحدة دورها بالملعقة.",alt:"Lulu mixes the batter with a wooden spoon and the girls laugh",
+  q:[{ask:"What do we do now?",ar:"ماذا نفعل الآن؟",opts:["Eat the flour","Go to bed","Mix it all up"],ok:2}]},
+ {t:"Put the Steps in Order",s:"The girls make five step cards. Can you help them put the steps in order?",ar:"صنعت البنات خمس بطاقات للخطوات. هل تساعدهن في ترتيب الخطوات؟",alt:"Lulu and the girls arrange five blank step cards on the counter",
+  order:{ask:"Tap the steps in the right order.",ar:"اضغط على الخطوات بالترتيب الصحيح.",steps:["Put the butter in the bowl.","Add the sugar.","Add the eggs, milk and flour.","Mix it all up.","Put it in the oven."]}},
+ {t:"Into the Oven",s:"“Now put it in the oven,” says Lulu. “An adult can help us. The oven is hot!”",ar:"«الآن ضعوها في الفرن» تقول لولو. «يستطيع شخص بالغ أن يساعدنا. الفرن ساخن!»",alt:"An adult in oven gloves puts the cake tray into the oven while the girls stand back",
+  q:[{ask:"Who puts the cake in the hot oven?",ar:"من يضع الكعكة في الفرن الساخن؟",opts:["A girl by herself","An adult"],ok:1}]},
+ {t:"Wait and Wait",s:"“Now wait and wait…” Is it ready? the girls ask. “Let’s look!” says Lulu.",ar:"«الآن ننتظر وننتظر...» هل أصبحت جاهزة؟ تسأل البنات. «لنرَ!» تقول لولو.",alt:"The girls wait around the table and look at the glowing oven",
+  q:[{ask:"What do the girls do?",ar:"ماذا تفعل البنات؟",opts:["They go to sleep","They wait and look","They throw the eggs"],ok:1}]},
+ {t:"What a Lovely Cake!",s:"“Yes, it is! What a lovely cake!” says Lulu. “Well done, little chefs! The party can begin!”",ar:"«نعم، إنها جاهزة! يا لها من كعكة جميلة!» تقول لولو. «أحسنتنّ أيتها الطاهيات الصغيرات! يمكن أن تبدأ الحفلة!»",alt:"Lulu holds a finished strawberry cake and the girls cheer",last:true}
+];
+const A=n=>"https://raw.githack.com/lmstamal22-alt/amal-alagha/2.-visual-layout-preview/story/audio/s"+String(n).padStart(2,"0")+".mp3", P=n=>"https://raw.githack.com/lmstamal22-alt/amal-alagha/2.-visual-layout-preview/story/s"+String(n).padStart(2,"0")+".jpg";
+const main=document.getElementById("main"), turnSnd=new Audio("lulu-book-paper.wav");
+let index=0, clip=null;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const stopAudio=()=>{ if(clip){clip.pause();clip=null;} };
+const GOOD=["Well done!","Great job!","Yes, that’s right!","Super!"], TRY=["Try again!","Not yet. Try again!","Look again and try!"];
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+function arabic(t){return '<details><summary>العربية</summary><p lang="ar" dir="rtl">'+esc(t)+'</p></details>';}
+function activities(p){
+  let h="";
+  (p.q||[]).forEach((q,qi)=>{h+='<div class="q" data-q="'+qi+'"><strong>'+esc(q.ask)+'</strong>'+arabic(q.ar)+'<div class="opts">'+q.opts.map((o,i)=>'<button type="button" data-o="'+i+'">'+esc(o)+'</button>').join("")+'</div><p class="fb" role="status"></p></div>';});
+  if(p.multi){const m=p.multi;h+='<div class="q" data-multi><strong>'+esc(m.ask)+'</strong>'+arabic(m.ar)+'<div class="opts">'+m.items.map(i=>'<button type="button" class="tile" data-i="'+esc(i)+'">'+esc(i)+'</button>').join("")+'</div><p class="fb" role="status"></p></div>';}
+  if(p.counter){const c=p.counter;h+='<div class="q" data-counter><strong>'+esc(c.ask)+'</strong>'+arabic(c.ar)+'<div class="counter"><button type="button" class="round" data-minus aria-label="Take one away">−</button><span class="n" aria-live="polite">0</span><button type="button" class="round" data-plus aria-label="Add one">+</button><span>'+esc(c.unit)+'</span></div><div class="row" aria-hidden="true"></div><p class="fb" role="status"></p></div>';}
+  if(p.order){const o=p.order,sh=o.steps.map((s,i)=>[s,i]).sort((a,b)=>((a[1]*7+3)%5)-((b[1]*7+3)%5));h+='<div class="q" data-order><strong>'+esc(o.ask)+'</strong>'+arabic(o.ar)+'<div class="slots" aria-label="Your order"></div><div class="opts">'+sh.map(([s,i])=>'<button type="button" class="step" data-k="'+i+'">'+esc(s)+'</button>').join("")+'</div><p class="fb" role="status"></p><button type="button" class="btn alt" data-reset style="margin-top:8px">Start again</button></div>';}
+  return h;
+}
+function wire(root,p){
+  root.querySelectorAll(".q[data-q]").forEach(box=>{const q=p.q[Number(box.dataset.q)],fb=box.querySelector(".fb");
+    box.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{const ok=Number(b.dataset.o)===q.ok;b.dataset.s=ok?"ok":"no";fb.textContent=ok?pick(GOOD):pick(TRY);if(ok)box.querySelectorAll("[data-o]").forEach(x=>x.disabled=true);});});
+  const mb=root.querySelector("[data-multi]");
+  if(mb){const need=new Set(p.multi.ok),got=new Set(),fb=mb.querySelector(".fb");
+    mb.querySelectorAll(".tile").forEach(t=>t.onclick=()=>{const v=t.dataset.i;if(need.has(v)){t.dataset.s="ok";got.add(v);fb.textContent=got.size===need.size?"Well done! You found all five!":"Yes! "+got.size+" of "+need.size+".";}else{t.dataset.s="no";fb.textContent="Not for this cake. Try again!";setTimeout(()=>{if(t.dataset.s==="no")delete t.dataset.s;},700);}});}
+  const cb=root.querySelector("[data-counter]");
+  if(cb){const c=p.counter;let n=0;const fb=cb.querySelector(".fb"),num=cb.querySelector(".n"),row=cb.querySelector(".row");
+    const upd=()=>{num.textContent=n;row.textContent=c.icon.repeat(n);fb.textContent=n===c.target?"Well done! "+n+" "+c.unit+"!":(n>c.target?"Too many. Take one away.":"");};
+    cb.querySelector("[data-plus]").onclick=()=>{if(n<12)n++;upd();};cb.querySelector("[data-minus]").onclick=()=>{if(n>0)n--;upd();};}
+  const ob=root.querySelector("[data-order]");
+  if(ob){const steps=p.order.steps,slots=ob.querySelector(".slots"),fb=ob.querySelector(".fb");let next=0;
+    const reset=()=>{next=0;slots.innerHTML="";fb.textContent="";ob.querySelectorAll(".step").forEach(b=>{b.disabled=false;delete b.dataset.s;});};
+    ob.querySelector("[data-reset]").onclick=reset;
+    ob.querySelectorAll(".step").forEach(b=>b.onclick=()=>{const k=Number(b.dataset.k);if(k===next){b.dataset.s="ok";b.disabled=true;slots.insertAdjacentHTML("beforeend","<span>"+(next+1)+". "+esc(steps[k])+"</span>");next++;fb.textContent=next===steps.length?"Great job! The steps are in order!":"Yes! What is next?";}else{b.dataset.s="no";fb.textContent="Not yet. Think about the recipe and try again!";setTimeout(()=>{if(b.dataset.s==="no")delete b.dataset.s;},700);}});}
+}
+function confetti(root){const c=document.createElement("div");c.className="conf";const cols=["#e0b63a","#c8452f","#4f8f5f","#d56fa0","#5a8fd6"];for(let i=0;i<40;i++){const e=document.createElement("i");e.style.left=Math.random()*100+"%";e.style.background=cols[i%5];e.style.animationDelay=(Math.random()*3)+"s";e.style.animationDuration=(2.4+Math.random()*2)+"s";c.append(e);}root.append(c);}
+function listen(n,note,s){
+  stopAudio(); const a=new Audio(A(n)); clip=a;
+  a.addEventListener("error",()=>{note.textContent="Lulu’s recording is not ready yet.";},{once:true});
+  a.play().catch(()=>{});
+}
+function render(move){
+  const p=pages[index], n=index+1, total=pages.length;
+  const old=move?main.querySelector(".leaf"):null;
+  let leaf;
+  if(p.cover){
+    leaf='<div class="leaf cover"><img class="photo" src="'+P(1)+'" alt="'+esc(p.alt)+'" fetchpriority="high"><div class="ov"><h1 tabindex="-1">'+esc(p.t)+'</h1><p class="sub">'+esc(p.s)+'</p><button type="button" class="btn" data-turn="1">Start Reading ▶</button><p class="lw" hidden><button type="button" class="btn alt" data-listen>🔊 Listen</button></p><p class="note" role="status"></p></div></div>';
+  } else {
+    const end=p.last?'<div class="end"><button type="button" class="btn alt" data-go="0">Read again</button><a class="btn" href="lulu.html?nointro#home">Back to Lulu’s Kitchen</a></div>':"";
+    leaf='<div class="leaf"><img class="photo" src="'+P(n)+'" alt="'+esc(p.alt)+'"><p class="k">Page '+n+' of '+total+'</p><h1 tabindex="-1">'+esc(p.t)+'</h1><p class="t">'+esc(p.s)+'</p><p class="lw" hidden><button type="button" class="btn alt" data-listen>🔊 Listen</button></p><p class="note" role="status"></p>'+arabic(p.ar)+activities(p)+end+(index<total-1?'<button type="button" class="fold" data-turn="1" aria-label="Next page"></button>':"")+'</div>';
+  }
+  const dots=pages.map((_,i)=>'<button type="button" class="num" data-go="'+i+'" aria-label="Page '+(i+1)+'"'+(i===index?' aria-current="page"':"")+'>'+(i+1)+'</button>').join("");
+  main.innerHTML='<div class="prog"><span>'+(p.cover?"Cover":"Page "+n+" of "+total)+'</span><div class="bar" role="progressbar" aria-valuemin="1" aria-valuemax="'+total+'" aria-valuenow="'+n+'"><i style="width:'+Math.round(n/total*100)+'%"></i></div></div><div class="vol">'+leaf+'</div><nav aria-label="Pages">'+dots+'</nav><nav><button type="button" class="btn alt" data-turn="-1"'+(index?"":" disabled")+'>Previous Page</button><button type="button" class="btn" data-turn="1"'+(index<total-1?"":" disabled")+'>Next Page</button></nav>';
+  const vol=main.querySelector(".vol"), fresh=vol.querySelector(".leaf");
+  if(old){vol.append(old);old.classList.add("old");const mv=move>0?old:fresh;mv.classList.add(move>0?"fwd":"back");setTimeout(()=>old.remove(),950);}
+  if(pages[index+1])new Image().src=P(n+1);
+  wire(fresh,p);
+  if(p.last)confetti(vol);
+  const lw=fresh.querySelector(".lw");
+  if(lw){fetch(A(n),{method:"HEAD"}).then(r=>{if(r.ok){lw.hidden=false;lw.querySelector("button").onclick=()=>listen(n,fresh.querySelector(".note"),p.s);}}).catch(()=>{});}
+  main.querySelectorAll("[data-turn],[data-go]").forEach(b=>b.onclick=()=>{
+    const to=b.dataset.go!==undefined?Number(b.dataset.go):index+Number(b.dataset.turn);
+    if(to===index||to<0||to>=total)return;
+    const mv=to>index?1:-1;stopAudio();index=to;render(mv);
+    try{turnSnd.currentTime=0;turnSnd.play().catch(()=>{});}catch(e){}
+    main.querySelector("h1").focus();window.scrollTo(0,0);
+  });
+}
+addEventListener("keydown",e=>{if(["INPUT","TEXTAREA"].includes(e.target.tagName))return;if(e.key==="ArrowRight"&&index<pages.length-1){stopAudio();index++;render(1);}if(e.key==="ArrowLeft"&&index>0){stopAudio();index--;render(-1);}});
+render(0);
+</script>
+</body></html>
