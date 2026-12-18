@@ -127,7 +127,7 @@ function render(move){
   const old=move?main.querySelector(".leaf"):null;
   let leaf;
   if(p.cover){
-    leaf='<div class="leaf cover"><img class="photo" src="'+P(1)+'" alt="'+esc(p.alt)+'" fetchpriority="high"><div class="ov"><h1 tabindex="-1">'+esc(p.t)+'</h1><p class="sub">'+esc(p.s)+'</p><button type="button" class="btn" data-turn="1">Start Reading ▶</button></div></div>';
+    leaf='<div class="leaf cover"><img class="photo" src="'+P(1)+'" alt="'+esc(p.alt)+'" fetchpriority="high"><div class="ov"><h1 tabindex="-1">'+esc(p.t)+'</h1><p class="sub">'+esc(p.s)+'</p><button type="button" class="btn" data-turn="1">Start Reading ▶</button><p class="lw" hidden><button type="button" class="btn alt" data-listen>🔊 Listen</button></p><p class="note" role="status"></p></div></div>';
   } else {
     const end=p.last?'<div class="end"><button type="button" class="btn alt" data-go="0">Read again</button><a class="btn" href="lulu.html?nointro#home">Back to Lulu’s Kitchen</a></div>':"";
     leaf='<div class="leaf"><img class="photo" src="'+P(n)+'" alt="'+esc(p.alt)+'"><p class="k">Page '+n+' of '+total+'</p><h1 tabindex="-1">'+esc(p.t)+'</h1><p class="t">'+esc(p.s)+'</p><p class="lw" hidden><button type="button" class="btn alt" data-listen>🔊 Listen</button></p><p class="note" role="status"></p>'+arabic(p.ar)+activities(p)+end+(index<total-1?'<button type="button" class="fold" data-turn="1" aria-label="Next page"></button>':"")+'</div>';
