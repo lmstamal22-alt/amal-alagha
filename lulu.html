@@ -509,131 +509,11 @@ main .vocab-practice h2{color:var(--heading-blue)}
 main .home-mission h2{color:var(--heading-gold)}
 main .map-card-link{color:var(--heading-blue)}
 </style>
-<style id="design-v4">
-/* ===== Design system v4 (visual layout preview) ===== */
-:root{--w:1120px;--gut:clamp(16px,4vw,32px);--r:18px;--shadow:0 6px 20px #2d4a3a14;--forest:#234b36;--forest2:#2f6347;--leaf:#e3f2e2;--line:#d9e6da;--paper:#fbfaf5}
-main:focus,main:focus-visible{outline:none}
-body{background:var(--paper);line-height:1.6;padding-bottom:env(safe-area-inset-bottom)}
-.top{padding:12px var(--gut)!important;position:sticky;top:0;z-index:20;border-bottom:1px solid var(--line);box-shadow:0 2px 10px #2d4a3a0d}
-.footer{padding:18px var(--gut);flex-wrap:wrap}
-.wrap,body:has(>.lesson-sidebar:not([hidden]))>main .wrap{width:min(var(--w),calc(100% - 2*var(--gut)))!important;margin-inline:auto}
-.sheet{padding:28px 0 52px!important;min-height:60vh}
-.sheet-header{margin-bottom:24px!important;padding-bottom:18px!important}
-.sheet-header h1{font-size:clamp(2rem,4.6vw,3.2rem)!important;line-height:1.1;margin:10px 0 .35em}
-.sheet-header>p:not(.kicker){font-size:1.1rem;max-width:62ch}
-.sheet-header .actions{gap:14px;font-size:.95rem}
-.panel,.map-card,.lesson-photo,.cake-game{border-radius:var(--r);box-shadow:var(--shadow)}
-.panel,.map-card,.lesson-photo{border:1px solid var(--line);background:#fff}
-.activity{padding:clamp(18px,3vw,32px)}
-.btn{min-height:46px}
-/* hero image: centred, uncropped, same width as content */
-.hero.lulu-image-hero{width:min(var(--w),calc(100% - 2*var(--gut)));margin:24px auto 0;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:#f3e9d9;box-shadow:var(--shadow)}
-.hero.lulu-image-hero>img,.hero.lulu-image-hero>img:is(*){display:block;width:100%;height:auto!important;max-height:none!important;object-fit:contain}
-.pattern{width:min(var(--w),calc(100% - 2*var(--gut)));margin:18px auto 0;border-radius:6px;height:6px}
-.home-guide{margin:22px auto}
-.home-mission,.welcome-note,.home-welcome-video{margin-top:22px}
-.welcome-note{padding:22px 28px;border:1px solid var(--line);border-radius:var(--r);background:#fff;box-shadow:var(--shadow)}
-.home-mission{border-top:0!important;border-inline-start:6px solid var(--forest);padding:clamp(20px,3vw,32px)}
-.home-mission ul{font-size:1.08rem}
-.home-mission .btn{margin:4px 8px 4px 0}
-/* Chef Lulu card (photo) */
-.welcome-chef,.guide{background:linear-gradient(135deg,#fff8ec,#eef6e8)!important;border:1px solid #d9c9ae!important;border-radius:22px!important;box-shadow:var(--shadow)!important}
-.welcome-chef{display:flex;align-items:center;gap:clamp(14px,3vw,28px);width:100%!important;max-width:none!important;padding:18px clamp(16px,3vw,30px)!important;margin-bottom:22px}
-.home-guide .welcome-chef{max-width:none;margin:0 0 0!important}
-.welcome-chef>div:not(.chef-stage){flex:1;min-width:0;display:grid;gap:8px;justify-items:start}
-.welcome-chef strong{font-size:1.25rem;color:var(--forest)}
-.welcome-chef .actions{margin:0!important}
-.welcome-chef p{margin:0!important;padding:11px 15px;background:#fff;border:1px solid #e6d9c2;border-radius:14px;font-weight:600;max-width:100%}
-.welcome-chef p.task-notice{padding:0;background:none;border:0;font-weight:400}
-.welcome-chef p.task-notice:empty{display:none}
-.welcome-chef .chef-photo-stage{width:150px!important;height:auto!important;flex:none}
-.welcome-chef .chef-stage .chef.chef-photo{max-width:100%;border-radius:18px;box-shadow:0 4px 12px #4c332522}
-.book-cover-coach .chef-photo-stage{width:100px!important}
-.guide{padding:0!important;overflow:hidden;text-align:center;display:block}
-.guide>.chef-photo-stage{width:100%;padding:18px 18px 4px;display:grid;place-items:center;background:linear-gradient(145deg,#ecf4de,#f6e4ea)}
-.guide>.chef-photo-stage .chef-photo{max-width:200px!important}
-.guide-copy{padding:16px 18px 22px;display:grid;gap:10px}
-.guide-copy h3{font-size:1.25rem;margin:0;color:var(--forest)}
-.guide-copy .actions{justify-content:center;margin:0}
-.guide-copy p{text-align:start;margin:0}
-.guide-copy>p:not(.task-notice){padding:11px 14px;background:#fff;border:1px solid #e6d9c2;border-radius:14px;font-weight:600}
-.guide-copy .task-notice:empty{display:none}
-/* Hear Lulu: prominent */
-#play-home,#play-map,#intro{background:var(--forest)!important;border:1px solid var(--forest)!important;color:#fff!important;font-weight:800;font-size:1rem;min-height:50px;padding:12px 26px;box-shadow:0 4px 0 #14301f,0 8px 16px #234b3633;transition:transform .12s,box-shadow .12s}
-#play-home::before,#play-map::before,#intro::before{content:"🔊 ";font-size:1.1em}
-#play-home:hover,#play-map:hover,#intro:hover{filter:none;background:var(--forest2)!important}
-#play-home:active,#play-map:active,#intro:active{transform:translateY(3px);box-shadow:0 1px 0 #14301f}
-#intro{width:100%}
-/* lesson grid */
-.lesson-grid{grid-template-columns:minmax(250px,300px) minmax(0,1fr);gap:clamp(18px,3vw,32px)}
-@media(min-width:861px){.guide{position:sticky;top:78px}}
-/* bottom navigation */
-.page-nav-bottom{margin-top:34px;padding-top:22px;border-top:1px solid var(--line)}
-.page-nav-bottom .lesson-navigation{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:0}
-.page-nav-bottom .lesson-navigation>*{min-height:52px;font-size:1rem;border-radius:12px;text-align:center}
-.page-nav-bottom .lesson-navigation .btn:not(.alt){background:var(--forest);color:#fff;border-color:var(--forest);box-shadow:0 3px 0 #14301f}
-.page-nav-bottom .lesson-navigation .btn:not(.alt)::after{content:" →"}
-.page-nav-bottom .lesson-navigation a[rel=prev]::before{content:"← "}
-.home-page-navigation{display:none}
-/* map */
-.map-grid{gap:clamp(14px,2.4vw,24px)}
-.map-card{padding:16px}
-.map-card:hover{transform:translateY(-2px);transition:transform .15s}
-.lesson-map-coach{margin:0 0 22px}
-/* media: keep natural proportions, no dead space */
-.gallery-grid>div:only-child,.home-gallery-grid>li:only-child{grid-column:1/-1;max-width:680px;width:100%}
-.gallery-grid video{width:100%!important;max-width:100%;height:auto!important;aspect-ratio:16/9;max-height:min(68vh,600px)!important;margin-inline:auto;object-fit:contain;background:#14221b}
-.gallery-grid img{max-height:none}
-.recipe-book{max-width:var(--w)}
-/* sidebar */
-.lesson-sidebar{background:#f1f7ef}
-.lesson-sidebar details{padding:0}
-.lesson-sidebar summary{font-size:.78rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#4d6d58;padding:6px 10px}
-.sidebar-lulu{margin:10px 6px 14px!important;padding:8px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
-.sidebar-lulu img{aspect-ratio:16/9;max-height:none!important;object-fit:cover;object-position:80% 35%;border-radius:10px}
-.sidebar-lulu figcaption{text-align:center}
-.lesson-sidebar nav{gap:3px}
-.lesson-sidebar nav a{padding:7px 12px!important;font-size:.95rem;font-weight:600;border-radius:10px;border-inline-start:0!important;color:#2f4a3a}
-.lesson-sidebar nav a:hover{background:#dfeeda}
-.lesson-sidebar nav a[aria-current=page]{background:var(--forest);color:#fff;font-weight:800;box-shadow:0 3px 8px #234b3633}
-.lesson-sidebar nav a[aria-current=page]::before{content:"▸ "}
-@media(min-width:901px){
-  body:has(>.lesson-sidebar:not([hidden])){grid-template-columns:minmax(0,1fr) 260px!important}
-  .lesson-sidebar{top:58px!important;max-height:calc(100vh - 58px);min-height:calc(100vh - 58px);padding:18px 12px!important}
-}
-@media(max-width:900px){.sidebar-lulu{max-width:220px}.lesson-sidebar{padding:8px var(--gut);border-bottom:1px solid var(--line)}}
-@media(max-width:860px){
-  .lesson-grid{grid-template-columns:1fr}
-  .guide{position:static;display:grid;grid-template-columns:210px 1fr;align-items:center;text-align:start}
-  .guide>.chef-photo-stage{height:100%;align-self:stretch}
-  .guide-copy .actions{justify-content:flex-start}
-}
-@media(max-width:700px){
-  .welcome-chef{flex-direction:column;text-align:center;padding:16px!important}
-  .welcome-chef>div:not(.chef-stage){justify-items:center;width:100%}
-  .welcome-chef .chef-photo-stage{width:160px!important}
-  .welcome-chef .actions{justify-content:center}
-  #play-home,#play-map{width:100%}
-  .welcome-chef p{text-align:start}
-}
-@media(max-width:560px){
-  .top{position:static;flex-direction:row;flex-wrap:wrap;align-items:center}
-  .guide{display:block;text-align:center}
-  .guide-copy .actions{justify-content:center}
-  .page-nav-bottom .lesson-navigation{gap:8px}
-  .page-nav-bottom .lesson-navigation>*{font-size:.85rem;padding-inline:8px}
-  .page-nav-bottom .lesson-navigation .btn:not(.alt)::after,.page-nav-bottom .lesson-navigation a[rel=prev]::before{content:none}
-  .welcome-note{padding:18px}
-  .hero.lulu-image-hero{border-radius:16px}
-}
-</style>
-<script id="video-ratio">document.addEventListener("loadedmetadata",e=>{const v=e.target;if(v.tagName==="VIDEO"&&v.videoWidth&&v.closest(".gallery-grid"))v.style.aspectRatio=v.videoWidth+" / "+v.videoHeight},true)</script>
-<style id="brand-logo-style">.brand-logo{display:block;height:56px;width:auto;aspect-ratio:1672/941;flex:none}@media(max-width:660px){.brand-logo{height:44px}}</style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to lesson</a>
   <header class="top">
-    <a href="#home" class="brand"><img class="brand-logo" src="lulu-logo.png" width="1672" height="941" alt="Let’s Make a Cake! logo"> <span>Let’s Make a Cake!</span></a>
+    <a href="#home" class="brand"><span class="mark" aria-hidden="true">✦</span> Let’s Make a Cake!</a>
     <nav aria-label="Main navigation">
       <a href="#map">Lesson map</a>
       <button id="mute" class="quiet" type="button" aria-pressed="false">🔊 Sound: On</button>
@@ -645,8 +525,8 @@ body{background:var(--paper);line-height:1.6;padding-bottom:env(safe-area-inset-
     <span>Created by Amal Mohammad Jamil Al-Agha · Supervised by Dr. Majdi Saeed Aql</span>
   </footer>
   <script id="lesson-photo-sources" type="application/json">{"home":"lulu-picture-398de0073a49.jpg","map":"lulu-picture-8a08114bcca7.jpg","ingredients":"./lulu-media-585edb02f61467.jpg","measure":"lulu-picture-da6ba23d62e7.jpg","mix":"lulu-picture-c14d7c01075e.jpg","palestine":"./lulu-media-86e852d804ae55.jpg","cupcakes":"lulu-picture-91291f33d684.jpg","challenge":"lulu-picture-e192ba5d0586.jpg","ingredient-flour":"lulu-picture-ef4e2ce31c54.jpg","ingredient-butter":"lulu-picture-081371752d8f.jpg","ingredient-sugar":"lulu-picture-37a9e84acf1d.jpg","ingredient-milk":"lulu-picture-438306175c2c.jpg","ingredient-eggs":"lulu-picture-10d598c9ba30.jpg","ingredient-cup":"lulu-picture-e4b70fbbc461.jpg","taste":"lulu-picture-368a63b595d9.jpg"}</script>
-  <script id="lesson-config" type="application/json">{"home":{"tasks":[],"title":"","intro":"Hi! I'm Lulu. Welcome to my kitchen. Let's make a cake!","model":"","videoPosition":"","videoQuestion":"","videoAnswer":"","gallery":[{"key":"gallery-76a1140a-1fb0-46a5-b66e-8cb143be65e1","type":"video","label":"gemini_generated_video_99f501ac.mp4","source":"./lulu-media-3546d8dece266d.mp4"},{"key":"gallery-79792cf3-28eb-4de3-8264-f111d71904fd","type":"file","label":"Lulu_Invitation.pdf","source":"./lulu-media-ace286f5a9a372.pdf"}]},"ingredients":{"tasks":[{"say":"Find the flour.","hint":"Look for the fine white powder in the bowl.","choices":["butter","flour","sugar"],"correct":[1]},{"say":"Find the milk.","hint":"Milk is the drink in the glass.","choices":["milk","flour","sugar"],"correct":[0]}],"title":"Meet the ingredients","intro":"Welcome to my kitchen! Tap a picture to hear its name. Then listen and find the right picture.","model":"We need flour, butter, sugar, milk and eggs. We use a cup to measure.","videoPosition":"before","videoQuestion":"","videoAnswer":"","gallery":[{"key":"gallery-6f36bea7-4ef3-46eb-b029-a012cb96fcbb","type":"video","label":"gemini_generated_video_d4060f2a.mp4","source":"https://lmstamal22-alt.github.io/amal-alagha/gemini_generated_video_d4060f2a.mp4"},{"key":"gallery-ingredients-cake-video","type":"video","label":"Meet the ingredients","source":"./lulu-media-7b5ff108be1823.mp4"},{"key":"gallery-b621c160-f37f-48c8-b7f6-d8e33557215b","type":"file","label":"Lulu-Ingredient-Matching.pdf","source":"./lulu-media-6b4ec7e05d0643.pdf"}]},"measure":{"tasks":[{"say":"One cake needs three cups of flour. How much flour do we need for two cakes?","hint":"Count three cups for the first cake and three more for the second.","choices":["Two cups","Three cups","Six cups"],"correct":[2]},{"say":"Which question asks about the number of eggs?","hint":"We count eggs one by one. Listen for how many.","choices":["How much flour?","How many eggs?","What is this?"],"correct":[1]},{"say":"How many eggs do we need? Count out six eggs.","hint":"Count the eggs one by one.","choices":["Egg 1","Egg 2","Egg 3","Egg 4","Egg 5","Egg 6","Egg 7"],"count":6}],"title":"Measure and count","intro":"We can measure flour in cups and count eggs one by one. Let's try!","model":"How much flour do we need? Three cups of flour. How many eggs do we need? Six eggs.","videoPosition":"before","videoQuestion":"","videoAnswer":"","gallery":[{"key":"gallery-cc7b213a-c07d-4ee0-889a-1035cb71db5f","type":"video","label":"eggs-six.mp4","source":"./lulu-media-c308868b2e559b.mp4"}]},"mix":{"tasks":[{"say":"Add two eggs.","hint":"Listen again. How many eggs?","choices":["🥚 Egg 1","🥚 Egg 2","🥚 Egg 3"],"count":2},{"say":"Add the milk.","hint":"Find the ingredient you can pour from a glass.","choices":["milk","butter","flour"],"correct":[0]},{"say":"Mix with a spoon.","hint":"Listen for spoon.","choices":["fork","cup","spoon"],"correct":[2]}],"title":"Mix the batter","intro":"Listen to my instruction, choose what goes in the bowl, then check your work.","model":"When I say add, put something into the bowl. When I say mix, stir the ingredients.","videoPosition":"before","videoQuestion":"","videoAnswer":"","gallery":[{"key":"gallery-f1641103-4bd8-4702-a8db-29a237c48c7c","type":"video","label":"gemini_generated_video_1f49c533.mp4","source":"./lulu-media-ea8267a66454c8.mp4"},{"key":"gallery-4c673e24-e330-4d89-893e-247a2608d7e2","type":"video","label":"gemini_generated_video_8a83d036.mp4","source":"./lulu-media-16987c3e3af1d5.mp4"}]},"challenge":{"tasks":[{"say":"Put the butter in the bowl.","hint":"Review the ingredients, then try again.","choices":["butter","chocolate","dates"],"correct":[0]},{"say":"Put the steps in order.","hint":"Think about what goes into the bowl first.","choices":["Put it in the oven.","Mix the ingredients.","Add the ingredients."],"correct":[2,1,0]},{"say":"Write the number you hear: We need three cups of flour.","hint":"Replay the sentence and listen for the number before cups.","correct":["3","three","٣"]}],"title":"Chef’s challenge","intro":"A new order just arrived! Make a practice cake with butter and three cups of flour. Listen, put the steps in order, and write a number.","model":"Read each instruction carefully. You can replay any question.","videoPosition":"before","videoQuestion":"","videoAnswer":"","gallery":[{"key":"gallery-0c30bb77-a507-4f03-afff-7b232689f575","type":"video","label":"Video Project 6.mp4","source":"./lulu-media-16f4b24d948822.mp4"},{"key":"gallery-lulu-baking","type":"video","label":"Bake the cake","source":"./lulu-media-e08a03573c5623.mp4"}]},"instance":"export-mxdbunbg","map":{},"taste":{"gallery":[{"key":"gallery-taste-cakes","type":"video","label":"Chocolate and vanilla cakes","source":"./lulu-media-65a35d0f7b8f3f.mp4"},{"key":"gallery-tasting-with-lulu","type":"video","label":"Cake tasting with Lulu","source":"./lulu-media-5818cf9cbe0a72.mp4"}]},"farewell":{"gallery":[{"key":"gallery-lulu-farewell","type":"video","label":"Thank you, fourth-grade chefs!","source":"./lulu-media-62e44b0cdb535c.mp4"}]},"palestine":{"gallery":[{"key":"gallery-palestine-video","type":"video","label":"A Taste of Palestine · Date-ring cookies","source":"./lulu-palestine.mp4"}]}}</script>
-  <script id="default-speech" type="application/json">{"lulu|Let’s make a cake, step by step!": "audio/book/cover-intro.mp3", "lulu|What ingredients can you see?": "audio/book/home-what-ingredients.mp3", "lulu|Add three cups of flour, then the butter, sugar, and milk.": "audio/book/mix-intro.mp3", "lulu|Add six eggs, one at a time. Mix the batter. Then ask an adult to put the tray in the hot oven.": "audio/book/challenge-intro.mp3", "lulu|Add one egg to the bowl.": "audio/book/egg-step-add-one.mp3", "lulu|Mix the batter with the electric mixer.": "audio/book/egg-step-mix.mp3", "lulu|Can you spot the chocolate cake?": "audio/book/taste-intro.mp3", "teacher|Chocolate cake on the left. Vanilla cake on the right.": "audio/book/taste-left-right.mp3", "lulu|Yum! I like chocolate cake too! Now say: I like chocolate cake.": "audio/book/taste-chocolate.mp3", "lulu|Yum! I like vanilla cake too! Now say: I like vanilla cake.": "audio/book/taste-vanilla.mp3", "lulu|We made a cake together!": "audio/book/farewell-intro.mp3"}</script>
+  <script id="lesson-config" type="application/json">{"home":{"tasks":[],"title":"","intro":"Hi! I'm Lulu. Welcome to my kitchen. Let's make a cake!","model":"","videoPosition":"","videoQuestion":"","videoAnswer":"","gallery":[{"key":"gallery-76a1140a-1fb0-46a5-b66e-8cb143be65e1","type":"video","label":"gemini_generated_video_99f501ac.mp4","source":"./lulu-media-3546d8dece266d.mp4"},{"key":"gallery-79792cf3-28eb-4de3-8264-f111d71904fd","type":"file","label":"Lulu_Invitation.pdf","source":"./lulu-media-ace286f5a9a372.pdf"}]},"ingredients":{"tasks":[{"say":"Find the flour.","hint":"Look for the fine white powder in the bowl.","choices":["butter","flour","sugar"],"correct":[1]},{"say":"Find the milk.","hint":"Milk is the drink in the glass.","choices":["milk","flour","sugar"],"correct":[0]}],"title":"Meet the ingredients","intro":"Welcome to my kitchen! Tap a picture to hear its name. Then listen and find the right picture.","model":"We need flour, butter, sugar, milk and eggs. We use a cup to measure.","videoPosition":"before","videoQuestion":"","videoAnswer":"","gallery":[{"key":"gallery-6f36bea7-4ef3-46eb-b029-a012cb96fcbb","type":"video","label":"gemini_generated_video_eb3378ed.mp4","source":"./lulu-media-b108ea09c33987.mp4"},{"key":"gallery-ingredients-cake-video","type":"video","label":"Meet the ingredients","source":"./lulu-media-7b5ff108be1823.mp4"},{"key":"gallery-b621c160-f37f-48c8-b7f6-d8e33557215b","type":"file","label":"Lulu-Ingredient-Matching.pdf","source":"./lulu-media-6b4ec7e05d0643.pdf"}]},"measure":{"tasks":[{"say":"One cake needs three cups of flour. How much flour do we need for two cakes?","hint":"Count three cups for the first cake and three more for the second.","choices":["Two cups","Three cups","Six cups"],"correct":[2]},{"say":"Which question asks about the number of eggs?","hint":"We count eggs one by one. Listen for how many.","choices":["How much flour?","How many eggs?","What is this?"],"correct":[1]},{"say":"How many eggs do we need? Count out six eggs.","hint":"Count the eggs one by one.","choices":["Egg 1","Egg 2","Egg 3","Egg 4","Egg 5","Egg 6","Egg 7"],"count":6}],"title":"Measure and count","intro":"We can measure flour in cups and count eggs one by one. Let's try!","model":"How much flour do we need? Three cups of flour. How many eggs do we need? Six eggs.","videoPosition":"before","videoQuestion":"","videoAnswer":"","gallery":[{"key":"gallery-cc7b213a-c07d-4ee0-889a-1035cb71db5f","type":"video","label":"eggs-six.mp4","source":"./lulu-media-c308868b2e559b.mp4"}]},"mix":{"tasks":[{"say":"Add two eggs.","hint":"Listen again. How many eggs?","choices":["🥚 Egg 1","🥚 Egg 2","🥚 Egg 3"],"count":2},{"say":"Add the milk.","hint":"Find the ingredient you can pour from a glass.","choices":["milk","butter","flour"],"correct":[0]},{"say":"Mix with a spoon.","hint":"Listen for spoon.","choices":["fork","cup","spoon"],"correct":[2]}],"title":"Mix the batter","intro":"Listen to my instruction, choose what goes in the bowl, then check your work.","model":"When I say add, put something into the bowl. When I say mix, stir the ingredients.","videoPosition":"before","videoQuestion":"","videoAnswer":"","gallery":[{"key":"gallery-f1641103-4bd8-4702-a8db-29a237c48c7c","type":"video","label":"gemini_generated_video_1f49c533.mp4","source":"./lulu-media-ea8267a66454c8.mp4"},{"key":"gallery-4c673e24-e330-4d89-893e-247a2608d7e2","type":"video","label":"gemini_generated_video_8a83d036.mp4","source":"./lulu-media-16987c3e3af1d5.mp4"}]},"challenge":{"tasks":[{"say":"Put the butter in the bowl.","hint":"Review the ingredients, then try again.","choices":["butter","chocolate","dates"],"correct":[0]},{"say":"Put the steps in order.","hint":"Think about what goes into the bowl first.","choices":["Put it in the oven.","Mix the ingredients.","Add the ingredients."],"correct":[2,1,0]},{"say":"Write the number you hear: We need three cups of flour.","hint":"Replay the sentence and listen for the number before cups.","correct":["3","three","٣"]}],"title":"Chef’s challenge","intro":"A new order just arrived! Make a practice cake with butter and three cups of flour. Listen, put the steps in order, and write a number.","model":"Read each instruction carefully. You can replay any question.","videoPosition":"before","videoQuestion":"","videoAnswer":"","gallery":[{"key":"gallery-0c30bb77-a507-4f03-afff-7b232689f575","type":"video","label":"Video Project 6.mp4","source":"./lulu-media-16f4b24d948822.mp4"},{"key":"gallery-lulu-baking","type":"video","label":"Bake the cake","source":"./lulu-media-e08a03573c5623.mp4"}]},"instance":"export-mxdbunbg","map":{},"taste":{"gallery":[{"key":"gallery-taste-cakes","type":"video","label":"Chocolate and vanilla cakes","source":"./lulu-media-65a35d0f7b8f3f.mp4"},{"key":"gallery-tasting-with-lulu","type":"video","label":"Cake tasting with Lulu","source":"./lulu-media-5818cf9cbe0a72.mp4"}]},"farewell":{"gallery":[{"key":"gallery-lulu-farewell","type":"video","label":"Thank you, fourth-grade chefs!","source":"./lulu-media-62e44b0cdb535c.mp4"}]},"palestine":{"gallery":[{"key":"gallery-palestine-video","type":"video","label":"A Taste of Palestine · Date-ring cookies","source":"./lulu-palestine.mp4"}]}}</script>
+  <script id="default-speech" type="application/json">{}</script>
   <script>const foods = {
   flour: ["Flour", "🌾"], sugar: ["Sugar", "🧊"], butter: ["Butter", "🧈"],
   milk: ["Milk", "🥛"], eggs: ["Eggs", "🥚"], cup: ["Measuring cup", "🫗"],
@@ -738,226 +618,6 @@ const voices = {
   teacher: "en-GB",
   lulu: "en-US"
 };
-</script>
-<style id="curtain-intro-style">
-html.ci-lock{overflow:hidden}
-#curtain-intro{position:fixed;inset:0;z-index:2000;display:grid;place-items:center;background:#1b2a1f;color:#fff;opacity:1;will-change:opacity;touch-action:manipulation}
-.ci-stage{position:relative;width:min(100vw,calc(100vh*16/9));width:min(100vw,calc(100dvh*16/9));aspect-ratio:16/9;overflow:hidden;background:#000}
-.ci-video{display:block;width:100%;height:100%;object-fit:contain;background:#000}
-@media (min-aspect-ratio:31/20) and (max-aspect-ratio:39/20){.ci-stage{width:100vw;height:100vh;height:100dvh;aspect-ratio:auto}.ci-video{object-fit:cover}}
-.ci-play{position:absolute;inset:auto 0 clamp(14px,6%,48px);margin-inline:auto;width:max-content;max-width:90%;min-height:54px;padding:12px 28px;border:0;border-radius:999px;background:#fffdf5;color:#234b36;font:800 clamp(1rem,2.4vw,1.35rem) "Trebuchet MS","Segoe UI",Arial,sans-serif;box-shadow:0 6px 0 #14301f,0 12px 30px #0008;cursor:pointer}
-.ci-play[hidden]{display:none}
-.ci-skip{position:absolute;z-index:2;inset-block-start:max(12px,env(safe-area-inset-top));inset-inline-end:max(12px,env(safe-area-inset-right));min-height:44px;padding:9px 18px;border:2px solid #fffdf5cc;border-radius:999px;background:#0c1f1499;color:#fff;font:700 .95rem "Trebuchet MS","Segoe UI",Arial,sans-serif;cursor:pointer}
-.ci-skip:focus-visible,.ci-play:focus-visible{outline:3px solid #f3cc7c;outline-offset:3px}
-</style>
-<script id="curtain-intro-js">
-(() => {
-  // Opening video. The real home page is already rendered behind it; while the doors open
-  // in the video, the video fades away so the page appears through the doorway.
-  const KEY = "lulu-doors-intro-seen-2";
-  const FADE_START = 15.65, FADE_END = 16.75; // seconds into the video (doors are opening)
-  let seen = false;
-  try { seen = sessionStorage.getItem(KEY) === "yes"; } catch {}
-  if (seen || /[?&]nointro\b/.test(location.search) || (location.hash && location.hash !== "#home")) return;
-  window.__luluIntroActive = true;
-  let siteMuted = false;
-  try { siteMuted = Object.keys(localStorage).some(k => k.endsWith("-mute") && localStorage.getItem(k) === "true"); } catch {}
-  const root = document.documentElement;
-  const el = document.createElement("div");
-  el.id = "curtain-intro";
-  el.setAttribute("role", "dialog");
-  el.setAttribute("aria-modal", "true");
-  el.setAttribute("aria-label", "Welcome to Lulu’s Kitchen");
-  el.innerHTML = `<div class="ci-stage">
-    <video class="ci-video" playsinline webkit-playsinline preload="auto" src="./lulu-intro-cut-11.mp4" aria-label="Lulu’s Kitchen opening video"></video>
-    <button type="button" class="ci-play" hidden>▶ Tap to play with sound</button>
-  </div>
-  <button type="button" class="ci-skip">Skip Intro »</button>`;
-  document.body.append(el);
-  root.classList.add("ci-lock");
-  const video = el.querySelector("video");
-  const play = el.querySelector(".ci-play");
-  const skip = el.querySelector(".ci-skip");
-  video.muted = siteMuted;
-  // A tap during the intro "unlocks" one audio element so Safari lets Lulu's greeting play afterwards.
-  const unlockAudio = () => {
-    if (window.__luluUnlockedAudio) return;
-    const a = new Audio("data:audio/wav;base64,UklGRmQGAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YUAGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA");
-    window.__luluUnlockedAudio = a;
-    a.play().then(() => a.pause()).catch(() => { if (window.__luluUnlockedAudio === a) window.__luluUnlockedAudio = null; });
-  };
-  document.addEventListener("pointerdown", unlockAudio, {capture:true, once:true});
-  const lockPage = () => [...document.body.children].forEach(n => { if (n !== el && n.tagName !== "SCRIPT") n.setAttribute("inert", ""); });
-  lockPage();
-  const observer = new MutationObserver(lockPage);
-  observer.observe(document.body, {childList:true});
-  let done = false, raf = 0;
-  function cleanup() {
-    if (done) return;
-    done = true;
-    cancelAnimationFrame(raf);
-    observer.disconnect();
-    video.pause();
-    el.remove();
-    [...document.body.children].forEach(n => n.removeAttribute("inert"));
-    root.classList.remove("ci-lock");
-    window.__luluIntroActive = false;
-    try { sessionStorage.setItem(KEY, "yes"); } catch {}
-    document.querySelector("#main")?.focus({preventScroll:true});
-    const afterIntro = window.__afterIntro; window.__afterIntro = null;
-    try { afterIntro?.(); } catch {}
-  }
-  function tick() {
-    if (done) return;
-    const t = video.currentTime;
-    const p = Math.min(1, Math.max(0, (t - FADE_START) / (FADE_END - FADE_START)));
-    el.style.opacity = String(1 - p * p * (3 - 2 * p));
-    if (video.ended || p >= 1 && t >= (video.duration || FADE_END) - 0.05) { cleanup(); return; }
-    raf = requestAnimationFrame(tick);
-  }
-  function skipNow() {
-    if (done) return;
-    video.pause();
-    const afterIntro = window.__afterIntro; window.__afterIntro = null;
-    try { afterIntro?.(); } catch {}
-    el.style.transition = "opacity .45s ease";
-    el.style.opacity = "0";
-    setTimeout(cleanup, 480);
-  }
-  const start = () => video.play().then(() => { play.hidden = true; cancelAnimationFrame(raf); raf = requestAnimationFrame(tick); })
-    .catch(() => { if (!done) { play.hidden = false; play.focus({preventScroll:true}); } });
-  video.addEventListener("ended", cleanup);
-  video.addEventListener("error", cleanup);
-  play.addEventListener("click", () => { unlockAudio(); video.muted = siteMuted; start(); });
-  skip.addEventListener("click", () => { unlockAudio(); skipNow(); });
-  document.addEventListener("keydown", e => { if (e.key === "Escape" && !done) skipNow(); });
-  start();
-})();
-</script>
-<style id="finale-style">
-#finale{position:fixed;inset:0;z-index:2100;display:grid;place-items:center;overflow:hidden;touch-action:manipulation}
-#finale .fin-bg{display:none;position:absolute;inset:0;background:#1b2a1f;opacity:0;transition:opacity 1.3s ease}
-@media (max-aspect-ratio:31/20),(min-aspect-ratio:39/20){#finale .fin-bg{display:block}}
-#finale.fin-closing .fin-bg,#finale.fin-playing .fin-bg{opacity:1}
-#finale .fin-stage{position:relative;width:min(100vw,calc(100vh*16/9));width:min(100vw,calc(100dvh*16/9));aspect-ratio:16/9}
-#finale video{display:block;width:100%;height:100%;object-fit:contain;background:#000}
-@media (min-aspect-ratio:31/20) and (max-aspect-ratio:39/20){#finale .fin-stage{width:100vw;height:100vh;height:100dvh;aspect-ratio:auto}#finale video{object-fit:cover}}
-#finale .fin-door{position:absolute;top:0;bottom:0;width:50%;background-size:100% 100%;background-repeat:no-repeat;transition:transform 1.45s cubic-bezier(.3,.7,.2,1);will-change:transform}
-#finale .fin-door.l{left:0;transform:translateX(-102%);background-image:url(./lulu-finale-door-left.jpg);box-shadow:8px 0 28px #0006}
-#finale .fin-door.r{right:0;transform:translateX(102%);background-image:url(./lulu-finale-door-right.jpg);box-shadow:-8px 0 28px #0006}
-#finale.fin-closing .fin-door{transform:none}
-#finale video{visibility:hidden}
-#finale.fin-playing video{visibility:visible}
-#finale .fin-end{position:absolute;inset:auto 0 0;display:grid;justify-items:center;gap:14px;padding:70px 16px max(24px,calc(env(safe-area-inset-bottom) + 14px));background:linear-gradient(transparent,#0b1a1099 55%,#0b1a10cc);opacity:0;pointer-events:none;transition:opacity .7s ease}
-#finale.fin-done .fin-end{opacity:1;pointer-events:auto}
-#finale .fin-end h2 span{display:block;margin-top:.35em;font-size:.55em;font-weight:700;color:#f3cc7c}
-#finale .fin-end h2{margin:0;color:#fffdf5;font:800 clamp(1.6rem,5vw,3rem)/1.1 "Trebuchet MS","Segoe UI",Arial,sans-serif;text-align:center;text-shadow:0 2px 14px #000a}
-#finale .fin-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
-#finale .fin-actions button,#finale .fin-tap{min-height:50px;padding:12px 28px;border-radius:999px;font:800 clamp(1rem,2.4vw,1.2rem) "Trebuchet MS","Segoe UI",Arial,sans-serif;cursor:pointer;border:2px solid #f3cc7c}
-#finale .fin-actions .primary,#finale .fin-tap{background:#f3cc7c;color:#2b2210;box-shadow:0 5px 0 #a9822f}
-#finale .fin-actions .secondary{background:#fffdf5e6;color:#234b36;box-shadow:0 5px 0 #14301f66}
-#finale button:focus-visible{outline:3px solid #fff;outline-offset:3px}
-#finale .fin-tap{position:absolute;z-index:3;inset:auto 0 12%;margin-inline:auto;width:max-content;max-width:90%}
-#finale .fin-tap[hidden]{display:none}
-.celebrate-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px}
-.celebrate-btn .door-ico{flex:none}
-.celebrate-row{margin:18px 0 6px;text-align:center}
-.celebrate-btn{min-height:58px;padding:14px 34px!important;font-size:clamp(1.15rem,3vw,1.5rem)!important;font-weight:800;color:#2b2210!important;border:2px solid #fff3c4!important;border-radius:999px!important;background:linear-gradient(135deg,#f6d77f,#e9b84b 55%,#f6d77f)!important;box-shadow:0 6px 0 #a9822f,0 10px 26px #e9b84b66;position:relative;overflow:hidden}
-.celebrate-btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,#fff9 50%,transparent 65%);transform:translateX(-120%);animation:celebrate-shine 3.2s ease-in-out infinite}
-@keyframes celebrate-shine{0%,55%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
-@media(prefers-reduced-motion:reduce){.celebrate-btn::after{animation:none}#finale .fin-door{transition:opacity .3s}#finale.fin-closing .fin-door{opacity:1}}
-</style>
-<script id="finale-js">
-(() => {
-  // Interactive closing: doors (the first frame of the finale video) slide shut over the page,
-  // then the finale video continues from exactly that frame. No sounds are added.
-  const SRC = "./lulu-finale.mp4";
-  let video = null, state = null;
-  const siteMuted = () => { try { return Object.keys(localStorage).some(k => k.endsWith("-mute") && localStorage.getItem(k) === "true"); } catch { return false; } };
-  function preload() {
-    if (!video) {
-      video = document.createElement("video");
-      video.playsInline = true; video.setAttribute("playsinline", ""); video.setAttribute("webkit-playsinline", "");
-      video.preload = "auto"; video.src = SRC; video.setAttribute("aria-label", "Lulu’s Kitchen closing video");
-      video.load();
-    }
-    ["./lulu-finale-door-left.jpg", "./lulu-finale-door-right.jpg"].forEach(src => { const i = new Image(); i.src = src; });
-  }
-  function start() {
-    if (state) return;
-    preload();
-    // Closing the adventure silences everything else first.
-    try { stopSound(); } catch {}
-    window.__afterIntro = null;
-    document.querySelectorAll("video, audio").forEach(m => { try { m.pause(); } catch {} });
-    const v = video; video = null; // a fresh preloaded element is made for the next run
-    const root = document.documentElement;
-    const el = document.createElement("div");
-    el.id = "finale"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", "Celebration");
-    el.innerHTML = `<div class="fin-bg"></div>
-      <div class="fin-stage"><div class="fin-slot"></div>
-        <div class="fin-door l"></div><div class="fin-door r"></div>
-        <button type="button" class="fin-tap" hidden>▶ Tap to play with sound</button>
-      </div>
-      <div class="fin-end"><h2>Well done, little chefs!<span>See you next time!</span></h2>
-        <div class="fin-actions"><button type="button" class="primary" data-act="home">Back to Home</button><button type="button" class="secondary" data-act="again">Start Again</button></div></div>`;
-    el.querySelector(".fin-slot").replaceWith(v);
-    document.body.append(el);
-    root.classList.add("ci-lock");
-    [...document.body.children].forEach(n => { if (n !== el && n.tagName !== "SCRIPT") n.setAttribute("inert", ""); });
-    state = {el, v};
-    v.muted = siteMuted();
-    // Unlock sound for iOS/Safari inside the tap, silently and without showing any frame change.
-    v.volume = 0;
-    const unlock = v.play();
-    if (unlock && unlock.then) unlock.then(() => { v.pause(); v.currentTime = 0; }).catch(() => {});
-    const tap = el.querySelector(".fin-tap");
-    let started = false;
-    const begin = () => {
-      if (started || !state) return; started = true;
-      v.pause(); v.currentTime = 0; v.volume = 1; v.muted = siteMuted();
-      const p = v.play();
-      const shown = () => { if (!state) return; el.classList.add("fin-playing"); requestAnimationFrame(() => requestAnimationFrame(() => el.querySelectorAll(".fin-door").forEach(d => d.remove()))); };
-      v.addEventListener("playing", shown, {once:true});
-      if (p && p.catch) p.catch(() => { started = false; tap.hidden = false; });
-    };
-    tap.addEventListener("click", () => { tap.hidden = true; begin(); });
-    // Doors slide shut over the real page.
-    requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add("fin-closing")));
-    const closeTimer = setTimeout(begin, 1500);
-    v.addEventListener("ended", () => el.classList.add("fin-done"));
-    v.addEventListener("error", () => finish(false));
-    el.addEventListener("click", e => {
-      const act = e.target.closest("[data-act]")?.dataset.act;
-      if (act === "home") finish(true);
-      if (act === "again") {
-        try { sessionStorage.removeItem("lulu-doors-intro-seen-1"); } catch {}
-        v.pause();
-        const url = new URL("lulu.html?restart#home", location.href).href;
-        location.replace(url);
-        if (location.href === url) location.reload();
-      }
-    });
-    document.addEventListener("keydown", state.key = e => { if (e.key === "Escape") finish(false); });
-    state.timer = closeTimer;
-  }
-  function finish(goHome) {
-    if (!state) return;
-    const {el, v, key, timer} = state; state = null;
-    clearTimeout(timer); document.removeEventListener("keydown", key);
-    if (goHome && location.hash !== "#home") location.hash = "#home";
-    el.style.transition = "opacity .6s ease"; el.style.opacity = "0";
-    setTimeout(() => {
-      v.pause(); el.remove();
-      [...document.body.children].forEach(n => n.removeAttribute("inert"));
-      document.documentElement.classList.remove("ci-lock");
-      document.querySelector("#main")?.focus({preventScroll:true});
-    }, 650);
-    preload();
-  }
-  document.addEventListener("click", e => { if (e.target.closest("[data-close-adventure]")) start(); });
-  window.luluFinale = {preload, start};
-})();
 </script>
   <script>const main = document.querySelector("#main");
 const configuration = document.querySelector("#lesson-config");
@@ -1089,6 +749,7 @@ function stopSound(exceptVideo) {
   if (celebrationVideo !== exceptVideo) celebrationVideo?.pause();
   voiceRun += 1;
   talking(false);
+  window.speechSynthesis?.cancel();
   playing?.pause();
   playing = undefined;
 }
@@ -1123,8 +784,7 @@ function speak(words, role = "lulu", source, message, {onBlocked,onPlaying} = {}
       speakWithBrowser(words,role,showSpeaking,finishSpeaking,message);
       return;
     }
-    let clip = window.__luluUnlockedAudio;
-    if (clip) { window.__luluUnlockedAudio = null; clip.src = candidates[index]; } else clip = new Audio(candidates[index]);
+    const clip = new Audio(candidates[index]);
     playing = clip;
     clip.addEventListener("playing",()=>{showSpeaking(); if (run === voiceRun) onPlaying?.();});
     for (const name of ["ended","pause","waiting"]) clip.addEventListener(name,finishSpeaking);
@@ -1150,12 +810,28 @@ function speak(words, role = "lulu", source, message, {onBlocked,onPlaying} = {}
   } else playNext(0);
 }
 
-// Lulu speaks only with her recorded voice. The browser's built-in synthetic voice is never used.
-// A line with no recording stays silent, shows the text, and is listed in window.__missingVoice.
 function speakWithBrowser(words,role,showSpeaking,finishSpeaking,message) {
-  (window.__missingVoice = window.__missingVoice || []).push(role + "|" + words);
-  finishSpeaking();
-  if (message) message.textContent = "Lulu's recording for this line is not ready yet. Read the text below.";
+  if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) {
+    if (message) message.textContent = "Audio is unavailable. Read the text below.";
+    return;
+  }
+  const line = new SpeechSynthesisUtterance(words);
+  const available = speechSynthesis.getVoices();
+  line.lang = voices[role];
+  const preferredVoice = role === "teacher" ? /david|mark|guy|ryan|daniel/i : /zira|aria|jenny|samantha/i;
+  line.voice = available.find(voice => voice.lang.startsWith("en") && preferredVoice.test(voice.name))
+    || available.find(voice => voice.lang === line.lang) || available.find(voice => voice.lang.startsWith("en")) || null;
+  line.rate = role === "teacher" ? .84 : .92;
+  line.pitch = role === "teacher" ? .88 : 1.2;
+  line.onstart = showSpeaking;
+  line.onend = finishSpeaking;
+  line.onerror = event => {
+    finishSpeaking();
+    if (message && event.error !== "interrupted" && event.error !== "canceled") {
+      message.textContent = "Audio is unavailable. Read the text below.";
+    }
+  };
+  speechSynthesis.speak(line);
 }
 
 const muteButton = document.querySelector("#mute");
@@ -1235,7 +911,7 @@ function lessonPhotoSource(id) {
 }
 
 function lessonPhoto(id, caption = lessonPhotoCaptions[id]) {
-  const source = id === "home" ? "lulu-home-class-hero.png" : id === "dates" ? images.dates :
+  const source = id === "dates" ? images.dates :
     id.startsWith("ingredient-") ? lessonPhotoSources[id] || `assets/${id}.jpg` : lessonPhotoSource(id);
   const name = id.startsWith("ingredient-") ? foods[id.slice(11)]?.[0] : "";
   const picture = `<img src="${escapeText(source)}" alt="${escapeText(caption)}" loading="lazy" decoding="async">`;
@@ -1257,6 +933,7 @@ function renderHome() {
       <img src="lulu-picture-e38f013d349b.jpg" alt="Lulu makes a cake in her kitchen" fetchpriority="high">
     </section>
     <div class="pattern" aria-hidden="true"></div>
+    <div class="wrap home-page-navigation">${lessonNavigation(null,"map")}</div>
     <div class="wrap home-guide">
       <div class="welcome-chef">${chef()}<div><strong>Chef Lulu</strong><div class="actions">
         <button id="play-home" class="btn alt">Hear Lulu</button>
@@ -1275,15 +952,13 @@ function renderHome() {
       <h2>What Will I Learn?</h2>
       <ul>
         <li>I can name the five cake ingredients and identify the measuring cup.</li>
-        <li>I can identify the correct quantities of cake ingredients.</li>
         <li>I can say the cake words and compare my pronunciation with Lulu’s.</li>
         <li>I can put the seven recipe steps in order and follow them in the cake game.</li>
       </ul>
       <a class="btn" href="#ingredients">Let’s Start Our Adventure!</a>
       <a class="btn alt" href="#recipe-book">Open the Recipe Book</a>
       <a class="btn alt" href="#vocabulary">Vocabulary</a>
-    </section>
-    <div class="wrap page-nav-bottom">${lessonNavigation(null,"map")}</div>`;
+    </section>`;
   const playHome = main.querySelector("#play-home");
   const note = main.querySelector("#home-audio");
   const greet = preferences => {
@@ -1294,22 +969,19 @@ function renderHome() {
     if (!muted) homeGreetingPlayed = true;
     greet();
   };
-  const autoGreet = () => greet({
-    onPlaying() { homeGreetingPlayed = true; },
-    onBlocked() {
-      if (!playHome.isConnected) return;
-      note.textContent = "Tap the page to hear Lulu.";
-      document.addEventListener("click",event=>{
-        if (!playHome.isConnected || muted || homeGreetingPlayed || event.target.closest("a, button, video, input, select, textarea")) return;
-        homeGreetingPlayed = true;
-        greet();
-      },{once:true});
-    }
-  });
   if (!muted && !homeGreetingPlayed) {
-    // While the opening video plays, Lulu waits; her greeting starts right after the intro ends or is skipped.
-    if (window.__luluIntroActive) window.__afterIntro = () => { if (playHome.isConnected && !muted && !homeGreetingPlayed) autoGreet(); };
-    else autoGreet();
+    greet({
+      onPlaying() { homeGreetingPlayed = true; },
+      onBlocked() {
+        if (!playHome.isConnected) return;
+        note.textContent = "Tap the page to hear Lulu.";
+        document.addEventListener("click",event=>{
+          if (!playHome.isConnected || muted || homeGreetingPlayed || event.target.closest("a, button, video, input, select, textarea")) return;
+          homeGreetingPlayed = true;
+          greet();
+        },{once:true});
+      }
+    });
   }
 }
 
@@ -1333,6 +1005,7 @@ let disposeVocabularyPractice;
 function renderVocabulary() {
   main.innerHTML = `<section class="wrap sheet">
     <header class="sheet-header">
+      ${lessonNavigation("ingredients","measure")}
       <h1>Vocabulary</h1>
       <p>Tap a word to watch a short video.</p>
     </header>
@@ -1359,7 +1032,6 @@ function renderVocabulary() {
       <video playsinline preload="none"></video>
       <button type="button" class="btn" data-vocab-sound autofocus>🔊 Replay with sound</button>
     </dialog>
-    <div class="page-nav-bottom">${lessonNavigation("ingredients","measure")}</div>
   </section>`;
 
   const selectPracticeWord = setupVocabularyPractice(main.querySelector(".vocab-practice"));
@@ -1525,15 +1197,15 @@ function setupVocabularyPractice(panel) {
 function renderMap() {
   const intro = activeStation(kitchenMap).intro;
   main.innerHTML = `<section class="wrap sheet"><header class="sheet-header">
-    <h1>Your recipe book</h1>
+    ${lessonNavigation("home", stations[0].id)}
+    <h1 style="font-size:clamp(2.6rem,6vw,4.5rem)">Your recipe book</h1>
     <p>Choose a station or continue where you left off.</p></header>
-    <video controls playsinline preload="none" aria-label="Recipe book video" style="display:block;width:100%;max-width:800px;margin:16px auto;border-radius:12px" src="./gemini_generated_video_721e603d.mp4"></video>
     <div class="welcome-chef lesson-map-coach">${chef()}<div><strong>Chef Lulu</strong><p>${escapeText(intro)}</p><button class="btn alt" id="play-map">Hear Lulu</button><p class="task-notice" id="map-audio" role="status"></p></div></div>
     <div class="progress"><label for="progress">Stations mastered: ${mastered.size} of 6</label><progress id="progress" value="${mastered.size}" max="6"></progress></div>
     <div class="map-grid">${[...stations,cakeTasting,bookFarewell].map(raw => {
       const item = activeStation(raw);
       return `<div class="map-card"><img class="map-card-image" src="${escapeText(lessonPhotoSource(item.id))}" alt="" loading="lazy" decoding="async"><h3><a href="#${item.id}" class="map-card-link">${escapeText(item.title)}</a></h3><p>${escapeText(item.goal || item.intro)}${completed.has(item.id) ? " · Completed" : ""}</p></div>`;
-    }).join("")}<div class="map-card"><h3><a href="#sing" class="map-card-link">Let’s Sing!</a></h3><p>Sing along with Lulu!</p></div><div class="map-card"><h3><a href="#story" class="map-card-link">Story Time!</a></h3><p>Read and listen to Lulu’s story.</p></div></div>${gallerySection("map")}<div class="page-nav-bottom">${lessonNavigation("home", stations[0].id)}</div></section>`;
+    }).join("")}</div>${gallerySection("map")}</section>`;
   main.querySelector("#play-map").onclick = () => speak(intro, "lulu", mediaSource("map","audio"), main.querySelector("#map-audio"));
 }
 
@@ -1721,12 +1393,13 @@ function renderStation(raw) {
   const videoPanel = video ? `<div class="panel" style="margin-top:16px"><h3>Watch the recipe</h3>${video}${edits.videoQuestion ? `<form class="media-question"><label>${escapeText(edits.videoQuestion)}<input name="answer" required></label><button class="btn alt">Check answer</button><p role="status"></p></form>` : ""}</div>` : "";
   main.innerHTML = `<section class="wrap sheet">
     <header class="sheet-header">
+    ${lessonNavigation(stations[index-1]?.id || "map", stations[index+1]?.id || "taste")}
     <div class="actions"><a href="#map">Lesson map</a></div><p class="kicker" style="margin-top:14px">${station.period} · ${index+1} of 6</p>
-    <h1>${escapeText(station.title)}</h1><p>${escapeText(station.goal)}${listenButton(station.goal,"teacher")}</p></header>
+    <h1 style="font-size:clamp(2.6rem,6vw,4.5rem)">${escapeText(station.title)}</h1><p>${escapeText(station.goal)}${listenButton(station.goal,"teacher")}</p></header>
     <div class="lesson-grid">
       <aside class="panel guide">
         ${chef()}
-        <div class="guide-copy"><h3>Chef Lulu</h3><div class="actions"><button class="btn alt" id="intro">Hear Lulu</button></div>
+        <div class="guide-copy"><h3>Chef Lulu</h3><div class="actions"><button class="btn alt" id="intro">Listen to Lulu</button></div>
           <p>${escapeText(station.intro)}</p>
           <p class="task-notice" id="audio-note" role="status"></p></div>
       </aside>
@@ -1749,7 +1422,6 @@ function renderStation(raw) {
         ${gallerySection(station.id,"",["video","file"])}
         ${station.id === "measure" ? '<details class="panel"><summary>Ask a partner about the recipe</summary><p>Write two questions using <strong>How much</strong> and <strong>How many</strong>. Use the words <em>flour</em> and <em>eggs</em>. Ask a partner. Then switch roles and answer in English.</p><label>Your two questions<textarea rows="3" placeholder="How …?"></textarea></label><p>Check with your teacher: Did you use <strong>much</strong> for flour and <strong>many</strong> for eggs?</p></details>' : ""}
         ${station.id === "ingredients" ? '<div class="recipe-book-entry"><a class="btn" href="#recipe-book"><span aria-hidden="true">📖</span> Open the Recipe Book</a></div>' : ""}
-        <div class="page-nav-bottom">${lessonNavigation(stations[index-1]?.id || "map", stations[index+1]?.id || "taste")}</div>
       </div>
     </div></section>`;
   const note = main.querySelector("#audio-note");
@@ -1770,7 +1442,6 @@ function renderStation(raw) {
 }
 
 function renderActivity(station, stationIndex, listen) {
-  if (station.id === "challenge") window.luluFinale?.preload();
   const target = main.querySelector("#task");
   let position = 0;
   let retryCount = 0;
@@ -1793,10 +1464,8 @@ function renderActivity(station, stationIndex, listen) {
         <p>Mastery goal: at least ${minimum} of ${station.tasks.length} on the first try.</p>
         ${station.id === "challenge" ? '<p><a href="#recipe-book">Review the recipe book</a> · <a href="lulu-cake-game.html?v=game-farewell-1">Practise in the cake game</a></p>' : ''}
         ${reviewed.length ? `<p>Try these instructions again:</p><ul>${reviewed.map(text => `<li>${escapeText(text)}</li>`).join("")}</ul>` : ""}
-        ${station.id === "challenge" ? '<p class="celebrate-row"><button class="btn celebrate-btn" id="celebrate" type="button"><svg class="door-ico" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M5 21V4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17h2v1.5H3V21zm2-1.5h10V4.5H7zm7.6-8.4a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2z" fill="currentColor"/></svg><span>Close the Adventure</span></button></p>' : ""}
         <div class="actions">${next ? `<a class="btn" href="#${next.id}">Next: ${escapeText(activeStation(next).title)}</a><a class="btn alt" href="#map">Lesson map</a>` : '<a class="btn" href="#map">Back to the recipe book</a>'}
         <button class="btn alt" id="restart">Try again</button></div>`;
-      target.querySelector("#celebrate")?.addEventListener("click", () => window.luluFinale?.start());
       target.querySelector("#restart").onclick = () => {
         position = 0;
         retryCount = 0;
@@ -2244,7 +1913,6 @@ const arabicSentences = new Map(Object.entries({
   "What fruit can you see on the cake?": "ما الفاكهة التي تراها على الكعكة؟",
   "What Will I Learn?": "ماذا سأتعلم؟",
   "I can name the five cake ingredients and identify the measuring cup.": "أستطيع تسمية مكونات الكعكة الخمسة والتعرف إلى كوب القياس.",
-  "I can identify the correct quantities of cake ingredients.": "أستطيع تحديد المقادير الصحيحة لمكونات الكعكة.",
   "I can say the cake words and compare my pronunciation with Lulu's.": "أستطيع نطق كلمات الوصفة ومقارنة نطقي بنطق لولو.",
   "I can put the seven recipe steps in order and follow them in the cake game.": "أستطيع ترتيب خطوات الوصفة السبع وتنفيذها في لعبة الكعكة.",
   "Discover the ingredients": "اكتشف المكوّنات",
@@ -2528,7 +2196,7 @@ function updateLessonSidebar(currentPage) {
     {id:"home",title:"Home"}, {id:"map",title:"Lesson map"},
     ...stations.flatMap(({id,title}) => [
       {id,title}, ...(id === "ingredients" ? [{id:"vocabulary",title:"Vocabulary"}, {id:"recipe-book",title:"Recipe book"}] : [])
-    ]), {id:"taste",title:cakeTasting.title}, {id:"sing",title:"Let’s Sing!"}, {id:"story",title:"Story Time!"}, {id:"farewell",title:bookFarewell.title}
+    ]), {id:"taste",title:cakeTasting.title}, {id:"farewell",title:bookFarewell.title}
   ];
   sidebarDetails.querySelector("nav").innerHTML = pages.map(({id,title}) =>
     `<div class="lesson-page-link"><a href="#${id}"${id === currentPage ? ' aria-current="page"' : ""}>${id === "recipe-book" ? '<span aria-hidden="true">📖</span> ' : ""}${escapeText(title)}</a></div>`
@@ -2796,7 +2464,7 @@ function renderRecipeBook(move = 0) {
       (eggPage ? '' : resources) +
       (page.id === "taste" ? '<fieldset class="panel"><legend>Which cake would you like to try?</legend><details><summary>العربية</summary><p lang="ar" dir="rtl">أي كيكة بتحبوا تذوقوا؟</p></details><label><input type="radio" name="cake-preference" value="chocolate"> Chocolate</label> <label><input type="radio" name="cake-preference" value="vanilla"> Vanilla</label></fieldset>' : '') +
       (page.id === "measure" ? flourChallengeMarkup() : "") +
-      (page.id === "farewell" ? (window.luluFinale?.preload(), '<p class="celebrate-row"><button class="btn celebrate-btn" data-close-adventure type="button"><svg class="door-ico" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M5 21V4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17h2v1.5H3V21zm2-1.5h10V4.5H7zm7.6-8.4a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2z" fill="currentColor"/></svg><span>Close the Adventure</span></button></p>') + '<p><a href="lulu-cake-game.html?v=game-farewell-1" class="btn recipe-game-btn">Play Lulu’s Little Bakery</a></p><p><a class="btn alt" href="#home">Back to Home</a></p>' : '') + '</div>';
+      (page.id === "farewell" ? '<p><a href="lulu-cake-game.html?v=game-farewell-1" class="btn recipe-game-btn">Play Lulu’s Little Bakery</a></p><p><a class="btn alt" href="#home">Back to Home</a></p>' : '') + '</div>';
   }
   const corner = next ? '<button type="button" class="book-fold" data-book-turn="1" aria-label="Turn to the next page" title="Next Page"></button>' :
     '<span class="book-fold book-fold-end" aria-hidden="true"></span>';
@@ -2839,10 +2507,6 @@ function renderRecipeBook(move = 0) {
   });
 }
 
-function renderStory() { main.innerHTML = `<section class="wrap sheet"><header class="sheet-header"><h1>Story Time!</h1><p>Read and listen to Lulu’s Cake Adventure.</p></header><div style="text-align:center;margin:24px"><a class="btn" href="./lulu-story.html">Open the Story 📖</a></div><div class="page-nav-bottom"><a class="btn alt" href="#sing">Previous Activity</a> <a class="btn" href="#farewell">Next Page</a></div></section>`; }
-function renderSing() {
-  main.innerHTML = `<section class="wrap sheet"><header class="sheet-header"><h1>Let’s Sing!</h1><p>Sing along with Lulu! Clap your hands and count with us.</p></header><div class="welcome-chef">${chef()}<div><strong>Chef Lulu</strong><p>Let’s bake a cake and sing together!</p></div></div><video controls playsinline preload="metadata" aria-label="Let's Bake with Lulu song" style="display:block;width:100%;max-width:900px;margin:20px auto;border-radius:14px" src="./Lulu-exact-opening.mp4"></video><div class="page-nav-bottom"><a class="btn alt" href="#taste">Previous Activity</a> <a class="btn" href="#story">Next Page</a></div></section>`;
-}
 function navigate() {
   disposeVocabularyPractice?.();
   disposeVocabularyPractice = undefined;
@@ -2863,13 +2527,11 @@ function navigate() {
   }
   else if (page === "taste" || page === "farewell") { recipeBookIndex = recipeBookPages.findIndex(item => item.id === page); renderRecipeBook(); }
   else if (page === "recipe-book") renderRecipeBook();
-  else if (page === "sing") renderSing();
-  else if (page === "story") renderStory();
   else if (page === "vocabulary") renderVocabulary();
   else if (page === "main") return;
   else renderHome();
   lessonSidebar.hidden = false;
-  if (!lessonSidebar.hidden) updateLessonSidebar(station?.id || (["map","recipe-book","vocabulary","taste","sing","farewell"].includes(page) ? page : "home"));
+  if (!lessonSidebar.hidden) updateLessonSidebar(station?.id || (["map","recipe-book","vocabulary","taste","farewell"].includes(page) ? page : "home"));
   window.scrollTo(0,0);
   main.focus({preventScroll:true});
 }
