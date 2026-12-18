@@ -1837,6 +1837,7 @@ function renderStation(raw) {
   };
   renderActivity(station, index, listen);
   mountMatching(listen);
+  mountStationJourney();
 }
 
 function renderActivity(station, stationIndex, listen) {
@@ -1861,6 +1862,7 @@ function renderActivity(station, stationIndex, listen) {
     if (position === station.tasks.length) {
       chefMood("celebrate");
       completed.add(station.id);
+      target.dispatchEvent(new CustomEvent("lulu-practice-done",{bubbles:true}));
       const minimum = Math.ceil(station.tasks.length * 0.8);
       if (firstTry >= minimum) mastered.add(station.id);
       try { write(masteryKey, [...mastered]); } catch {}
@@ -2208,6 +2210,7 @@ function mountMatching(listen) {
     feedback.textContent = finished ? "Well done! You matched all the words." : `Yes! This is ${name.toLowerCase()}.`;
     reset.hidden = !finished;
     update();
+    if (finished) panel.dispatchEvent(new CustomEvent("lulu-match-done",{bubbles:true}));
     (finished ? reset : wordBox.querySelector("[data-match-word]:enabled"))?.focus({preventScroll:true});
   }
   wordBox.addEventListener("click",event => {
@@ -2246,6 +2249,57 @@ function mountMatching(listen) {
   start();
 }
 
+// Sequential station journey; keep original media and activity nodes intact.
+function mountStationJourney() {
+  const activity = main.querySelector(".activity");
+  if (!activity) return;
+  const column = activity.parentElement;
+  const steps = [...column.children].filter(el => !el.classList.contains("journey-step"));
+  if (!steps.length) return;
+  column.querySelectorAll(":scope > .journey-step").forEach(el => el.hidden = true);
+  const style = document.createElement("style");
+  style.textContent = ".lesson-grid [data-journey-locked][hidden],.lesson-grid .journey-step[hidden]{display:none!important}.journey-next{margin:14px 0 24px}.journey-next[hidden]{display:none!important}";
+  column.prepend(style);
+  let observer;
+  function unlock(i) {
+    const el = steps[i];
+    if (!el || !column.isConnected) return;
+    el.hidden = false;
+    el.removeAttribute("data-journey-locked");
+    el.classList.remove("reveal");
+    el.classList.add("is-visible","step-in");
+    if (el._journeyButton) el._journeyButton.hidden = false;
+    el.querySelectorAll("video").forEach(v => observer?.observe(v));
+  }
+  if ("IntersectionObserver" in window) observer = new IntersectionObserver(entries => {
+    for (const e of entries) if (e.isIntersecting && e.intersectionRatio >= .6) {
+      observer.unobserve(e.target);
+      if (column.isConnected && !e.target.ended && e.target.paused) e.target.play().catch(()=>{});
+    }
+    if (!column.isConnected) observer.disconnect();
+  },{threshold:.6});
+  steps.forEach((el,i) => {
+    el.dataset.journeyLocked = "";
+    el.hidden = true;
+    if (i === steps.length-1) return;
+    const button = document.createElement("button");
+    button.type = "button"; button.className = "btn alt journey-next";
+    button.textContent = "Continue to the next step";
+    button.hidden = true;
+    el.after(button); el._journeyButton = button;
+    const advance = () => { button.hidden = true; unlock(i+1); };
+    button.onclick = advance;
+    const videos = [...el.querySelectorAll("video")];
+    if (el === activity || el.matches("[data-match]")) {
+      el.addEventListener(el === activity ? "lulu-practice-done" : "lulu-match-done",advance,{once:true});
+      button.remove(); el._journeyButton = null;
+    } else if (videos.length) {
+      const watched = new Set();
+      videos.forEach(v => v.addEventListener("ended",()=>{watched.add(v);if(watched.size===videos.length)advance();}));
+    }
+  });
+  unlock(0);
+}
 // Scroll reveal with IntersectionObserver: blocks fade and slide in once, and never hide again.
 const revealTargets = ".hero, .sheet-header, .welcome-chef, .welcome-note, .panel, .map-card, .vocab-card, .journey-step, img.dates, .recipe-book-entry, .page-nav-bottom";
 let revealObserver;
@@ -2261,7 +2315,7 @@ function setupReveal(root = main) {
     },{rootMargin:"0px 0px -6% 0px",threshold:0.04});
     document.documentElement.classList.add("reveal-on");
     root.querySelectorAll(revealTargets).forEach(element => {
-      if (element.classList.contains("reveal") || element.closest(".lesson-id, .recipe-book, dialog, .answer-celebration") || element.parentElement.closest(".reveal")) return;
+      if (element.hidden || element.closest("[data-journey-locked]") || element.classList.contains("reveal") || element.closest(".lesson-id, .recipe-book, dialog, .answer-celebration") || element.parentElement.closest(".reveal")) return;
       element.classList.add("reveal");
       revealObserver.observe(element);
     });
