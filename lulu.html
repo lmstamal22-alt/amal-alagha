@@ -1264,6 +1264,7 @@ function renderHome() {
       <p id="home-caption">${escapeText(welcome)}</p></div></div>
     </div>
     ${video ? `<section class="wrap panel home-welcome-video"><h2>Lulu’s Welcome Video</h2>${video}</section>` : ""}
+    <section class="wrap panel" aria-labelledby="about-lulu"><h2 id="about-lulu">About this lesson</h2><p><strong>Let’s Make a Cake! · Grade 4 · English for Palestine 4B · Unit 11</strong></p><p>Learn English with Lulu. Listen, name ingredients, measure quantities and follow recipe instructions.</p><a class="btn" href="#map">Explore the lesson map</a></section>
     <section class="wrap welcome-note">
       <div>
         <h2>Can you help Lulu?</h2>
@@ -1816,10 +1817,10 @@ function renderActivity(station, stationIndex, listen) {
     const selection = [];
     const sequence = task.type === "sequence";
     const writing = task.type === "write";
-    const usesBowl = Boolean(task.count || task.bowl || bowlItems.length);
+    const usesBowl = Boolean(station.id === "ingredients" || task.count || task.bowl || bowlItems.length);
     const directAnswer = !sequence && !task.count && !writing && task.correct.length === 1;
     target.innerHTML = `<hr style="border:0;border-top:1px solid var(--line);margin:20px 0">
-      <p class="kicker">Task ${position+1} of ${station.tasks.length}</p>
+      <p class="kicker">Question ${position+1} of ${station.tasks.length}</p><progress aria-label="Question progress" value="${position+1}" max="${station.tasks.length}" style="width:100%;accent-color:#397451"></progress>${station.id === "ingredients" ? '<p>Drag a picture into the bowl, or tap it.</p>' : ""}
       <h2>${sequence ? "Build the recipe" : writing ? "Write what you hear" : task.count ? "Add to the bowl" : "Listen and choose"}</h2>
       <button id="question-audio" class="btn alt">Play instruction</button>
       <details id="transcript"${sequence ? " open" : ""}><summary>Read the instruction</summary><p class="task-text">${escapeText(task.say)}</p></details>
@@ -1880,11 +1881,11 @@ function renderActivity(station, stationIndex, listen) {
         event.dataTransfer.setData("text/plain", String(i));
         event.dataTransfer.effectAllowed = "copy";
       });
-      bowl.ondragover = event => { if (!check.hidden) event.preventDefault(); };
+      bowl.ondragover = event => { if (choices.some(button => !button.disabled)) event.preventDefault(); };
       bowl.ondrop = event => {
         event.preventDefault();
         const value = event.dataTransfer.getData("text/plain");
-        if (!/^\d+$/.test(value) || check.hidden) return;
+        if (!/^\d+$/.test(value) || !choices.some(button => !button.disabled)) return;
         const index = Number(value);
         if (choices[index] && !selection.includes(index)) choices[index].click();
       };
@@ -1937,6 +1938,7 @@ function renderActivity(station, stationIndex, listen) {
         drawSelection();
       }
       advance.focus();
+      if (position < station.tasks.length-1) { const current = position; setTimeout(() => { if (advance.isConnected && position === current && !advance.hidden) advance.click(); }, 4500); }
     }
     check.onclick = answer;
     if (written) written.onkeydown = event => { if (event.key === "Enter") answer(); };
@@ -2527,7 +2529,7 @@ function updateLessonSidebar(currentPage) {
     {id:"home",title:"Home"}, {id:"map",title:"Lesson map"},
     ...stations.flatMap(({id,title}) => [
       {id,title}, ...(id === "ingredients" ? [{id:"vocabulary",title:"Vocabulary"}, {id:"recipe-book",title:"Recipe book"}] : [])
-    ]), {id:"taste",title:cakeTasting.title}, {id:"farewell",title:bookFarewell.title}
+    ]), {id:"taste",title:cakeTasting.title}, {id:"sing",title:"Let’s Sing!"}, {id:"story",title:"Story Time!"}, {id:"farewell",title:bookFarewell.title}
   ];
   sidebarDetails.querySelector("nav").innerHTML = pages.map(({id,title}) =>
     `<div class="lesson-page-link"><a href="#${id}"${id === currentPage ? ' aria-current="page"' : ""}>${id === "recipe-book" ? '<span aria-hidden="true">📖</span> ' : ""}${escapeText(title)}</a></div>`
@@ -2838,6 +2840,7 @@ function renderRecipeBook(move = 0) {
   });
 }
 
+function renderExtra(page) { main.innerHTML = `<section class="wrap sheet"><header class="sheet-header"><h1>${page === "sing" ? "Let’s Sing!" : "Story Time!"}</h1></header>${page === "sing" ? '<video controls playsinline style="width:100%;max-width:900px" src="https://lmstamal22-alt.github.io/amal-alagha/Lulu-exact-opening.mp4"></video>' : '<p>Read and listen to Lulu’s Cake Adventure.</p><a class="btn" href="./lulu-story.html">Open the Story</a>'}<div class="page-nav-bottom">${lessonNavigation(page === "sing" ? "taste" : "sing",page === "sing" ? "story" : "farewell")}</div></section>`; }
 function navigate() {
   disposeVocabularyPractice?.();
   disposeVocabularyPractice = undefined;
@@ -2858,6 +2861,7 @@ function navigate() {
   }
   else if (page === "taste" || page === "farewell") { recipeBookIndex = recipeBookPages.findIndex(item => item.id === page); renderRecipeBook(); }
   else if (page === "recipe-book") renderRecipeBook();
+  else if (page === "sing" || page === "story") renderExtra(page);
   else if (page === "vocabulary") renderVocabulary();
   else if (page === "main") return;
   else renderHome();
