@@ -1318,6 +1318,17 @@ function renderHome() {
       <img src="lulu-picture-e38f013d349b.jpg" alt="Lulu makes a cake in her kitchen" fetchpriority="high">
     </section>
     <div class="pattern" aria-hidden="true"></div>
+    <section class="wrap panel lesson-id" aria-labelledby="about-lulu"><h2 id="about-lulu">About this lesson</h2>
+      <dl><div><dt>Project</dt><dd>Let’s Make a Cake!</dd></div><div><dt>Target Group</dt><dd>Grade 4</dd></div><div><dt>Curriculum</dt><dd>English for Palestine 4B</dd></div><div><dt>Unit</dt><dd>11</dd></div></dl>
+      <p>Learn English with Lulu. Listen, name ingredients, measure quantities and follow recipe instructions.</p>
+      <h3>Learning Objectives</h3>
+      <ul>
+        <li>I can name the five cake ingredients and identify the measuring cup.</li>
+        <li>I can identify the correct quantities of cake ingredients.</li>
+        <li>I can say the cake words and compare my pronunciation with Lulu’s.</li>
+        <li>I can put the seven recipe steps in order and follow them in the cake game.</li>
+      </ul>
+      <a class="btn" href="#map">Explore the lesson map</a></section>
     <div class="wrap home-guide">
       <div class="welcome-chef">${chef()}<div><strong>Chef Lulu</strong><div class="actions">
         <button id="play-home" class="btn alt">Hear Lulu</button>
@@ -1325,17 +1336,7 @@ function renderHome() {
       <p id="home-caption">${escapeText(welcome)}</p></div></div>
     </div>
     ${video ? `<section class="wrap panel home-welcome-video"><h2>Lulu’s Welcome Video</h2>${video}</section>` : ""}
-    <section class="wrap panel lesson-id" aria-labelledby="about-lulu"><h2 id="about-lulu">About this lesson</h2>
-      <dl><div><dt>Project</dt><dd>Let’s Make a Cake!</dd></div><div><dt>Target Group</dt><dd>Grade 4</dd></div><div><dt>Curriculum</dt><dd>English for Palestine 4B</dd></div><div><dt>Unit</dt><dd>11</dd></div></dl>
-      <p>Learn English with Lulu. Listen, name ingredients, measure quantities and follow recipe instructions.</p>
-      <h3>Learning Objectives</h3>
-      <ul>
-        <li>I can name the five cake ingredients and identify the measuring cup.</li>
-        <li>I can ask and answer questions with How much and How many.</li>
-        <li>I can say the cake words and compare my pronunciation with Lulu’s.</li>
-        <li>I can put the seven recipe steps in order and follow them in the cake game.</li>
-      </ul>
-      <a class="btn" href="#map">Explore the lesson map</a></section>
+    
     <section class="wrap welcome-note">
       <div>
         <h2>Can you help Lulu?</h2>
@@ -2081,7 +2082,7 @@ function renderActivity(station, stationIndex, listen) {
         advance.disabled = false;
         advance.textContent = "Continue";
         if (!document.activeElement || document.activeElement === document.body || target.contains(document.activeElement) || document.activeElement === main) advance.focus({preventScroll:true});
-        if (position < station.tasks.length-1) setTimeout(() => { if (advance.isConnected && position === current && !advance.hidden) advance.click(); }, 1500);
+        if (position < station.tasks.length-1) setTimeout(() => { if (advance.isConnected && position === current && !advance.hidden && !advance.disabled) advance.click(); }, 2500);
       });
     }
     check.onclick = answer;
@@ -2260,7 +2261,7 @@ function setupReveal(root = main) {
     },{rootMargin:"0px 0px -6% 0px",threshold:0.04});
     document.documentElement.classList.add("reveal-on");
     root.querySelectorAll(revealTargets).forEach(element => {
-      if (element.classList.contains("reveal") || element.closest(".recipe-book, dialog, .answer-celebration") || element.parentElement.closest(".reveal")) return;
+      if (element.classList.contains("reveal") || element.closest(".lesson-id, .recipe-book, dialog, .answer-celebration") || element.parentElement.closest(".reveal")) return;
       element.classList.add("reveal");
       revealObserver.observe(element);
     });
@@ -2561,7 +2562,7 @@ const arabicSentences = new Map(Object.entries({
   "What fruit can you see on the cake?": "ما الفاكهة التي تراها على الكعكة؟",
   "What Will I Learn?": "ماذا سأتعلم؟",
   "I can name the five cake ingredients and identify the measuring cup.": "أستطيع تسمية مكونات الكعكة الخمسة والتعرف إلى كوب القياس.",
-  "I can ask and answer questions with How much and How many.": "أستطيع طرح أسئلة عن الكمية والعدد والإجابة عنها.",
+  "I can identify the correct quantities of cake ingredients.": "أستطيع طرح أسئلة عن الكمية والعدد والإجابة عنها.",
   "I can say the cake words and compare my pronunciation with Lulu's.": "أستطيع نطق كلمات الوصفة ومقارنة نطقي بنطق لولو.",
   "I can put the seven recipe steps in order and follow them in the cake game.": "أستطيع ترتيب خطوات الوصفة السبع وتنفيذها في لعبة الكعكة.",
   "Discover the ingredients": "اكتشف المكوّنات",
