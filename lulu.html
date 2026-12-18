@@ -1533,7 +1533,7 @@ function renderMap() {
     <div class="map-grid">${[...stations,cakeTasting,bookFarewell].map(raw => {
       const item = activeStation(raw);
       return `<div class="map-card"><img class="map-card-image" src="${escapeText(lessonPhotoSource(item.id))}" alt="" loading="lazy" decoding="async"><h3><a href="#${item.id}" class="map-card-link">${escapeText(item.title)}</a></h3><p>${escapeText(item.goal || item.intro)}${completed.has(item.id) ? " · Completed" : ""}</p></div>`;
-    }).join("")}</div>${gallerySection("map")}<div class="page-nav-bottom">${lessonNavigation("home", stations[0].id)}</div></section>`;
+    }).join("")}<div class="map-card"><h3><a href="#sing" class="map-card-link">Let’s Sing!</a></h3><p>Sing along with Lulu!</p></div></div>${gallerySection("map")}<div class="page-nav-bottom">${lessonNavigation("home", stations[0].id)}</div></section>`;
   main.querySelector("#play-map").onclick = () => speak(intro, "lulu", mediaSource("map","audio"), main.querySelector("#map-audio"));
 }
 
@@ -2528,7 +2528,7 @@ function updateLessonSidebar(currentPage) {
     {id:"home",title:"Home"}, {id:"map",title:"Lesson map"},
     ...stations.flatMap(({id,title}) => [
       {id,title}, ...(id === "ingredients" ? [{id:"vocabulary",title:"Vocabulary"}, {id:"recipe-book",title:"Recipe book"}] : [])
-    ]), {id:"taste",title:cakeTasting.title}, {id:"farewell",title:bookFarewell.title}
+    ]), {id:"taste",title:cakeTasting.title}, {id:"sing",title:"Let’s Sing!"}, {id:"farewell",title:bookFarewell.title}
   ];
   sidebarDetails.querySelector("nav").innerHTML = pages.map(({id,title}) =>
     `<div class="lesson-page-link"><a href="#${id}"${id === currentPage ? ' aria-current="page"' : ""}>${id === "recipe-book" ? '<span aria-hidden="true">📖</span> ' : ""}${escapeText(title)}</a></div>`
@@ -2839,6 +2839,9 @@ function renderRecipeBook(move = 0) {
   });
 }
 
+function renderSing() {
+  main.innerHTML = `<section class="wrap sheet"><header class="sheet-header"><h1>Let’s Sing!</h1><p>Sing along with Lulu! Clap your hands and count with us.</p></header><div class="welcome-chef">${chef()}<div><strong>Chef Lulu</strong><p>Let’s bake a cake and sing together!</p></div></div><video controls playsinline preload="metadata" aria-label="Let's Bake with Lulu song" style="display:block;width:100%;max-width:900px;margin:20px auto;border-radius:14px" src="./Lulu-exact-opening.mp4"></video><div class="page-nav-bottom"><a class="btn alt" href="#taste">Previous Activity</a> <a class="btn" href="#farewell">Next Page</a></div></section>`;
+}
 function navigate() {
   disposeVocabularyPractice?.();
   disposeVocabularyPractice = undefined;
@@ -2859,11 +2862,12 @@ function navigate() {
   }
   else if (page === "taste" || page === "farewell") { recipeBookIndex = recipeBookPages.findIndex(item => item.id === page); renderRecipeBook(); }
   else if (page === "recipe-book") renderRecipeBook();
+  else if (page === "sing") renderSing();
   else if (page === "vocabulary") renderVocabulary();
   else if (page === "main") return;
   else renderHome();
   lessonSidebar.hidden = false;
-  if (!lessonSidebar.hidden) updateLessonSidebar(station?.id || (["map","recipe-book","vocabulary","taste","farewell"].includes(page) ? page : "home"));
+  if (!lessonSidebar.hidden) updateLessonSidebar(station?.id || (["map","recipe-book","vocabulary","taste","sing","farewell"].includes(page) ? page : "home"));
   window.scrollTo(0,0);
   main.focus({preventScroll:true});
 }
