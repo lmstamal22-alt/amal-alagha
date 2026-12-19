@@ -1304,7 +1304,7 @@ function lessonPhoto(id, caption = lessonPhotoCaptions[id]) {
   const picture = `<img src="${escapeText(source)}" alt="${escapeText(caption)}" loading="lazy" decoding="async">`;
   return `<figure class="lesson-photo">
     ${name ? `<button type="button" class="photo-hit" data-say="${escapeText(name)}" data-role="teacher" aria-label="Hear the name: ${escapeText(name)}" title="Tap to hear: ${escapeText(name)}">${picture}</button>` : picture}
-    <figcaption>${escapeText(caption)}${listenButton(caption,"teacher")}</figcaption>
+    <figcaption${/[?؟]/.test(caption) ? ` data-lulu-card="photo-${escapeText(id)}"` : ""}>${escapeText(caption)}${listenButton(caption,"teacher")}</figcaption>
   </figure>`;
 }
 
@@ -3163,13 +3163,13 @@ function renderRecipeBook(move = 0) {
     const cakeCaption = "The cake is ready! Can you put the recipe steps in order?";
     content = '<div class="recipe-book-paper"><p class="kicker">Page ' + (recipeBookIndex+1) + ' of ' + recipeBookPages.length + '</p><h1 tabindex="-1">' +
       escapeText(page.title) + '</h1>' +
-      '<div class="welcome-chef book-cover-coach">' + chef() + '<div><strong>Chef Lulu</strong><p>' +
+      '<div class="welcome-chef book-cover-coach">' + chef() + '<div><strong>Chef Lulu</strong><p' + (/[?؟]/.test(page.intro) ? ' data-lulu-card="book-coach-' + page.id + '"' : '') + '>' +
       escapeText(page.intro) + listenButton(page.intro,"lulu") + '</p></div></div>' +
       (page.id === "home" ? '<section aria-label="Chef Lulu’s welcome"><video controls playsinline preload="none" aria-label="Chef Lulu’s welcome" style="display:block;width:100%;margin:0 0 12px;border-radius:12px" src="./lulu-media-1dfd6e7b6760ae.mp4"></video><p data-lulu-card="book-picture">What ingredients can you see?' + listenButton("What ingredients can you see?","lulu") + '</p><details><summary>العربية</summary><span lang="ar" dir="rtl">شو المكوّنات اللي بتشوفوها؟</span></details>' + videoPracticeMarkup("book-welcome") + '</section>' : '') +
       (eggPage ? eggStepGallery() + resources : '') +
       (recipeBookIllustrations[page.id] ? '<figure class="recipe-book-illustration"><img fetchpriority="high" src="' +
         recipeBookIllustrations[page.id] + '" alt="' + escapeText(page.alt) + '">' +
-        (eggPage ? '<figcaption><p>' + escapeText(cakeCaption) + listenButton(cakeCaption,"lulu") + '</p></figcaption>' : '') + '</figure>' : '') +
+        (eggPage ? '<figcaption><p data-lulu-card="cake-caption">' + escapeText(cakeCaption) + listenButton(cakeCaption,"lulu") + '</p></figcaption>' : '') + '</figure>' : '') +
       (uploadedImage ? '<img class="recipe-book-upload" src="'+escapeText(uploadedImage)+'" alt="Lesson picture">' : '') +
       (eggPage ? '' : resources) +
       (page.id === "taste" ? '<fieldset class="panel"><legend>Which cake would you like to try?</legend><details><summary>العربية</summary><p lang="ar" dir="rtl">أي كيكة بتحبوا تذوقوا؟</p></details><label><input type="radio" name="cake-preference" value="chocolate"> Chocolate</label> <label><input type="radio" name="cake-preference" value="vanilla"> Vanilla</label></fieldset>' : '') +
@@ -3190,7 +3190,7 @@ function renderRecipeBook(move = 0) {
 
   mountTasteFeedback();
   mountFlourChallenge();
-  greetLessonPage("book:" + (page?.id || "cover"), page?.intro || "Let’s make a cake, step by step!");
+  if (!/[?؟]/.test(page?.intro || "")) greetLessonPage("book:" + (page?.id || "cover"), page?.intro || "Let’s make a cake, step by step!");
   if (oldLeaf) {
     const volume = main.querySelector(".recipe-book-volume");
     const newLeaf = volume.querySelector(".recipe-book-leaf");
