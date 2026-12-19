@@ -1304,7 +1304,7 @@ function lessonPhoto(id, caption = lessonPhotoCaptions[id]) {
   const picture = `<img src="${escapeText(source)}" alt="${escapeText(caption)}" loading="lazy" decoding="async">`;
   return `<figure class="lesson-photo">
     ${name ? `<button type="button" class="photo-hit" data-say="${escapeText(name)}" data-role="teacher" aria-label="Hear the name: ${escapeText(name)}" title="Tap to hear: ${escapeText(name)}">${picture}</button>` : picture}
-    <figcaption${/[?؟]/.test(caption) ? ` data-lulu-card="photo-${escapeText(id)}"` : ""}>${escapeText(caption)}${listenButton(caption,"teacher")}</figcaption>
+    <figcaption>${escapeText(caption)}${listenButton(caption,"teacher")}</figcaption>
   </figure>`;
 }
 
@@ -1339,7 +1339,7 @@ function renderHome() {
     </div>
     ${video ? `<section class="wrap panel home-welcome-video"><h2>Lulu’s Welcome Video</h2>${video}</section>` : ""}
     
-    <section class="wrap welcome-note" data-lulu-card="welcome">
+    <section class="wrap welcome-note">
       <div>
         <h2>Can you help Lulu?</h2>
         <p>I want to make a cake. Can you help me find the flour?${listenButton("I want to make a cake. Can you help me find the flour?","lulu")}</p>
@@ -1763,7 +1763,7 @@ function gallerySection(id, layout = "", groupTypes = ["image","video","file"], 
         if (!title && !caption) return media;
         return media + `<div class="home-picture-text">
           ${title ? `<strong dir="auto">${escapeText(title)}</strong>` : ""}
-          ${caption ? `<p dir="auto"${/[?؟]/.test(caption) ? ` data-lulu-card="picture-${escapeText(item.key)}"` : ""}>${escapeText(caption)}${/[A-Za-z]/.test(caption) && !/[\u0600-\u06FF]/.test(caption) ? listenButton(caption,"lulu") : ""}</p>` : ""}
+          ${caption ? `<p dir="auto">${escapeText(caption)}${/[A-Za-z]/.test(caption) && !/[\u0600-\u06FF]/.test(caption) ? listenButton(caption,"lulu") : ""}</p>` : ""}
         </div>`;
       }).filter(Boolean);
       if (type === "image" && Object.prototype.hasOwnProperty.call(lessonPhotoCaptions,id)) {
@@ -1818,7 +1818,7 @@ function renderStation(raw) {
         ${station.id === "ingredients" ? matchingMarkup() : ""}
         ${gallerySection(station.id,"station-pictures",["image"])}
         ${gallerySection(station.id,"",stationHasVideos ? ["file"] : ["video","file"])}
-        ${station.id === "measure" ? '<section class="panel" data-lulu-card="partner"><h3>Ask a partner about the recipe</h3><p>Write two questions using <strong>How much</strong> and <strong>How many</strong>. Use the words <em>flour</em> and <em>eggs</em>. Ask a partner. Then switch roles and answer in English.</p><label>Your two questions<textarea rows="3" placeholder="How …?"></textarea></label><p>Check with your teacher: Did you use <strong>much</strong> for flour and <strong>many</strong> for eggs?</p></section>' : ""}
+        ${station.id === "measure" ? '<details class="panel"><summary>Ask a partner about the recipe</summary><p>Write two questions using <strong>How much</strong> and <strong>How many</strong>. Use the words <em>flour</em> and <em>eggs</em>. Ask a partner. Then switch roles and answer in English.</p><label>Your two questions<textarea rows="3" placeholder="How …?"></textarea></label><p>Check with your teacher: Did you use <strong>much</strong> for flour and <strong>many</strong> for eggs?</p></details>' : ""}
         ${station.id === "ingredients" ? '<div class="recipe-book-entry"><a class="btn" href="#recipe-book"><span aria-hidden="true">📖</span> Open the Recipe Book</a></div>' : ""}
         <div class="page-nav-bottom">${lessonNavigation(stations[index-1]?.id || "map", stations[index+1]?.id || "taste")}</div>
       </div>
@@ -3163,13 +3163,13 @@ function renderRecipeBook(move = 0) {
     const cakeCaption = "The cake is ready! Can you put the recipe steps in order?";
     content = '<div class="recipe-book-paper"><p class="kicker">Page ' + (recipeBookIndex+1) + ' of ' + recipeBookPages.length + '</p><h1 tabindex="-1">' +
       escapeText(page.title) + '</h1>' +
-      '<div class="welcome-chef book-cover-coach">' + chef() + '<div><strong>Chef Lulu</strong><p' + (/[?؟]/.test(page.intro) ? ' data-lulu-card="book-coach-' + page.id + '"' : '') + '>' +
+      '<div class="welcome-chef book-cover-coach">' + chef() + '<div><strong>Chef Lulu</strong><p>' +
       escapeText(page.intro) + listenButton(page.intro,"lulu") + '</p></div></div>' +
-      (page.id === "home" ? '<section aria-label="Chef Lulu’s welcome"><video controls playsinline preload="none" aria-label="Chef Lulu’s welcome" style="display:block;width:100%;margin:0 0 12px;border-radius:12px" src="./lulu-media-1dfd6e7b6760ae.mp4"></video><p data-lulu-card="book-picture">What ingredients can you see?' + listenButton("What ingredients can you see?","lulu") + '</p><details><summary>العربية</summary><span lang="ar" dir="rtl">شو المكوّنات اللي بتشوفوها؟</span></details>' + videoPracticeMarkup("book-welcome") + '</section>' : '') +
+      (page.id === "home" ? '<section aria-label="Chef Lulu’s welcome"><video controls playsinline preload="none" aria-label="Chef Lulu’s welcome" style="display:block;width:100%;margin:0 0 12px;border-radius:12px" src="./lulu-media-1dfd6e7b6760ae.mp4"></video><p>What ingredients can you see?' + listenButton("What ingredients can you see?","lulu") + '</p><details><summary>العربية</summary><span lang="ar" dir="rtl">شو المكوّنات اللي بتشوفوها؟</span></details>' + videoPracticeMarkup("book-welcome") + '</section>' : '') +
       (eggPage ? eggStepGallery() + resources : '') +
       (recipeBookIllustrations[page.id] ? '<figure class="recipe-book-illustration"><img fetchpriority="high" src="' +
         recipeBookIllustrations[page.id] + '" alt="' + escapeText(page.alt) + '">' +
-        (eggPage ? '<figcaption><p data-lulu-card="cake-caption">' + escapeText(cakeCaption) + listenButton(cakeCaption,"lulu") + '</p></figcaption>' : '') + '</figure>' : '') +
+        (eggPage ? '<figcaption><p>' + escapeText(cakeCaption) + listenButton(cakeCaption,"lulu") + '</p></figcaption>' : '') + '</figure>' : '') +
       (uploadedImage ? '<img class="recipe-book-upload" src="'+escapeText(uploadedImage)+'" alt="Lesson picture">' : '') +
       (eggPage ? '' : resources) +
       (page.id === "taste" ? '<fieldset class="panel"><legend>Which cake would you like to try?</legend><details><summary>العربية</summary><p lang="ar" dir="rtl">أي كيكة بتحبوا تذوقوا؟</p></details><label><input type="radio" name="cake-preference" value="chocolate"> Chocolate</label> <label><input type="radio" name="cake-preference" value="vanilla"> Vanilla</label></fieldset>' : '') +
@@ -3190,7 +3190,7 @@ function renderRecipeBook(move = 0) {
 
   mountTasteFeedback();
   mountFlourChallenge();
-  if (!/[?؟]/.test(page?.intro || "")) greetLessonPage("book:" + (page?.id || "cover"), page?.intro || "Let’s make a cake, step by step!");
+  greetLessonPage("book:" + (page?.id || "cover"), page?.intro || "Let’s make a cake, step by step!");
   if (oldLeaf) {
     const volume = main.querySelector(".recipe-book-volume");
     const newLeaf = volume.querySelector(".recipe-book-leaf");
@@ -3250,9 +3250,9 @@ function navigate() {
 }
 
 function mountLessonQuestionCards() {
-  main.querySelectorAll("[data-lulu-card], [data-video-practice], .media-question, [data-match], fieldset:has([name=cake-preference]), [data-flour-challenge], .cake-game-panel").forEach(panel => {
+  main.querySelectorAll("[data-video-practice], .media-question, [data-match], fieldset:has([name=cake-preference]), [data-flour-challenge], .cake-game-panel").forEach(panel => {
     if (panel.closest("[inert]")) return;
-    const key = panel.dataset.luluCard || panel.dataset.videoPractice || panel.querySelector("legend,h2,h3,label")?.textContent;
+    const key = panel.dataset.videoPractice || panel.querySelector("legend,h2,h3,label")?.textContent;
     window.luluQuestionCard?.mount(panel, {
       inline: panel.matches("section, [data-video-practice]"),
       key: location.hash + ":" + (key || panel.className)
