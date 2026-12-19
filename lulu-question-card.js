@@ -2,7 +2,7 @@
   let nextId = 0;
   const opened = new Set();
   function mount(panel, { key, inline = false } = {}) {
-    if (!panel || panel.dataset.luluMounted || (key && opened.has(key))) return;
+    if (!panel || panel.hasAttribute("data-lulu-mounted") || (key && opened.has(key))) return;
     panel.dataset.luluMounted = "";
     const control = document.createElement("button");
     control.type = "button";
