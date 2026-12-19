@@ -1,5 +1,5 @@
 .lulu-question-card{appearance:none;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:74px;min-width:108px;padding:7px 15px;margin:8px 0;border:1px solid #9fbca6;border-radius:16px;background:#edf6ec;color:#234b36;font:inherit;font-weight:800;cursor:pointer;box-shadow:0 2px 6px #234b3620}
-.lulu-question-art{display:flex;gap:8px;align-items:center}.lulu-question-art img{width:48px;height:48px;object-fit:cover;object-position:center 25%;border-radius:50%}.lulu-question-mark{font-size:1.6rem;line-height:1;animation:lulu-question-pulse 2s infinite}.lulu-question-card:focus-visible{outline:3px solid #286247;outline-offset:3px}
+.lulu-question-art{display:flex;gap:8px;align-items:center}.lulu-question-art img{width:72px;height:72px;object-fit:contain}.lulu-question-mark{font-size:1.6rem;line-height:1;animation:lulu-question-pulse 2s infinite}.lulu-question-card:focus-visible{outline:3px solid #286247;outline-offset:3px}
 .lulu-question-content[hidden],.lulu-question-card[hidden]{display:none!important}.lulu-question-enter{animation:lulu-question-enter .5s ease-out both}
 @keyframes lulu-question-enter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
 @keyframes lulu-question-pulse{0%,100%,50%{transform:scale(1)}25%{transform:scale(1.12)}}

@@ -11,7 +11,7 @@
     control.setAttribute("aria-expanded", "false");
     panel.id ||= "lulu-question-" + ++nextId;
     control.setAttribute("aria-controls", panel.id);
-    control.innerHTML = '<span class="lulu-question-art" aria-hidden="true"><img src="./lulu-picture-b876a6db3ac4.webp" alt="" width="48" height="48"><span class="lulu-question-mark">❓</span></span><span>Your turn!</span>';
+    control.innerHTML = '<span class="lulu-question-art" aria-hidden="true"><img src="./lulu-question-thinking.png" alt="" width="72" height="72"><span class="lulu-question-mark">❓</span></span><span>Your turn!</span>';
     if (inline) panel.prepend(control);
     else panel.before(control);
     let content = panel;
