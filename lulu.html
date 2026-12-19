@@ -632,7 +632,7 @@ body{background:var(--paper);line-height:1.6;padding-bottom:env(safe-area-inset-
 <link rel="stylesheet" href="./lulu-question-card.css">
 <script src="./lulu-question-card.js"></script>
 <style>
-.student-guide{margin-top:22px;text-align:right;border-inline-start:5px solid var(--forest)}
+.student-guide-button{width:100%;margin-top:8px;min-height:44px}.student-guide{width:min(760px,calc(100% - 24px));max-height:85vh;max-height:85dvh;overflow:auto;padding:clamp(14px,3vw,26px);text-align:right;border:1px solid var(--line);border-inline-start:5px solid var(--forest);border-radius:16px;background:#fffdf6;color:var(--forest)}.student-guide::backdrop{background:#192c22a6}.student-guide form{margin-top:16px}
 .student-guide-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;list-style:none;padding:0;margin:16px 0 0}
 .student-guide-grid li{display:flex;gap:10px;align-items:flex-start;padding:14px;border-radius:14px;background:#f0f7ee;border:1px solid #d3e5d3}
 .student-guide-grid h3{margin:0 0 5px;font-size:1.05rem;color:#25593b}
@@ -1338,17 +1338,6 @@ function renderHome() {
         <li>I can put the seven recipe steps in order and follow them in the cake game.</li>
       </ul>
       <a class="btn" href="#map">Explore the lesson map</a></section>
-    <section class="wrap panel student-guide" lang="ar" dir="rtl" aria-labelledby="student-guide-title">
-      <h2 id="student-guide-title">كيف أستخدم الموقع؟</h2>
-      <ul class="student-guide-grid">
-        <li><span class="student-guide-icon" aria-hidden="true">▶</span><div><h3>شاهد الفيديو</h3><p>على الكمبيوتر، مرّر الماوس فوق الفيديو ليبدأ من دون صوت. للمشاهدة مع الصوت أو على الجوال، اضغط زر التشغيل وتأكد إن الصوت مفعّل.</p></div></li>
-        <li><span class="student-guide-icon" aria-hidden="true">❓</span><div><h3>دورك تجاوب!</h3><p>لما تشوف لولو وعلامة الاستفهام على بطاقة <bdi lang="en">Your turn!</bdi>، اضغط عليها وافتح السؤال. جاوب، وبعد ما تسمع ردّ لولو اضغط <bdi lang="en">Continue</bdi> إذا ظهر.</p></div></li>
-        <li><span class="student-guide-icon" aria-hidden="true">ع</span><div><h3>اقرأ الترجمة</h3><p>اضغط حرف <strong>ع</strong> بجانب النص لتظهر الترجمة بالعربي.</p></div></li>
-        <li><span class="student-guide-icon" aria-hidden="true">🔊</span><div><h3>اسمع لولو</h3><p>اضغط علامة الصوت أو <bdi lang="en">Hear Lulu</bdi> لتسمع النطق.</p></div></li>
-        <li><span class="student-guide-icon" aria-hidden="true">🎙</span><div><h3>جرّب نطق الكلمة</h3><p>في <bdi lang="en">Vocabulary</bdi>، اضغط على الكلمة لتشاهد فيديوها. بعدها اسمع لولو وسجّل صوتك وقارن النطق.</p></div></li>
-        <li><span class="student-guide-icon" aria-hidden="true">←</span><div><h3>انتقل للخطوة التالية</h3><p>تحت الصفحة، اقرأ اسم الوجهة على زر <bdi lang="en">Next step</bdi>. للرجوع اضغط <bdi lang="en">Previous step</bdi>.</p></div></li>
-      </ul>
-    </section>
     <div class="wrap home-guide">
       <div class="welcome-chef">${chef()}<div><strong>Chef Lulu</strong><div class="actions">
         <button id="play-home" class="btn alt">Hear Lulu</button>
@@ -2921,7 +2910,27 @@ sidebarDetails.innerHTML = `<summary>Lesson pages</summary>
     <figcaption>Lulu, your learning guide</figcaption>
   </figure>
   <nav aria-label="Lesson pages"></nav>`;
-lessonSidebar.append(sidebarDetails);
+const studentGuideButton = document.createElement("button");
+studentGuideButton.type = "button";
+studentGuideButton.className = "btn alt student-guide-button";
+studentGuideButton.lang = "ar";
+studentGuideButton.textContent = "تعليمات الموقع";
+studentGuideButton.setAttribute("aria-haspopup","dialog");
+studentGuideButton.setAttribute("aria-controls","student-guide");
+lessonSidebar.append(sidebarDetails,studentGuideButton);
+document.body.insertAdjacentHTML("beforeend",`<dialog id="student-guide" class="student-guide" lang="ar" dir="rtl" aria-labelledby="student-guide-title">
+      <h2 id="student-guide-title">كيف أستخدم الموقع؟</h2>
+      <ul class="student-guide-grid">
+        <li><span class="student-guide-icon" aria-hidden="true">▶</span><div><h3>شاهد الفيديو</h3><p>على الكمبيوتر، مرّر الماوس فوق الفيديو ليبدأ من دون صوت. للمشاهدة مع الصوت أو على الجوال، اضغط زر التشغيل وتأكد إن الصوت مفعّل.</p></div></li>
+        <li><span class="student-guide-icon" aria-hidden="true">❓</span><div><h3>دورك تجاوب!</h3><p>لما تشوف لولو وعلامة الاستفهام على بطاقة <bdi lang="en">Your turn!</bdi>، اضغط عليها وافتح السؤال. جاوب، وبعد ما تسمع ردّ لولو اضغط <bdi lang="en">Continue</bdi> إذا ظهر.</p></div></li>
+        <li><span class="student-guide-icon" aria-hidden="true">ع</span><div><h3>اقرأ الترجمة</h3><p>اضغط حرف <strong>ع</strong> بجانب النص لتظهر الترجمة بالعربي.</p></div></li>
+        <li><span class="student-guide-icon" aria-hidden="true">🔊</span><div><h3>اسمع لولو</h3><p>اضغط علامة الصوت أو <bdi lang="en">Hear Lulu</bdi> لتسمع النطق.</p></div></li>
+        <li><span class="student-guide-icon" aria-hidden="true">🎙</span><div><h3>جرّب نطق الكلمة</h3><p>في <bdi lang="en">Vocabulary</bdi>، اضغط على الكلمة لتشاهد فيديوها. بعدها اسمع لولو وسجّل صوتك وقارن النطق.</p></div></li>
+        <li><span class="student-guide-icon" aria-hidden="true">←</span><div><h3>انتقل للخطوة التالية</h3><p>تحت الصفحة، اقرأ اسم الوجهة على زر <bdi lang="en">Next step</bdi>. للرجوع اضغط <bdi lang="en">Previous step</bdi>.</p></div></li>
+      </ul>
+    <form method="dialog"><button class="btn" autofocus>إغلاق</button></form></dialog>`);
+const studentGuide = document.getElementById("student-guide");
+studentGuideButton.addEventListener("click", () => studentGuide.showModal());
 main.before(lessonSidebar);
 
 function updateLessonSidebar(currentPage) {
