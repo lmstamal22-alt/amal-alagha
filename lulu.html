@@ -1382,11 +1382,16 @@ function renderHome() {
   }
 }
 
+function lessonStepName(id) {
+  const names = {home:"Home",map:"Lesson Map",vocabulary:"Vocabulary",measure:"Measure and Count",taste:"Taste the Cake",sing:"Let’s Sing!",story:"Story Time!",farewell:"Say Goodbye"};
+  return names[id] || stations.find(station => station.id === id)?.title || id;
+}
+
 function lessonNavigation(previous, next) {
   return `<nav class="lesson-navigation" aria-label="Lesson navigation">
     <a class="btn alt" href="#home">Home</a>
-    ${previous ? `<a class="btn alt" href="#${previous}" rel="prev">Previous Page</a>` : '<span class="btn alt" aria-disabled="true">Previous Page</span>'}
-    ${next ? `<a class="btn" href="#${next}" rel="next">Next Page</a>` : '<span class="btn alt" aria-disabled="true">Next Page</span>'}
+    ${previous ? `<a class="btn alt" href="#${previous}" rel="prev">Previous step: ${escapeText(lessonStepName(previous))}</a>` : '<span class="btn alt" aria-disabled="true">Previous step</span>'}
+    ${next ? `<a class="btn" href="#${next}" rel="next">Next step: ${escapeText(lessonStepName(next))}</a>` : '<span class="btn alt" aria-disabled="true">Next step</span>'}
   </nav>`;
 }
 
@@ -1820,7 +1825,7 @@ function renderStation(raw) {
         ${gallerySection(station.id,"",stationHasVideos ? ["file"] : ["video","file"])}
         ${station.id === "measure" ? '<details class="panel"><summary>Ask a partner about the recipe</summary><p>Write two questions using <strong>How much</strong> and <strong>How many</strong>. Use the words <em>flour</em> and <em>eggs</em>. Ask a partner. Then switch roles and answer in English.</p><label>Your two questions<textarea rows="3" placeholder="How …?"></textarea></label><p>Check with your teacher: Did you use <strong>much</strong> for flour and <strong>many</strong> for eggs?</p></details>' : ""}
         ${station.id === "ingredients" ? '<div class="recipe-book-entry"><a class="btn" href="#recipe-book"><span aria-hidden="true">📖</span> Open the Recipe Book</a></div>' : ""}
-        <div class="page-nav-bottom">${lessonNavigation(stations[index-1]?.id || "map", stations[index+1]?.id || "taste")}</div>
+        <div class="page-nav-bottom">${lessonNavigation(station.id === "measure" ? "vocabulary" : stations[index-1]?.id || "map", station.id === "ingredients" ? "vocabulary" : stations[index+1]?.id || "taste")}</div>
       </div>
     </div></section>`;
   const note = main.querySelector("#audio-note");
@@ -2258,7 +2263,7 @@ function mountStationJourney() {
   const activity = main.querySelector(".activity");
   if (!activity) return;
   const column = activity.parentElement;
-  const steps = [...column.children].filter(el => !el.classList.contains("journey-step"));
+  const steps = [...column.children].filter(el => !el.matches(".journey-step, .page-nav-bottom"));
   if (!steps.length) return;
   column.querySelectorAll(":scope > .journey-step").forEach(el => el.hidden = true);
   const style = document.createElement("style");
@@ -3185,8 +3190,8 @@ function renderRecipeBook(move = 0) {
   main.innerHTML = '<section class="wrap sheet recipe-book"><div class="recipe-book-volume"><div class="recipe-book-leaf">' +
     content + corner + '</div></div><nav class="book-page-numbers" aria-label="Go to a recipe book page">' + numbers +
     '</nav><nav class="recipe-book-actions" aria-label="Recipe book navigation"><a class="btn alt" href="#home">Home</a>' +
-    '<button type="button" class="btn alt" data-book-turn="-1"' + (previous ? '' : ' disabled') + '>Previous Page</button>' +
-    '<button type="button" class="btn" data-book-turn="1"' + (next ? '' : ' disabled') + '>Next Page</button></nav></section>';
+    '<button type="button" class="btn alt" data-book-turn="-1"' + (previous ? '' : ' disabled') + '>Previous step' + (previous ? ': ' + escapeText(recipeBookPages[recipeBookIndex-1]?.title || "Recipe Book Cover") : "") + '</button>' +
+    '<button type="button" class="btn" data-book-turn="1"' + (next ? '' : ' disabled') + '>Next step' + (next ? ': ' + escapeText(recipeBookPages[recipeBookIndex+1].title) : "") + '</button></nav></section>';
 
   mountTasteFeedback();
   mountFlourChallenge();
