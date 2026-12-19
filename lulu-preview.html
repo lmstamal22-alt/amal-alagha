@@ -509,7 +509,7 @@ main .vocab-practice h2{color:var(--heading-blue)}
 main .home-mission h2{color:var(--heading-gold)}
 main .map-card-link{color:var(--heading-blue)}
 </style>
-</head>
+<style>.question-reveal > summary { cursor:pointer; font-weight:700; padding:.65rem .25rem; }</style></head>
 <body>
   <a class="skip" href="#main">Skip to lesson</a>
   <header class="top">
@@ -1336,9 +1336,9 @@ function videoPracticeMarkup(key) {
  const item=videoPractice[key.replace(/^gallery-/,"")] || videoPractice[key.replace(/^gallery-/,"").slice(0,8)];
  if(!item)return "";
  const [question,choices,answer,hint]=item;
- return `<div class="video-practice" data-video-practice="${escapeText(key)}"><p><strong>${escapeText(question)}</strong></p>
+ return `<details class="video-practice question-reveal" data-video-practice="${escapeText(key)}"><summary>Show video question · عرض سؤال الفيديو</summary><p><strong>${escapeText(question)}</strong></p>
   <div role="group" aria-label="${escapeText(question)}">${choices.map((choice,index)=>`<button class="btn alt" type="button" data-video-choice="${index}">${escapeText(choice)}</button>`).join(" ")}</div>
-  <p class="task-notice" role="status"></p></div>`;
+  <p class="task-notice" role="status"></p></details>`;
 }
 function checkVideoPractice(event) {
  const button=event.target.closest("[data-video-choice]");
@@ -1391,7 +1391,7 @@ function renderStation(raw) {
   const edits = overrides[station.id] || {};
   const guideImage = mediaSource(station.id,"image");
   const video = getVideoMarkup(mediaSource(station.id,"video"));
-  const videoPanel = video ? `<div class="panel" style="margin-top:16px"><h3>Watch the recipe</h3>${video}${edits.videoQuestion ? `<form class="media-question"><label>${escapeText(edits.videoQuestion)}<input name="answer" required></label><button class="btn alt">Check answer</button><p role="status"></p></form>` : ""}</div>` : "";
+  const videoPanel = video ? `<div class="panel" style="margin-top:16px"><h3>Watch the recipe</h3>${video}${edits.videoQuestion ? `<details class="question-reveal"><summary>Show video question · عرض سؤال الفيديو</summary><form class="media-question"><label>${escapeText(edits.videoQuestion)}<input name="answer" required></label><button class="btn alt">Check answer</button><p role="status"></p></form></details>` : ""}</div>` : "";
   main.innerHTML = `<section class="wrap sheet">
     <header class="sheet-header">
     ${lessonNavigation(station.id === "measure" ? "vocabulary" : stations[index-1]?.id || "map", station.id === "ingredients" ? "vocabulary" : stations[index+1]?.id || "taste")}
@@ -1407,7 +1407,7 @@ function renderStation(raw) {
       <div>
         <section class="panel activity">
           <p class="kw-legend" aria-label="Colour key for key words"><span>Key words:</span><mark class="kw kw-food">ingredients</mark><mark class="kw kw-num">numbers</mark><mark class="kw kw-act">actions</mark>${station.id === "measure" ? '<mark class="kw kw-much">How much</mark><mark class="kw kw-many">How many</mark>' : ""}</p>
-          <div id="task"></div>
+          <details class="question-reveal"><summary>Show activity questions · عرض أسئلة النشاط</summary><div id="task"></div></details>
           <div id="order-tray" class="order-tray" aria-label="Steps finished for this order"></div>
           <details class="station-reference"><summary>Recipe example and word cards</summary>
           <div class="actions"><button id="model" class="btn alt">Hear the teacher</button></div>
@@ -2463,8 +2463,8 @@ function renderRecipeBook(move = 0) {
         (eggPage ? '<figcaption><p>' + escapeText(cakeCaption) + listenButton(cakeCaption,"lulu") + '</p></figcaption>' : '') + '</figure>' : '') +
       (uploadedImage ? '<img class="recipe-book-upload" src="'+escapeText(uploadedImage)+'" alt="Lesson picture">' : '') +
       (eggPage ? '' : resources) +
-      (page.id === "taste" ? '<fieldset class="panel"><legend>Which cake would you like to try?</legend><details><summary>العربية</summary><p lang="ar" dir="rtl">أي كيكة بتحبوا تذوقوا؟</p></details><label><input type="radio" name="cake-preference" value="chocolate"> Chocolate</label> <label><input type="radio" name="cake-preference" value="vanilla"> Vanilla</label></fieldset>' : '') +
-      (page.id === "measure" ? flourChallengeMarkup() : "") +
+      (page.id === "taste" ? '<details class="question-reveal"><summary>Show tasting question · عرض سؤال التذوق</summary><fieldset class="panel"><legend>Which cake would you like to try?</legend><details><summary>العربية</summary><p lang="ar" dir="rtl">أي كيكة بتحبوا تذوقوا؟</p></details><label><input type="radio" name="cake-preference" value="chocolate"> Chocolate</label> <label><input type="radio" name="cake-preference" value="vanilla"> Vanilla</label></fieldset></details>' : '') +
+      (page.id === "measure" ? '<details class="question-reveal"><summary>Show flour challenge · عرض تحدي الطحين</summary>' + flourChallengeMarkup() + '</details>' : "") +
       (page.id === "challenge" ? "<section class=\"panel\"><h2>Seven Recipe Steps</h2><ol><li>Measure the flour.<details><summary>العربية</summary><p lang=\"ar\" dir=\"rtl\">قس الطحين.</p></details></li><li>Add the flour, butter, sugar and milk.<details><summary>العربية</summary><p lang=\"ar\" dir=\"rtl\">أضف الطحين والزبدة والسكر والحليب.</p></details></li><li>Add the eggs one at a time.<details><summary>العربية</summary><p lang=\"ar\" dir=\"rtl\">أضف البيض واحدة تلو الأخرى.</p></details></li><li>Mix the batter.<details><summary>العربية</summary><p lang=\"ar\" dir=\"rtl\">اخلط المزيج.</p></details></li><li>Pour the batter into the pan.<details><summary>العربية</summary><p lang=\"ar\" dir=\"rtl\">اسكب المزيج في القالب.</p></details></li><li>Bake with an adult.<details><summary>العربية</summary><p lang=\"ar\" dir=\"rtl\">اخبز الكعكة بمساعدة شخص بالغ.</p></details></li><li>Serve the cake.<details><summary>العربية</summary><p lang=\"ar\" dir=\"rtl\">قدّم الكعكة.</p></details></li></ol></section>" : "") + (page.id === "taste" ? "<section class=\"panel\"><p><strong>Chef Lulu</strong> · We made a cake together. Now try the seven steps on your own!</p><details><summary>العربية</summary><p lang=\"ar\" dir=\"rtl\">عملنا كيكة مع بعض. هلأ جرّب الخطوات السبع بنفسك!</p></details><p><a class=\"btn\" href=\"lulu-preview-game.html\">Play Lulu’s Little Bakery</a></p></section>" : "") + (page.id === "farewell" ? '<p><a href="lulu-preview-game.html" class="btn recipe-game-btn">Play Lulu’s Little Bakery</a></p><p><a class="btn alt" href="#home">Back to Home</a></p>' : '') + '</div>';
   }
   const corner = next ? '<button type="button" class="book-fold" data-book-turn="1" aria-label="Turn to the next page" title="Next Page"></button>' :
@@ -2639,4 +2639,5 @@ Promise.allSettled(editablePages.map(async item => {
 
 
 </body></html>
+
 
