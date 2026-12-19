@@ -385,6 +385,7 @@
     const LESSON_URL = "./lulu-preview.html#home";
 
     const AUDIO_FILES = {
+      order_retry_recorded: { file: "./lulu-preview-voice-7.mp3" },
       test_voice:       { file: "./lulu-game-voice-test_voice.mp3",       text: "Add three cups of flour." },
       welcome:          { file: "./lulu-game-voice-welcome.mp3",          text: "A cake order! Can you help me?" },
       find_flour:       { file: "./lulu-game-voice-find_flour.mp3",       text: "Find the flour." },
@@ -1573,6 +1574,7 @@
           </span>
         `;
         luluSay({
+          key: "order_retry_recorded",
           english: msg,
           arabic: "البطاقات الصحيحة بقيت في مكانها. فكّر ماذا نفعل قبل الخلط. حاول مرة أخرى!"
         });
