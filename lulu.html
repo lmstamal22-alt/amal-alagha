@@ -3171,6 +3171,7 @@ function renderRecipeBook(move = 0) {
       '<div class="welcome-chef book-cover-coach">' + chef() + '<div><strong>Chef Lulu</strong><p>' +
       escapeText(page.intro) + listenButton(page.intro,"lulu") + '</p></div></div>' +
       (page.id === "home" ? '<section aria-label="Chef Lulu’s welcome"><video controls playsinline preload="none" aria-label="Chef Lulu’s welcome" style="display:block;width:100%;margin:0 0 12px;border-radius:12px" src="./lulu-media-1dfd6e7b6760ae.mp4"></video><p>What ingredients can you see?' + listenButton("What ingredients can you see?","lulu") + '</p><details><summary>العربية</summary><span lang="ar" dir="rtl">شو المكوّنات اللي بتشوفوها؟</span></details>' + videoPracticeMarkup("book-welcome") + '</section>' : '') +
+      (page.id === "ingredients" ? '<section class="panel" aria-label="Lulu introduces the ingredients"><video controls playsinline preload="none" aria-label="Lulu introduces the ingredients" style="display:block;width:100%;border-radius:12px" src="./gemini_generated_video_d4060f2a.mp4"></video><p>Watch Lulu look at the cake ingredients.</p></section>' : '') +
       (eggPage ? eggStepGallery() + resources : '') +
       (recipeBookIllustrations[page.id] ? '<figure class="recipe-book-illustration"><img fetchpriority="high" src="' +
         recipeBookIllustrations[page.id] + '" alt="' + escapeText(page.alt) + '">' +
