@@ -1,0 +1,37 @@
+/* Fit the player to the video's intrinsic dimensions, not a shared 16:9 box. */
+video:not(:fullscreen):not([hidden]) {
+  display: block;
+  width: auto !important;
+  height: auto !important;
+  max-width: 100%;
+  aspect-ratio: auto !important;
+  object-fit: contain !important;
+  margin-inline: auto !important;
+  border-radius: 12px;
+}
+.gallery-grid video:not(:fullscreen) { max-height: min(68vh, 600px) !important; }
+.answer-celebration video:not(:fullscreen) { max-height: 220px; }
+.vocab-dialog video:not(:fullscreen) { max-height: 65vh; max-height: 65dvh; }
+#curtain-intro .ci-stage,
+#finale .fin-stage {
+  width: min(100vw, 100%);
+  height: auto;
+  aspect-ratio: auto;
+  background: transparent;
+}
+#curtain-intro video:not(:fullscreen),
+#finale video:not(:fullscreen),
+.entry-film video:not(:fullscreen) {
+  display: block;
+  max-height: 100vh;
+  max-height: 100dvh;
+}
+.entry-film[open] { display: grid; place-items: center; }
+iframe[title="Recipe video"] {
+  display: block;
+  width: min(100%, 680px);
+  height: auto;
+  aspect-ratio: 16 / 9;
+  margin-inline: auto;
+  border-radius: 12px;
+}
