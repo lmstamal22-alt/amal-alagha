@@ -1391,7 +1391,7 @@ function renderHome() {
 }
 
 function lessonStepName(id) {
-  const names = {home:"Home",map:"Lesson Map",vocabulary:"Vocabulary",measure:"Measure and Count",taste:"Taste the Cake",sing:"Let’s Sing!",story:"Story Time!",farewell:"Say Goodbye"};
+  const names = {home:"Home",map:"Lesson Map",vocabulary:"Vocabulary","recipe-book":"Recipe Book",measure:"Measure and Count",taste:"Taste the Cake",sing:"Let’s Sing!",story:"Story Time!",farewell:"Say Goodbye"};
   return names[id] || stations.find(station => station.id === id)?.title || id;
 }
 
@@ -1441,7 +1441,7 @@ function renderVocabulary() {
       <video playsinline preload="none"></video>
       <button type="button" class="btn" data-vocab-sound autofocus>🔊 Replay with sound</button>
     </dialog>
-    <div class="page-nav-bottom">${lessonNavigation("ingredients","measure")}</div>
+    <div class="page-nav-bottom">${lessonNavigation("ingredients","recipe-book")}</div>
   </section>`;
 
   const selectPracticeWord = setupVocabularyPractice(main.querySelector(".vocab-practice"));
