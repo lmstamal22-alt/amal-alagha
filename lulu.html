@@ -828,7 +828,8 @@ html.ci-lock{overflow:hidden}
   const FADE_START = 16.15, FADE_END = 17.25; // seconds into the video (doors are opening)
   let seen = false;
   try { seen = sessionStorage.getItem(KEY) === "yes"; } catch {}
-  if (seen || /[?&]nointro\b/.test(location.search) || (location.hash && location.hash !== "#home")) return;
+  const replayFromEntrance = new URLSearchParams(location.search).get("intro") === "1";
+  if ((seen && !replayFromEntrance) || /[?&]nointro\b/.test(location.search) || (location.hash && location.hash !== "#home")) return;
   window.__luluIntroActive = true;
   let siteMuted = false;
   try { siteMuted = Object.keys(localStorage).some(k => k.endsWith("-mute") && localStorage.getItem(k) === "true"); } catch {}
