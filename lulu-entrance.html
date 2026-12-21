@@ -78,23 +78,24 @@ figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;obj
   const video = dialog.querySelector("video");
   const play = dialog.querySelector("[data-film-play]");
   if (typeof dialog.showModal !== "function") return;
-  // The opening video now plays as a curtain intro inside lulu.html; set to true to bring back this older film.
-  const USE_OLD_OPENING_FILM = false;
-  if (!USE_OLD_OPENING_FILM) return;
+
   function continueToLesson() {
     if (dialog.open) dialog.close();
   }
   dialog.addEventListener("close", () => {
     video.pause();
     try { sessionStorage.setItem("lulu-site-opening-seen-1", "yes"); } catch {}
-    location.assign(enter.href);
+    const lesson = new URL(enter.href);
+    lesson.searchParams.delete("intro");
+    lesson.searchParams.set("nointro","1");
+    location.assign(lesson.href);
   });
   enter.addEventListener("click", event => {
     if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
     event.preventDefault();
     if (dialog.open) return;
     dialog.showModal();
-    video.src = "./lulu-kids-site-opening.mp4";
+    video.src = "./lulu-intro-doors.mp4";
     video.play().catch(() => { if (dialog.open) { play.hidden = false; play.focus(); } });
   });
   play.addEventListener("click", () => {
