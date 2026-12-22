@@ -3336,7 +3336,7 @@ main.addEventListener("pointerover", event => {
   const sound = video.muted;
   hoverVideos.set(video,sound);
   stopSound();
-  video.muted = true;
+  video.muted = muted;
   const playPreview = async () => {
     try { await video.play(); }
     catch (error) {
