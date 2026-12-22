@@ -2196,7 +2196,7 @@ function updateLessonSidebar(currentPage) {
     {id:"home",title:"Home"}, {id:"map",title:"Lesson map"},
     ...stations.flatMap(({id,title}) => [
       {id,title}, ...(id === "ingredients" ? [{id:"vocabulary",title:"Vocabulary"}, {id:"recipe-book",title:"Recipe book"}] : [])
-    ]), {id:"taste",title:cakeTasting.title}, {id:"farewell",title:bookFarewell.title}
+    ]), {id:"taste",title:cakeTasting.title}, {id:"farewell",title:bookFarewell.title}, {id:"learning-with-passion",title:"حين يتعلّم الطفل بشغف"}
   ];
   sidebarDetails.querySelector("nav").innerHTML = pages.map(({id,title}) =>
     `<div class="lesson-page-link"><a href="#${id}"${id === currentPage ? ' aria-current="page"' : ""}>${id === "recipe-book" ? '<span aria-hidden="true">📖</span> ' : ""}${escapeText(title)}</a></div>`
@@ -2507,6 +2507,21 @@ function renderRecipeBook(move = 0) {
   });
 }
 
+function renderLearningWithPassion() {
+  main.innerHTML = `
+    <section class="wrap sheet" lang="ar" dir="rtl" aria-labelledby="learning-with-passion-title">
+      <header class="sheet-header">
+        <h1 id="learning-with-passion-title">حين يتعلّم الطفل بشغف</h1>
+      </header>
+      <video controls playsinline preload="metadata" aria-label="حين يتعلّم الطفل بشغف"
+        style="display:block;width:auto;height:auto;max-width:100%;aspect-ratio:auto;object-fit:contain;margin-inline:auto;border-radius:12px"
+        src="./lulu-learning-with-passion.mp4"></video>
+      <nav class="lesson-navigation" aria-label="التنقّل">
+        <a class="btn alt" href="#farewell">الصفحة السابقة</a>
+        <a class="btn alt" href="#home">الصفحة الرئيسية</a>
+      </nav>
+    </section>`;
+}
 function navigate() {
   disposeVocabularyPractice?.();
   disposeVocabularyPractice = undefined;
@@ -2528,10 +2543,11 @@ function navigate() {
   else if (page === "taste" || page === "farewell") { recipeBookIndex = recipeBookPages.findIndex(item => item.id === page); renderRecipeBook(); }
   else if (page === "recipe-book") renderRecipeBook();
   else if (page === "vocabulary") renderVocabulary();
+  else if (page === "learning-with-passion") renderLearningWithPassion();
   else if (page === "main") return;
   else renderHome();
   lessonSidebar.hidden = false;
-  if (!lessonSidebar.hidden) updateLessonSidebar(station?.id || (["map","recipe-book","vocabulary","taste","farewell"].includes(page) ? page : "home"));
+  if (!lessonSidebar.hidden) updateLessonSidebar(station?.id || (["map","recipe-book","vocabulary","taste","farewell","learning-with-passion"].includes(page) ? page : "home"));
   window.scrollTo(0,0);
   main.focus({preventScroll:true});
 }
