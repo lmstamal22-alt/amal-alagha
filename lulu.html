@@ -470,8 +470,16 @@ iframe{aspect-ratio:16/9}
 </style>
 
 <style>
-.vocab-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));gap:1rem;margin:1rem 0}
-.vocab-card{font:inherit;text-align:center;background:#fffef8;color:#243d30;border:1px solid #c9ddca;border-radius:16px;overflow:hidden;cursor:pointer;padding:0}
+.vocab-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,86px),1fr));gap:clamp(.55rem,1.5vw,1rem);margin:1rem 0;justify-items:center}
+.vocab-card{display:grid;place-items:center;width:100%;max-width:116px;aspect-ratio:1;min-height:48px;font:inherit;text-align:center;background:var(--vocab-tile,#f0f7ee);color:#24362b;border:1px solid #24362b38;border-radius:14px;box-shadow:0 3px 0 #24362b18;cursor:pointer;padding:0}
+.vocab-card[data-vocab=flour]{--vocab-tile:#f9e7b4}
+.vocab-card[data-vocab=sugar]{--vocab-tile:#f8d9e5}
+.vocab-card[data-vocab=butter]{--vocab-tile:#ffe193}
+.vocab-card[data-vocab=milk]{--vocab-tile:#d5ebfc}
+.vocab-card[data-vocab=eggs]{--vocab-tile:#ffdbbf}
+.vocab-card[data-vocab=mix]{--vocab-tile:#d8edd5}
+.vocab-card[data-vocab=bake]{--vocab-tile:#e7ddfb}
+.vocab-card[data-vocab=cake]{--vocab-tile:#c7eee9}
 .vocab-card:hover,.vocab-card:focus-visible{border-color:#3f6a4c;outline:2px solid #7bab83;outline-offset:2px}
 .vocab-card span{display:block;padding:.65rem .8rem;font-weight:800}
 .vocab-dialog{width:min(94vw,960px);max-height:90vh;margin:auto;padding:1rem;border:1px solid #c9ddca;border-radius:18px;background:#fffef8;color:#243d30}
